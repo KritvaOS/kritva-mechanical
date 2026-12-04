@@ -3,7 +3,7 @@
 Status: PROPOSED
 Implementation Gate: HOLD (D-003)
 Owner Approval: PENDING
-Draft: v2, 2026-11-28 (reviewed against ChatGPT's check of main)
+Revision: v3, 2026-12-04 (corrects the unverified DA-02 frame statement in section 7; updates open decisions after owner acceptance in chat)
 Intended path: `docs/CAD_WORKFLOW.md` in KritvaOS/kritva-mechanical
 Maintenance: owner-maintained. This is not an intern deliverable (INTERN_ASSIGNMENTS section 5 bars interns from editing common documents).
 
@@ -42,7 +42,7 @@ Feasibility evidence stays paper-based. Mass estimates (CP3-07) and major compon
 
 | Tool | Possible role | Status |
 |---|---|---|
-| OpenSCAD | Simple scripted CSG parts | Candidate; not default |
+| OpenSCAD | Simple scripted CSG parts | Optional future auxiliary tool only; not a supported production tool, never an authoritative source, no Kritva geometry while D-003 is in force |
 | CadQuery | Python parametric solids, STEP export | Candidate for evaluation |
 | build123d | Python parametric solids on OpenCascade, STEP export | Candidate for evaluation |
 | FreeCAD (GUI and Python API) | Integration, assemblies, drawings; possible native modelling | Candidate |
@@ -97,10 +97,18 @@ A tool supporting STEP does not imply support for all AP242 capabilities (FreeCA
 
 ## 7. Engineering Units and Coordinate Systems
 
-- Units: OWNER-TBD. Current feasibility documents work in mm, deg, kg, N, N.m, but that is not an approved standard.
-- Robot coordinate convention: OWNER-TBD. No forward/left/up convention is proposed until the existing dual-arm and quadruped concept frames are reconciled. DA-02, DA-03 and QR-01 axis directions are recorded as assumed, and DA-02's side and top views use different frames.
-- Dual-arm reference frames: OWNER-TBD.
-- Quadruped reference frames: OWNER-TBD.
+Status of this section: the convention below was accepted by the owner in chat on 2026-12-04. The kritva-program decision record is PENDING, and kritva-program is the authority for decisions. Until that record exists, treat this section as PROPOSED. It is a documentation convention only; it does not lift D-003 or authorize CAD.
+
+Confirmed in the repository today: the three concepts with a mass budget (DA-02, DA-03, QR-01) state the same frame orientation in their MASS_BUDGET.md: X right, Y forward, Z up. Origins differ (DA-02: centre of the base-plate underside; DA-03: ground at the centre of the base; QR-01: ground at the centre of the support rectangle). DA-01, DA-04, QR-02 and QR-04 state no frame and have no mass estimate. DA-05, DA-06, QR-03, QR-05 and QR-06 have only a README. Joint axis directions are assumed or TBD in every concept. This section does not rely on any claim about differing views in the DA-02 sheets; that was not verified in a repository file.
+
+Proposed convention (not yet migrated into any concept file):
+
+- Units: SI-based. Documents use mm, degree, kg, N, N·m and deg/s or rpm (rpm for motor and gearbox datasheet ratings); calculations prefer rad, rad/s and consistent m or mm. Gravity is the declared nominal 9.81 m/s2. A unit accompanies every number. Cost records state currency (INR), price date, tax and shipping basis, estimate or sourced price, and the original foreign quote and conversion basis where relevant. The existing hardware cost ceiling is unchanged; this is not a budget approval.
+- Axes: right-handed, X forward, Y left, Z up (ROS REP-103), positive rotations by the right-hand rule. Moving from the current X right, Y forward, Z up means X_new = Y_old and Y_new = -X_old; every position, centre of mass, joint axis, force, moment and contact point must be transformed together, with the original values and equation preserved. Document units and software-interface units are kept distinct, with explicit conversions.
+- Frames: one robot-fixed base frame B per concept at a documented mechanical datum; a separate support frame F where needed (supporting plane or nominal stance, not interchangeable with B on mobile or legged robots); per-joint frames.
+- Joints: each joint records joint ID, parent and child link, joint frame, axis direction, zero position, positive direction, range (or UNKNOWN) and evidence. Zero positions are defined per joint, not by one universal pose. Axes stay ASSUMED until the owner confirms them and are never inferred from artwork. QR-06's Hip Yaw and Knee Pitch names are kept, with axes and limits unresolved. A frame name head_pan is reserved for the optional DA-02 head with no geometry, and it is not part of the baseline actuator count.
+- Migration: a coordinate inventory across all twelve concepts, then one coordinated paper-only migration for the affected concepts (DA-02, DA-03, QR-01 first), then a recheck of coordinate-dependent calculations. No CAD, geometry or new engineering analysis is involved.
+- Unresolved items (joint axes, per-concept origins, zero positions, the coordinate inventory) remain OWNER-TBD or UNKNOWN until confirmed.
 
 ## 8. Component Identification and Revision
 
@@ -139,17 +147,24 @@ kritva-program is authoritative for decisions, approvals and gate records. This 
 
 | Decision | Status |
 |---|---|
-| Primary code-CAD tool (CadQuery, build123d, other) | OWNER DECISION |
-| Role of OpenSCAD | OWNER DECISION |
-| FreeCAD integration workflow | PROPOSED |
-| STEP application protocol profile | OWNER-TBD pending tests |
-| Supported CAD tool versions | OWNER-TBD |
+| Primary code-CAD tool (CadQuery, build123d, other) | NOT SELECTED. Trigger: decide only after the gate is explicitly lifted enough for controlled hands-on evaluation. CP4 and G4 may review readiness but do not trigger selection |
+| Role of OpenSCAD | Optional future auxiliary tool only (owner-accepted 2026-12-04); not a supported production tool |
+| FreeCAD integration workflow | PROPOSED; not a committed workflow until toolchain, formats and ownership are decided |
+| STEP application protocol profile | NOT SELECTED. Trigger: decide after authorized interoperability tests with the intended toolchain |
+| Supported CAD tool versions | NOT SELECTED; same trigger as the STEP profile |
 | Interoperability test requirements | PROPOSED |
-| Standard units | OWNER-TBD |
-| Dual-arm coordinate frame | OWNER-TBD |
-| Quadruped coordinate frame | OWNER-TBD |
-| Whether any tool familiarization with generated geometry is allowed before the gate lifts | OWNER DECISION (default: no) |
+| Standard units | Owner-accepted in chat 2026-12-04; kritva-program record PENDING (section 7) |
+| Axis convention (REP-103) | Owner-accepted in chat 2026-12-04; kritva-program record PENDING (section 7) |
+| Dual-arm and quadruped base and support frames, joint axes and zero positions | OWNER-TBD per concept until the coordinate inventory and migration |
+| Tool familiarization with generated geometry before the gate lifts | NO. Any exception needs an explicit kritva-program decision that qualifies D-003 and defines who may take part, the generic non-Kritva scope, whether geometry may be created or saved, where files may be kept, and exclusions (Kritva geometry, reuse, assemblies, design work, procurement) |
+| External CAD-file licensing | OPEN: permitted licences, attribution, redistribution and commercial-use checks before importing or committing third-party files |
+| External model provenance | OPEN: record source, revision or date, format, licence and usage limits, and whether the model is verified or approximate |
+| Vendor actuator STEP models | OPEN: separate controlled input. D-052's actuator scope does not authorize using vendor models in robot-level mechanical design; check licence, source, revision and permitted use first |
+| Mass-property evidence | Paper estimates only until CAD is authorized: source dimensions, mass assumptions, method, uncertainty and limits. No CAD-derived mass properties |
+| Configuration and release control | OPEN: native-source ownership, revision control, neutral-export checks and release approval, defined once CAD is authorized |
 | CAD implementation authorization | HOLD |
+
+Interns may give feedback on this document; policy ownership and approval stay with the owner.
 
 Deferred until separately authorized: component manifest and schema, CODEOWNERS, new GitHub Actions or validation scripts, intern training documents and exercises, cad/ and integration/ directories. A follow-up `docs/CODE_CAD_TOOL_EVALUATION.md` is planned after this policy is reviewed.
 
