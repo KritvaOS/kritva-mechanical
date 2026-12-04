@@ -3,7 +3,7 @@
 Status: PROPOSED
 Implementation Gate: HOLD (D-003)
 Owner Approval: PENDING (policy stays PROPOSED; open items recorded in kritva-program D-193, units and axis convention in D-192)
-Revision: v3, 2026-12-04 (corrects the unverified DA-02 frame statement in section 7; updates open decisions after owner acceptance in chat)
+Revision: v4, 2026-12-04 (adds section 16 change control, states that the evaluation weights stay proposed, and adds the licence of Kritva's own CAD files as an open decision; no change to status, gate or any recorded decision. v3 corrected the unverified DA-02 frame statement in section 7 and updated open decisions after owner acceptance in chat)
 Intended path: `docs/CAD_WORKFLOW.md` in KritvaOS/kritva-mechanical
 Maintenance: owner-maintained. This is not an intern deliverable (INTERN_ASSIGNMENTS section 5 bars interns from editing common documents).
 
@@ -76,7 +76,7 @@ Tool-specific qualifications (checked against public documentation on 2026-12-04
 - FreeCAD: STEP carries solid geometry, not the source tool's modelling history; the FreeCAD manual describes STEP export and re-import as a way to drop history. Whether sketches and constraints of a source tool survive a given exchange is not established and must be tested once authorized. Its OpenSCAD workbench works from OpenSCAD's CSG output: variable names are discarded, loops expanded and expressions evaluated, so parametric behaviour is lost (a third-party add-on that keeps the .scad source as an object was not assessed). A mesh converted with Part ShapeFromMesh gives a shape in which every triangle becomes a face (faceted, not the original analytic features); planar regions may be merged afterwards with Refine. FreeCAD 1.0 added a built-in Assembly workbench with a solver, and 1.1 added a Simulation (animation) tool.
 - OpenSCAD: no native STEP export. The manual lists STL, OFF, AMF, 3MF, DXF, SVG, PNG and CSG exports (newer releases add others, for example PDF), and notes that FreeCAD can convert CSG to STEP within the limits of its import.
 
-Future evaluation criteria and weights (proposed for owner review, not approved): STEP fidelity and interoperability 20%; parametric modelling and reusable components 15%; assembly structure, positioning and constraints 15%; Git review-friendliness and reproducibility 10%; headless/CI support 10%; FreeCAD and commercial-CAD interoperability 10%; modelling capability and maturity 10%; intern learning curve and documentation 5%; licensing and dependencies 5%. Mandatory pass/fail checks apply regardless of score: exports a valid STEP solid, exchanges units correctly, preserves required assembly structure, reproduces geometry from a clean environment, acceptable open-source licence, fits the approved toolchain. A weighted score cannot compensate for a failed pass/fail check.
+Future evaluation criteria and weights (proposed for owner review, not approved): STEP fidelity and interoperability 20%; parametric modelling and reusable components 15%; assembly structure, positioning and constraints 15%; Git review-friendliness and reproducibility 10%; headless/CI support 10%; FreeCAD and commercial-CAD interoperability 10%; modelling capability and maturity 10%; intern learning curve and documentation 5%; licensing and dependencies 5%. Mandatory pass/fail checks apply regardless of score: exports a valid STEP solid, exchanges units correctly, preserves required assembly structure, reproduces geometry from a clean environment, acceptable open-source licence, fits the approved toolchain. A weighted score cannot compensate for a failed pass/fail check. These weights and checks stay proposed until the evaluation document exists and the owner approves them; accepting this document does not approve them.
 
 ## 6. Authoritative Source and Exchange Formats
 
@@ -158,6 +158,7 @@ kritva-program is authoritative for decisions, approvals and gate records. This 
 | Dual-arm and quadruped base and support frames, joint axes and zero positions | OWNER-TBD per concept; to be defined when joint records are created |
 | Tool familiarization with generated geometry before the gate lifts | NO. Any exception needs an explicit kritva-program decision that qualifies D-003 and defines who may take part, the generic non-Kritva scope, whether geometry may be created or saved, where files may be kept, and exclusions (Kritva geometry, reuse, assemblies, design work, procurement) |
 | External CAD-file licensing | OPEN: permitted licences, attribution, redistribution and commercial-use checks before importing or committing third-party files |
+| Licence of Kritva's own CAD sources and exports | OPEN: the design-file licence, contributor rights and attribution, decided before any CAD file is committed; the repository's existing licence is not assumed to cover design files |
 | External model provenance | OPEN: record source, revision or date, format, licence and usage limits, and whether the model is verified or approximate |
 | Vendor actuator STEP models | OPEN: separate controlled input. D-052's actuator scope does not authorize using vendor models in robot-level mechanical design; check licence, source, revision and permitted use first |
 | Mass-property evidence | Paper estimates only until CAD is authorized: source dimensions, mass assumptions, method, uncertainty and limits. No CAD-derived mass properties |
@@ -174,3 +175,13 @@ Deferred until separately authorized: component manifest and schema, CODEOWNERS,
 - kritva-program: [v2/DECISIONS.md](https://github.com/KritvaOS/kritva-program/blob/main/v2/DECISIONS.md), rows D-003 (mechanical HOLD), D-052 (actuator-only lift), D-053 (commit format), D-192 (units and axis convention) and D-193 (CAD workflow open items).
 - Repo: CONTRIBUTING.md, planning/TASKS.md (CAD tasks ROB-MECH-020, 022 to 026 are BLOCKED; ROB-MECH-052 records any owner decision on CAD/BOM follow-up).
 - Public documentation to source-check before merge: OpenSCAD manual, CadQuery assembly/STEP docs, build123d import/export docs, FreeCAD OpenSCAD workbench and import/export docs, FreeCAD issue #19795, KiCad 3D export docs, SolidWorks STEP docs, prostep AP242 overview.
+
+## 16. Change Control
+
+After this document is accepted by a kritva-program decision, the accepted revision is the one that decision names. Later changes follow these rules.
+
+- Editorial and clarifying changes (typos, wording, links, status text that records a decision already made elsewhere, and corrections of unsupported statements) go through a normal pull request approved by the owner, with a revision bump and a one-line change note in the Revision header.
+- A change to the implementation gate or any restriction in sections 2 or 11, the permitted-activity table, a tool, STEP profile or tool-version selection, the units or axis convention in section 7, or the open-decision statuses in section 14 needs a kritva-program decision recorded before or together with the pull request. It does not take effect through this document alone.
+- Section 14 follows kritva-program. If the two disagree, kritva-program is authoritative and this document is corrected.
+- Interns may propose changes and supply evidence; only the owner approves a change.
+- The revision named in an acceptance decision is not rewritten. Later revisions are new revisions and are covered by these rules.
