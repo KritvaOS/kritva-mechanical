@@ -41,6 +41,7 @@ Track missing inputs, unresolved assumptions, dependencies and owner decisions f
 | OQ-016 | Review owner for CALC-DA02-01 to -03 once filed. | Process | TBD | Low | Owner to assign | Dinesh |
 | OQ-017 | Power budget and cabling: supply current, harness routing through shoulders, wrist and neck. | Technical | UNKNOWN | Medium | Owner data; intern sketch (CREQ-011, CREQ-015) | Dinesh / INTERN-02 |
 | OQ-018 | Camera mount: location, interface and field of view requirements for the head camera. | Technical | TBD | Low | Owner decision with OQ-007 | Dinesh |
+| OQ-019 | Drawing-view frames (unverified): do the side and top views on the DA-02 sheet use different coordinate frames? No repository file establishes this; an earlier handoff note recorded the observation. Ask only if resolving it is needed for future work. | Technical (drawing view) | UNKNOWN | Low | Owner to check the sheet, or confirm it is not needed | Dinesh |
 
 ## 3. Assumptions Requiring Confirmation
 

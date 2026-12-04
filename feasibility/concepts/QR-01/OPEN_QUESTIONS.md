@@ -38,6 +38,7 @@ Track missing inputs, unresolved assumptions, dependencies and owner decisions f
 | OQ-013 | Verification criteria: what result counts as feasible for each CREQ (see 2.1 of `REQUIREMENTS.md`). | Process | TBD | Medium | Owner decision | Dinesh |
 | OQ-014 | Applicable safety standards for a legged robot with a Li-ion battery. | Safety | UNKNOWN | High | Owner to name standards, if any | Dinesh |
 | OQ-015 | Review owner for CALC-QR01-01 to -03 once filed. | Process | TBD | Low | Owner to assign | Dinesh |
+| OQ-016 | Definition of the angles in `ACTUATOR_ANALYSIS.md` (geometry paragraph): the hip angle α = 38.5° (law of cosines, unsigned) and the "thigh angle from vertical" = −23.2°. The sign of the second is defined only by the resulting knee position (knee x = −51 mm, behind the hip); no joint axis or positive rotation direction is stated. Owner to name the joint and angle intended and its positive direction (if the angle is taken as a pitch about +Y under D-192, a positive angle swings a downward-pointing thigh rearward, the opposite of the sign implied here). | Technical (analysis angle definition) | UNKNOWN | Low | Owner to define the angle and sign; no joint record is created until then | Dinesh |
 
 ## 3. Assumptions Requiring Confirmation
 

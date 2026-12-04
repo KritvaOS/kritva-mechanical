@@ -40,6 +40,7 @@ Track missing inputs, unresolved assumptions, dependencies and owner decisions f
 | OQ-015 | Applicable safety standards for a mobile robot with arms and a Li-ion battery. | Safety | UNKNOWN | High | Owner to name standards, if any | Dinesh |
 | OQ-016 | Review owner for CALC-DA03-01 to -03 once filed. | Process | TBD | Low | Owner to assign | Dinesh |
 | OQ-017 | Basis of the sideways tipping angle of about 41° in `MECHANICAL_ANALYSIS.md` §4: which arm pose? A check with the CoM at Y = 0 (previously x = 0) gives about 44°. | Technical | UNKNOWN | Low | Author or owner to state the pose; document to be corrected or the basis added | Dinesh / INTERN-02 |
+| OQ-018 | Direction of the 5° slope in load case LC3 (`MECHANICAL_ANALYSIS.md` §1): up-slope along the robot's forward axis (+X), cross-slope along Y, or another direction? The wheel-drive result (about 0.6 N·m) and the tipping discussion do not state it. Orientation clarification, not a joint-axis question. | Technical (geometry/orientation) | UNKNOWN | Low | Owner to state the direction | Dinesh |
 
 ## 3. Assumptions Requiring Confirmation
 
