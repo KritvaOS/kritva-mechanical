@@ -63,10 +63,10 @@ Share of the baseline: actuators about 42%, body and hip mounts about 19%, batte
 
 ## 3. Centre of Mass
 
-- Frame: origin on the ground at the centre of the support rectangle; x right, y forward, z up.
-- Overall centre of mass, baseline, standing at hip height 220 mm: **x = 0, y = 0, z ≈ 184 mm** (symmetric layout assumed). With 0.8 kg payload on a top mount at 330 mm: z ≈ 201 mm.
+- Frame: origin on the ground at the centre of the support rectangle; X forward, Y left, Z up (right-handed). (coordinate convention: kritva-program D-192, `docs/CAD_WORKFLOW.md` s7: right-handed, X forward, Y left, Z up. Previous frame: x right, y forward, z up; X_new = y_old, Y_new = −x_old, Z_new = z_old. Origin unchanged.)
+- Overall centre of mass, baseline, standing at hip height 220 mm: **X = 0, Y = 0, z ≈ 184 mm** (values unchanged by the axis change) (symmetric layout assumed). With 0.8 kg payload on a top mount at 330 mm: z ≈ 201 mm.
 - Assumed component heights (z, mm): body and hip mounts 220; hip modules 220; knee modules 122; legs and feet 110 average; Edge, drivers, power board, harness 220; battery 190; other 200.
-- Assumptions and uncertainty: x = y = 0 assumes the battery, Edge and drivers are centred; the battery is not drawn on the sheets, so its placement is UNKNOWN. Moving the 0.8 kg battery by 50 mm shifts the centre of mass by about 6 mm.
+- Assumptions and uncertainty: X = Y = 0 assumes the battery, Edge and drivers are centred; the battery is not drawn on the sheets, so its placement is UNKNOWN. Moving the 0.8 kg battery by 50 mm shifts the centre of mass by about 6 mm.
 
 ## 4. Summary
 

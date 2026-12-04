@@ -31,7 +31,7 @@ Evidence basis:
 | ID | Assumption |
 |---|---|
 | S1 | Leg geometry per `ACTUATOR_ANALYSIS.md` A3: thigh 130 mm, shank 150 mm, knee back, hip height 220 mm, hips at body mid-height |
-| S2 | Leg planes at x = ±190 mm (outboard of the 250 mm body, which implies hip mounts about 65 mm wide); hips at y = ±120 mm; feet at ±190 mm × ±180 mm |
+| S2 | Leg planes at Y = ±190 mm (outboard of the 250 mm body, which implies hip mounts about 65 mm wide); hips at X = ±120 mm; feet at X = ±180 mm, Y = ±190 mm (previously leg planes x = ±190 mm, hips y = ±120 mm, feet ±190 mm × ±180 mm in x, y; frame per QR-01 MASS_BUDGET) |
 | S3 | Centre of mass at z = 200 mm with payload on top (184 mm without), centred in plan |
 | S4 | Thigh and shank as aluminium tube, 20 mm outer diameter, 1.5 mm wall, E = 69 GPa (illustrative) |
 | S5 | Flat, rigid, dry floor; static analysis |

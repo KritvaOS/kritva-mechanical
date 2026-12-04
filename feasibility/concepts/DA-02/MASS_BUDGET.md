@@ -80,12 +80,12 @@ Of the 1.95 kg per arm, 0.95 kg sits beyond the shoulder pitch axis. That 0.95 k
 
 ## 3. Centre of Mass
 
-- Overall centre of mass (CoM), baseline, head not fitted, arms extended forward at shoulder height, no payload: **x = 0 mm, y ≈ +40 mm, z ≈ 180 mm**. With 0.2 kg payload on each arm: y ≈ +52 mm (payload CoM assumed about 350 mm forward of the shoulder axis, at the printed reach).
-- With optional head fitted (same pose, no payload): z ≈ 198 mm; y ≈ +38 mm.
-- Coordinate reference frame: origin at the centre of the underside of the base plate; x to the right, y forward, z up. Torso centre is at y = 0. All values are ESTIMATES from assumed positions.
+- Overall centre of mass (CoM), baseline, head not fitted, arms extended forward at shoulder height, no payload: **X ≈ +40 mm, Y = 0 mm, Z ≈ 180 mm** (previous frame: x = 0 mm, y ≈ +40 mm, z ≈ 180 mm). With 0.2 kg payload on each arm: X ≈ +52 mm (previously y ≈ +52 mm) (payload CoM assumed about 350 mm forward of the shoulder axis, at the printed reach).
+- With optional head fitted (same pose, no payload): Z ≈ 198 mm; X ≈ +38 mm (previously y ≈ +38 mm).
+- Coordinate reference frame: origin at the centre of the underside of the base plate; X forward, Y left, Z up (right-handed). Torso centre is at X = 0. (coordinate convention: kritva-program D-192, `docs/CAD_WORKFLOW.md` s7: right-handed, X forward, Y left, Z up. Previous frame: x right, y forward, z up; X_new = y_old, Y_new = −x_old, Z_new = z_old. Origin unchanged.) All values are ESTIMATES from assumed positions.
 - Component CoM locations (assumed, mm):
 
-| Component | z (mm) | y (mm) | Note |
+| Component | z (mm) | X (mm; previously y) | Note |
 |---|---:|---:|---|
 | Base plate | 5 | 0 | Mid-thickness |
 | Torso frame and panels | 160 | 0 | Torso occupies z = 10 – 310 |
@@ -97,8 +97,8 @@ Of the 1.95 kg per arm, 0.95 kg sits beyond the shoulder pitch axis. That 0.95 k
 | IMU and harness | 200 | 0 | Spread through torso and arms |
 | Head (optional) | 500 | 0 | Pan head and camera on neck mount |
 
-- Static tipping check (extended-arm case, free-standing, no base fixing): the CoM at y ≈ +52 mm with payload is 73 mm inside the front edge of the base plate (125 mm half-depth − 52 mm). The margin is 73 mm of CoM travel before tipping, not a safety factor. Lateral cases and one-arm-extended cases are **not computed**. This check does not replace the base-loading study in the README.
-- Assumptions and uncertainty: UNKNOWN beyond the ranges above. The x = 0 value assumes left-right symmetry of electronics and harness. Torso height, shoulder height, shoulder position and arm pose are all assumed. Moving actuator mass changes y by roughly 2 mm and z by roughly 1 mm per 0.1 kg of arm-side mass at the extended pose.
+- Static tipping check (extended-arm case, free-standing, no base fixing): the CoM at X ≈ +52 mm (previously y) with payload is 73 mm inside the front edge of the base plate (front edge at X = +125 mm; 125 mm half-depth − 52 mm). The margin is 73 mm of CoM travel before tipping, not a safety factor. Lateral cases and one-arm-extended cases are **not computed**. This check does not replace the base-loading study in the README.
+- Assumptions and uncertainty: UNKNOWN beyond the ranges above. The Y = 0 value (previously x = 0) assumes left-right symmetry of electronics and harness. Torso height, shoulder height, shoulder position and arm pose are all assumed. Moving actuator mass changes X by roughly 2 mm (previously y) and z by roughly 1 mm per 0.1 kg of arm-side mass at the extended pose.
 
 ## 4. Summary
 

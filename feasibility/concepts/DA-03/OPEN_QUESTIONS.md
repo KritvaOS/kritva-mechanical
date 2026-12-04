@@ -39,7 +39,7 @@ Track missing inputs, unresolved assumptions, dependencies and owner decisions f
 | OQ-014 | Verification criteria: what result counts as feasible for each CREQ (see 2.1 of `REQUIREMENTS.md`). | Process | TBD | Medium | Owner decision | Dinesh |
 | OQ-015 | Applicable safety standards for a mobile robot with arms and a Li-ion battery. | Safety | UNKNOWN | High | Owner to name standards, if any | Dinesh |
 | OQ-016 | Review owner for CALC-DA03-01 to -03 once filed. | Process | TBD | Low | Owner to assign | Dinesh |
-| OQ-017 | Basis of the sideways tipping angle of about 41° in `MECHANICAL_ANALYSIS.md` §4: which arm pose? A check with the CoM at x = 0 gives about 44°. | Technical | UNKNOWN | Low | Author or owner to state the pose; document to be corrected or the basis added | Dinesh / INTERN-02 |
+| OQ-017 | Basis of the sideways tipping angle of about 41° in `MECHANICAL_ANALYSIS.md` §4: which arm pose? A check with the CoM at Y = 0 (previously x = 0) gives about 44°. | Technical | UNKNOWN | Low | Author or owner to state the pose; document to be corrected or the basis added | Dinesh / INTERN-02 |
 
 ## 3. Assumptions Requiring Confirmation
 

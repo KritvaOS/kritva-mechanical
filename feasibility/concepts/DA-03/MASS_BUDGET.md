@@ -68,8 +68,8 @@ Alternative not selected: a steel base frame would add several kilograms. Arm ma
 
 ## 3. Centre of Mass
 
-- Frame: origin on the ground at the centre of the base; x right, y forward, z up. Torso and shoulders at y = 0.
-- Overall centre of mass, baseline, arms extended forward, no payload: **x = 0, y ≈ +25 mm, z ≈ 198 mm**. With 0.2 kg payload on each arm: y ≈ +33 mm. With camera and LiDAR on the mast top: z ≈ 209 mm.
+- Frame: origin on the ground at the centre of the base; X forward, Y left, Z up (right-handed). Torso and shoulders at X = 0. (coordinate convention: kritva-program D-192, `docs/CAD_WORKFLOW.md` s7: right-handed, X forward, Y left, Z up. Previous frame: x right, y forward, z up; X_new = y_old, Y_new = −x_old, Z_new = z_old. Origin unchanged.)
+- Overall centre of mass, baseline, arms extended forward, no payload: **X ≈ +25 mm, Y = 0, Z ≈ 198 mm** (previous frame: x = 0, y ≈ +25 mm, z ≈ 198 mm). With 0.2 kg payload on each arm: X ≈ +33 mm (previously y ≈ +33 mm). With camera and LiDAR on the mast top: z ≈ 209 mm.
 - Assumed component heights (z, mm): base frame 70; torso 300; mast 550; shoulders, arms and grippers 400; wheel drive 50; battery 70; base drivers 80; Edge and arm drivers 250; power board 120; harness 250; other 200.
 - Arm moment about the yaw axis: 0.199 kg·m per arm without payload and 0.269 kg·m with payload (from `ACTUATOR_ANALYSIS.md`).
 - Wheel load split with payload (arms forward): front pair about 97 N, rear pair about 62 N (about 61% on the front).

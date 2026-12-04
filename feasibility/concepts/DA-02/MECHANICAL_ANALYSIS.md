@@ -31,7 +31,7 @@ Evidence basis:
 | ID | Assumption |
 |---|---|
 | S1 | Shoulder yaw axis is vertical; shoulder pitch, elbow and wrist pitch axes are horizontal and parallel (axis directions are ASSUMED: the sheet labels name the joints but this study does not take axis directions from them; intersection of yaw and pitch also assumed, ACTUATOR_ANALYSIS A11) |
-| S2 | Shoulder axes at height z = 280 mm above the underside of the base plate and at the torso centre plane (y = 0); torso height 300 mm (MASS_BUDGET M2) |
+| S2 | Shoulder axes at height z = 280 mm above the underside of the base plate and at the torso centre plane (X = 0; previously y = 0, see MASS_BUDGET frame note); torso height 300 mm (MASS_BUDGET M2) |
 | S3 | Link split 175 / 100 / 75 mm; masses per ACTUATOR_ANALYSIS A3–A8 and MASS_BUDGET M1–M11 |
 | S4 | Representative accidental load at a gripper tip: 20 N (not printed on the sheets, chosen only to test margins) |
 | S5 | Upper arm link modelled as an aluminium tube, 30 mm outer diameter, 2 mm wall, E = 69 GPa (illustrative, not a design choice) |

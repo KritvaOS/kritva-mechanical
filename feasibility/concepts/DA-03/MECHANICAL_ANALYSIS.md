@@ -30,7 +30,7 @@ Evidence basis:
 
 | ID | Assumption |
 |---|---|
-| S1 | Shoulder yaw axes vertical at the torso sides (x = ±150 mm, from the 300 mm torso width), at y = 0, 400 mm above ground; elbow and wrist axes horizontal and parallel; upper arm rigid and horizontal. Axis directions are ASSUMED from the joint names (Yaw, Pitch); the sheets do not print them |
+| S1 | Shoulder yaw axes vertical at the torso sides (Y = ±150 mm, from the 300 mm torso width), at X = 0, 400 mm above ground (previously x = ±150 mm and y = 0; see MASS_BUDGET frame note); elbow and wrist axes horizontal and parallel; upper arm rigid and horizontal. Axis directions are ASSUMED from the joint names (Yaw, Pitch); the sheets do not print them |
 | S2 | Link split 175 / 100 / 75 mm; masses per `ACTUATOR_ANALYSIS.md` A4 – A10 and `MASS_BUDGET.md` M1 – M12 |
 | S3 | Wheel contact points at ±190 mm (track 380 mm) and ±150 mm (wheelbase 300 mm); 100 mm wheels |
 | S4 | Representative accidental load at a gripper tip: 20 N (not printed) |
@@ -75,7 +75,7 @@ Torque, speed, range and loading values are derived or marked TBD.
   - The gripper cannot reach the floor, and the highest point is below a typical table top. Which work surface height the robot must serve ("tabletop-height") is not defined: an owner question.
   - With three DOF the gripper position is controlled but its approach angle follows from the position, and there is no roll. Top-down or side grasps cannot be chosen independently.
 - **Payload and payload location:** UNKNOWN. Printed 0.1 – 0.2 kg per arm; taken at the gripper tip.
-- **Base / torso stability under representative arm configurations (S3, S7):** Total about 16.1 kg with payload (weight about 158 N). Centre of mass (arms forward, payload): y ≈ +33 mm, z ≈ 198 mm. Restoring moment about the front contact line ≈ 158 × (0.150 − 0.033) ≈ 18.4 N·m.
+- **Base / torso stability under representative arm configurations (S3, S7):** Total about 16.1 kg with payload (weight about 158 N). Centre of mass (arms forward, payload): X ≈ +33 mm (previously y), z ≈ 198 mm. Restoring moment about the front contact line ≈ 158 × (0.150 − 0.033) ≈ 18.4 N·m.
 
 | Case | Overturning effect | Margin |
 |---|---:|---:|
@@ -84,7 +84,7 @@ Torque, speed, range and loading values are derived or marked TBD.
 | One arm extended sideways, 20 N down at the tip (tip 310 mm beyond the contact line) | 6.2 N·m | ≈ 4.4 (tips at about 88 N) |
 | Static tipping angle, arms forward (forward / sideways) | n/a | about 30° forward, about 41° sideways |
 
-  - The sideways tipping angle of about 41° is as stated by the author; the basis (for example which arm pose) is not stated. With the CoM at x = 0 and z = 198 mm and contact lines at ±190 mm, the angle would be about 44° (open question OQ-017).
+  - The sideways tipping angle of about 41° is as stated by the author; the basis (for example which arm pose) is not stated. With the CoM at Y = 0 (previously x = 0) and z = 198 mm and sideways contact lines at Y = ±190 mm (previously x = ±190 mm), the angle would be about 44° (open question OQ-017).
   - These are far above the assumed 5° slope. A push at 0.4 m height would more likely roll the robot than tip it, unless the wheels are braked. Dynamic effects (braking while the arms are extended, turning) are not computed. Uneven terrain, a raised mast and a heavier camera reduce the margins.
   - Wheel loads with arms forward: front pair about 97 N, rear pair about 62 N.
 - **Turning and traction:** Four wheels in two driven pairs turn by scrub. Turning in place needs about 19 N·m at the platform (μ = 0.5, S3), about four times the straight-line drag per channel (`ACTUATOR_ANALYSIS.md`). Tyre wear, floor marking and wheel slip are open points. Traction on a 5° slope is ample at μ ≥ 0.1.
