@@ -97,18 +97,18 @@ A tool supporting STEP does not imply support for all AP242 capabilities (FreeCA
 
 ## 7. Engineering Units and Coordinate Systems
 
-Status of this section: the convention below is recorded as D-192 in kritva-program v2/DECISIONS.md (owner, chat, 2026-12-04), and kritva-program is the authority for decisions. It is a documentation convention only; it does not lift D-003 or authorize CAD. The inventory and migration of existing concept coordinates have not been done, so the concept files still use their current frames until that work is merged.
+Status of this section: the convention below is recorded as D-192 in kritva-program v2/DECISIONS.md (owner, chat, 2026-12-04), and kritva-program is the authority for decisions. It is a documentation convention only; it does not lift D-003 or authorize CAD. The coordinate inventory is done and the migration of DA-02, DA-03 and QR-01 to this convention was merged in kritva-mechanical PR #66; the other concepts state no frame and adopt the convention when geometry or joint records are first created.
 
-Confirmed in the repository today: the three concepts with a mass budget (DA-02, DA-03, QR-01) state the same frame orientation in their MASS_BUDGET.md: X right, Y forward, Z up. Origins differ (DA-02: centre of the base-plate underside; DA-03: ground at the centre of the base; QR-01: ground at the centre of the support rectangle). DA-01, DA-04, QR-02 and QR-04 state no frame and have no mass estimate. DA-05, DA-06, QR-03, QR-05 and QR-06 have only a README. Joint axis directions are assumed or TBD in every concept. This section does not rely on any claim about differing views in the DA-02 sheets; that was not verified in a repository file.
+Confirmed in the repository: before PR #66 the three concepts with a mass budget (DA-02, DA-03, QR-01) stated the same frame orientation in their MASS_BUDGET.md (X right, Y forward, Z up); they now state X forward, Y left, Z up, with the previous values kept beside each changed value. Origins differ (DA-02: centre of the base-plate underside; DA-03: ground at the centre of the base; QR-01: ground at the centre of the support rectangle). DA-01, DA-04, QR-02 and QR-04 state no frame and have no mass estimate. DA-05, DA-06, QR-03, QR-05 and QR-06 have only a README. Joint axis directions are assumed or TBD in every concept. This section does not rely on any claim about differing views in the DA-02 sheets; that was not verified in a repository file.
 
-Proposed convention (not yet migrated into any concept file):
+Accepted convention (D-192; applied to DA-02, DA-03 and QR-01 in PR #66):
 
 - Units: SI-based. Documents use mm, degree, kg, N, N·m and deg/s or rpm (rpm for motor and gearbox datasheet ratings); calculations prefer rad, rad/s and consistent m or mm. Gravity is the declared nominal 9.81 m/s2. A unit accompanies every number. Cost records state currency (INR), price date, tax and shipping basis, estimate or sourced price, and the original foreign quote and conversion basis where relevant. The existing hardware cost ceiling is unchanged; this is not a budget approval.
 - Axes: right-handed, X forward, Y left, Z up (ROS REP-103), positive rotations by the right-hand rule. Moving from the current X right, Y forward, Z up means X_new = Y_old and Y_new = -X_old; every position, centre of mass, joint axis, force, moment and contact point must be transformed together, with the original values and equation preserved. Document units and software-interface units are kept distinct, with explicit conversions.
 - Frames: one robot-fixed base frame B per concept at a documented mechanical datum; a separate support frame F where needed (supporting plane or nominal stance, not interchangeable with B on mobile or legged robots); per-joint frames.
 - Joints: each joint records joint ID, parent and child link, joint frame, axis direction, zero position, positive direction, range (or UNKNOWN) and evidence. Zero positions are defined per joint, not by one universal pose. Axes stay ASSUMED until the owner confirms them and are never inferred from artwork. QR-06's Hip Yaw and Knee Pitch names are kept, with axes and limits unresolved. A frame name head_pan is reserved for the optional DA-02 head with no geometry, and it is not part of the baseline actuator count.
-- Migration: a coordinate inventory across all twelve concepts, then one coordinated paper-only migration for the affected concepts (DA-02, DA-03, QR-01 first), then a recheck of coordinate-dependent calculations. No CAD, geometry or new engineering analysis is involved.
-- Unresolved items (joint axes, per-concept origins, zero positions, the coordinate inventory) remain OWNER-TBD or UNKNOWN until confirmed.
+- Migration: the coordinate inventory across all twelve concepts is done and the paper-only migration of DA-02, DA-03 and QR-01 is merged (PR #66). Only those three held numeric frame-dependent content. No CAD, geometry or new engineering analysis was involved.
+- Unresolved items (joint axes, zero positions, per-joint records, the DA-03 slope direction, the QR-01 hip-angle sign, and whether the DA-02 side and top views use different frames) remain OWNER-TBD or UNKNOWN until confirmed.
 
 ## 8. Component Identification and Revision
 
@@ -153,9 +153,9 @@ kritva-program is authoritative for decisions, approvals and gate records. This 
 | STEP application protocol profile | NOT SELECTED. Trigger: decide after authorized interoperability tests with the intended toolchain |
 | Supported CAD tool versions | NOT SELECTED; same trigger as the STEP profile |
 | Interoperability test requirements | PROPOSED |
-| Standard units | Recorded as D-192 (section 7); not yet applied to the concept files |
-| Axis convention (REP-103) | Recorded as D-192 (section 7); migration of DA-02, DA-03 and QR-01 not yet done |
-| Dual-arm and quadruped base and support frames, joint axes and zero positions | OWNER-TBD per concept until the coordinate inventory and migration |
+| Standard units | Recorded as D-192 (section 7); a unit audit of the concept files has not been done |
+| Axis convention (REP-103) | Recorded as D-192 (section 7); applied to DA-02, DA-03 and QR-01 in PR #66 |
+| Dual-arm and quadruped base and support frames, joint axes and zero positions | OWNER-TBD per concept; to be defined when joint records are created |
 | Tool familiarization with generated geometry before the gate lifts | NO. Any exception needs an explicit kritva-program decision that qualifies D-003 and defines who may take part, the generic non-Kritva scope, whether geometry may be created or saved, where files may be kept, and exclusions (Kritva geometry, reuse, assemblies, design work, procurement) |
 | External CAD-file licensing | OPEN: permitted licences, attribution, redistribution and commercial-use checks before importing or committing third-party files |
 | External model provenance | OPEN: record source, revision or date, format, licence and usage limits, and whether the model is verified or approximate |
