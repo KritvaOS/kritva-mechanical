@@ -2,7 +2,7 @@
 
 Status: PROPOSED
 Implementation Gate: HOLD (D-003)
-Owner Approval: PENDING
+Owner Approval: PENDING (policy stays PROPOSED; open items recorded in kritva-program D-193, units and axis convention in D-192)
 Revision: v3, 2026-12-04 (corrects the unverified DA-02 frame statement in section 7; updates open decisions after owner acceptance in chat)
 Intended path: `docs/CAD_WORKFLOW.md` in KritvaOS/kritva-mechanical
 Maintenance: owner-maintained. This is not an intern deliverable (INTERN_ASSIGNMENTS section 5 bars interns from editing common documents).
@@ -97,7 +97,7 @@ A tool supporting STEP does not imply support for all AP242 capabilities (FreeCA
 
 ## 7. Engineering Units and Coordinate Systems
 
-Status of this section: the convention below was accepted by the owner in chat on 2026-12-04. The kritva-program decision record is PENDING, and kritva-program is the authority for decisions. Until that record exists, treat this section as PROPOSED. It is a documentation convention only; it does not lift D-003 or authorize CAD.
+Status of this section: the convention below is recorded as D-192 in kritva-program v2/DECISIONS.md (owner, chat, 2026-12-04), and kritva-program is the authority for decisions. It is a documentation convention only; it does not lift D-003 or authorize CAD. The inventory and migration of existing concept coordinates have not been done, so the concept files still use their current frames until that work is merged.
 
 Confirmed in the repository today: the three concepts with a mass budget (DA-02, DA-03, QR-01) state the same frame orientation in their MASS_BUDGET.md: X right, Y forward, Z up. Origins differ (DA-02: centre of the base-plate underside; DA-03: ground at the centre of the base; QR-01: ground at the centre of the support rectangle). DA-01, DA-04, QR-02 and QR-04 state no frame and have no mass estimate. DA-05, DA-06, QR-03, QR-05 and QR-06 have only a README. Joint axis directions are assumed or TBD in every concept. This section does not rely on any claim about differing views in the DA-02 sheets; that was not verified in a repository file.
 
@@ -148,13 +148,13 @@ kritva-program is authoritative for decisions, approvals and gate records. This 
 | Decision | Status |
 |---|---|
 | Primary code-CAD tool (CadQuery, build123d, other) | NOT SELECTED. Trigger: decide only after the gate is explicitly lifted enough for controlled hands-on evaluation. CP4 and G4 may review readiness but do not trigger selection |
-| Role of OpenSCAD | Optional future auxiliary tool only (owner-accepted 2026-12-04); not a supported production tool |
+| Role of OpenSCAD | Optional future auxiliary tool only (D-193); not a supported production tool |
 | FreeCAD integration workflow | PROPOSED; not a committed workflow until toolchain, formats and ownership are decided |
 | STEP application protocol profile | NOT SELECTED. Trigger: decide after authorized interoperability tests with the intended toolchain |
 | Supported CAD tool versions | NOT SELECTED; same trigger as the STEP profile |
 | Interoperability test requirements | PROPOSED |
-| Standard units | Owner-accepted in chat 2026-12-04; kritva-program record PENDING (section 7) |
-| Axis convention (REP-103) | Owner-accepted in chat 2026-12-04; kritva-program record PENDING (section 7) |
+| Standard units | Recorded as D-192 (section 7); not yet applied to the concept files |
+| Axis convention (REP-103) | Recorded as D-192 (section 7); migration of DA-02, DA-03 and QR-01 not yet done |
 | Dual-arm and quadruped base and support frames, joint axes and zero positions | OWNER-TBD per concept until the coordinate inventory and migration |
 | Tool familiarization with generated geometry before the gate lifts | NO. Any exception needs an explicit kritva-program decision that qualifies D-003 and defines who may take part, the generic non-Kritva scope, whether geometry may be created or saved, where files may be kept, and exclusions (Kritva geometry, reuse, assemblies, design work, procurement) |
 | External CAD-file licensing | OPEN: permitted licences, attribution, redistribution and commercial-use checks before importing or committing third-party files |
@@ -171,6 +171,6 @@ Deferred until separately authorized: component manifest and schema, CODEOWNERS,
 ## 15. References
 
 - Repo: AGENTS.md, feasibility/STUDY_PLAN.md (sections 3 and 14), feasibility/INTERN_ASSIGNMENTS.md, feasibility/EVALUATION_CRITERIA.md, feasibility/reviews/CP3_ENGINEERING_REVIEW.md, PR template, scripts/security/check_commit_format.py.
-- kritva-program: [v2/DECISIONS.md](https://github.com/KritvaOS/kritva-program/blob/main/v2/DECISIONS.md), rows D-003 (mechanical HOLD) and D-052 (actuator-only lift); D-053 (commit format).
+- kritva-program: [v2/DECISIONS.md](https://github.com/KritvaOS/kritva-program/blob/main/v2/DECISIONS.md), rows D-003 (mechanical HOLD), D-052 (actuator-only lift), D-053 (commit format), D-192 (units and axis convention) and D-193 (CAD workflow open items).
 - Repo: CONTRIBUTING.md, planning/TASKS.md (CAD tasks ROB-MECH-020, 022 to 026 are BLOCKED; ROB-MECH-052 records any owner decision on CAD/BOM follow-up).
 - Public documentation to source-check before merge: OpenSCAD manual, CadQuery assembly/STEP docs, build123d import/export docs, FreeCAD OpenSCAD workbench and import/export docs, FreeCAD issue #19795, KiCad 3D export docs, SolidWorks STEP docs, prostep AP242 overview.
