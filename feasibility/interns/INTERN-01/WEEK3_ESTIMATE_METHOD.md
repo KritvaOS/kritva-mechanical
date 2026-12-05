@@ -1,6 +1,6 @@
 # INTERN-01 Week 3/4 — Research-backed scenario estimates
 
-**Status:** PROPOSED paper feasibility estimates; authored 2026-11-28; D-003 remains HOLD. These are conditional engineering estimates, not an approved design, released BOM, supplier quotation, procurement budget, test result, or safety approval.
+**Status:** PROPOSED paper feasibility estimates; authored 2026-11-28, revised 2026-12-05; D-003 remains HOLD. These are conditional engineering estimates, not an approved design, released BOM, supplier quotation, procurement budget, test result, or safety approval.
 
 ## 1. Scope and method
 
@@ -18,10 +18,10 @@ The mass model has three configurations: an economy joint-module screen, a nomin
 | S02 | Makiina medium actuator | 10 Nm rated continuous up to 75 rpm, 22 Nm burst, 117 rpm maximum, 0.240 kg, 24 V, USD 90. | Manufacturer page calls results preliminary lab tests; price excludes unlisted shipping/import costs. |
 | S03 | CubeMars AK70-10 | 8.3 Nm rated, 24.8 Nm peak, 0.621 kg, USD 398.90–498.90. | Rated output is below the 10 Nm M reference; 24/48 V variants are shown. |
 | S04 | CubeMars AK10-9 V3.0 KV60 | 18 Nm rated, 53 Nm peak, 0.940 kg, 48 V, USD 698.90–798.90. | Stronger than the M reference but still below the proposed 25–40 Nm L continuous band; 48 V conflicts with the 24 V concept direction. |
-| S05 | IndiaMART AK80-8 KV60 listing | 10 Nm rated, 48 V, ₹113,980 per unit, seller marks price excluding taxes. | Seller listing; mass not published. Used for price sensitivity only, not mass. |
+| S05 | IndiaMART AK80-8 KV60 listing | 10 Nm rated, 48 V, ₹113,980 per unit, seller marks price excluding taxes. | Low-medium-confidence seller price snapshot; no independent quotation or availability confirmation. Used for price sensitivity only, not mass or a landed quote. |
 | S06 | Flowntro T25-40 profile | 40 Nm continuous, 80 Nm peak, 23 rpm, 1.5 kg, USD 4,500. | Third-party profile explicitly says HEBI has not claimed/confirmed it. Use only as a low-confidence L-class price/mass stress case, not a verified offer. |
 | S07–S09 | Material data and market proxy | 6061 density 2,700 kg/m³; 20×20×2 mm tube calculates to 0.3888 kg/m; 40×40×3 mm calculates to 1.1988 kg/m. 6061 plate proxy ₹400–430/kg, ex-Mumbai and page reports 7% GST included. | Material price is a vendor-published planning proxy, not a quote for the exact tube/grade/quantity. No structural allowable is inferred from density or a generic datasheet. |
-| S10 | CNC rate guide | ₹200–600/hour for turning/milling examples; higher rates for VMC/5-axis; underlying Ludhiana card dates to 2021. | ₹600/hour is the planning rate used here. Time per concept is an analyst allowance pending drawings. |
+| S10 | CNC rate guide | ₹200–600/hour for turning/milling examples; higher rates for VMC/5-axis; underlying Ludhiana card dates to 2021. | Medium-low-confidence planning source. ₹600/hour is an analyst-selected planning rate; time per concept is an analyst allowance pending drawings, not a supplier quote. |
 | S11–S12 | Battery and BMS | 22.2 V, 10 Ah 6S pack ₹6,899, listed mass 1.600 kg, no BMS; 6S 20 A BMS ₹629 and 0.045 kg. | 8 Ah and 6 Ah values are linear capacity-scaled scenarios. 20 A is a planning battery limit, not proof of peak-current suitability. |
 | S13 | Higher-capacity battery reference | 22.2 V, 40 Ah, ₹73,559, 2.65 kg shipping weight. | Shipping mass is an upper packaging proxy, not bare pack mass. Not selected as a baseline. |
 | S14 | OAK-D Lite camera | ₹36,799 including GST; 0.102 kg; 4 TOPS listed. | Optional sensor branch; not included in QR-02 or QR-04 baseline mass. |
@@ -112,33 +112,35 @@ For both quadrupeds, the full robot weight is assigned to one stance leg as a co
 
 ## 5. Cost model and ceiling comparison
 
-The baseline includes joint modules, computer, structural material, estimated machine time, a sourced PSU/battery branch, basic harness/safety allowance, DA-04 drive motors and the listed light grippers/camera where applicable. Optional camera price is shown in the component tables; the QR-02/QR-04 mass baselines exclude it. Material cost uses ₹430/kg; machining uses ₹600/hour; allowances are described in the concept COST_MODEL files. Taxes on Indian list prices are treated as shown by the source; an 18% import-tax sensitivity is shown separately for foreign actuators. Freight and customs duty are excluded from all foreign-import subtotals, so these are not landed quotations. Battery scenarios use a 22.2 V nominal pack while several actuator/drive listings specify 24 V; direct compatibility and any voltage conditioning are not established or priced.
+The baseline includes joint modules, computer, structural material, estimated machine time, a sourced PSU/battery branch, basic harness/safety allowance, DA-04 drive motors and the listed light grippers/camera where applicable. Optional camera price is shown in the component tables; the QR-02/QR-04 mass baselines exclude it. Material cost uses ₹430/kg; machining uses S10's medium-low-confidence CNC guide rate of ₹600/hour and analyst-estimated hours, not a supplier quote; allowances are described in the concept COST_MODEL files. Taxes on Indian list prices are treated as shown by the source; an 18% import-tax sensitivity is shown separately for foreign actuators. Freight and customs duty are excluded from all foreign-import subtotals, so these are not landed quotations. Battery scenarios use a 22.2 V nominal pack while several actuator/drive listings specify 24 V; direct compatibility and any voltage conditioning are not established or priced.
 
 | Concept | Economy 10 Nm price case (INR) | 18% actuator-tax sensitivity (INR) | Load-/L-class alternative before couplers and import costs | ₹2 lakh reading |
 |---|---:|---:|---:|---|
-| DA-01 | 112,773 | 121,804 | 746,480 using six local AK80-8 listings at ₹113,980 each, pre-tax | Economy scenario is below ceiling; local-price case is not. |
-| QR-02 | 166,503 | 184,565 | 1,138,605 load-only hybrid (eight sagittal axes paired with AK10-9 plus four Makiina abduction units); full 12-axis L-role paired AK10-9 lower bound ₹1,624,657; 12 T25-40 profiles ₹5,083,507, low confidence | Static-load 10 Nm option is below ceiling; paired 18 Nm modules per L joint exceed it before couplers. T25-40 price is an unconfirmed third-party sensitivity. |
+| DA-01 | 112,773 | 121,804 | 746,480 using six local AK80-8 listings at ₹113,980 each, pre-tax (S05 low-medium-confidence seller listing, not a quote) | Economy scenario is below ceiling; local-price case is not. |
+| QR-02 | 166,503 | 184,565 | 1,138,605 load-only hybrid (eight sagittal axes paired with AK10-9 plus four Makiina abduction units); full 12-axis L-role paired AK10-9 lower bound ₹1,624,657; 12 T25-40 profiles ₹5,083,507 (S06 low-confidence third-party profile; HEBI has not confirmed it) | Static-load 10 Nm option is below ceiling; paired 18 Nm modules per L joint exceed it before couplers. T25-40 price is an unconfirmed stress case, not an offer. |
 | DA-04 | 175,052 | 187,093 | 288,202 with two 18 Nm AK10-9 shoulder modules replacing the 10 Nm parts | Budget case is below ceiling but fails the 1 kg shoulder screen; the torque-upgraded scenario exceeds it. |
-| QR-04 | 170,584 | 188,646 | 396,885 load-only hip-flexion upgrade; full 12-axis L-role paired AK10-9 lower bound ₹1,628,738; 12 T25-40 profiles ₹5,087,588, low confidence | Economy case is below ceiling but misses high hip-flexion screen; load-upgraded and L-role cases exceed it. |
+| QR-04 | 170,584 | 188,646 | 396,885 load-only hip-flexion upgrade; full 12-axis L-role paired AK10-9 lower bound ₹1,628,738; 12 T25-40 profiles ₹5,087,588 (S06 low-confidence third-party profile; HEBI has not confirmed it) | Economy case is below ceiling but misses high hip-flexion screen; load-upgraded and L-role cases exceed it. |
 
-These are scenario comparisons, not one averaged price. Where a low-cost candidate fails the load screen or the proposed family role, it is not described as an affordable feasible design. The AK80-8 local price is a seller listing; T25-40 is a low-confidence third-party profile; CubeMars/Makiina prices are foreign product-page prices. Customs tariff and shipment are not guessed. The study criterion is the ₹2,00,000 ceiling in EVALUATION_CRITERIA.md / FREQ-032.
+These are scenario comparisons, not one averaged price. Where a low-cost candidate fails the load screen or the proposed family role, it is not described as an affordable feasible design. CubeMars/Makiina prices are foreign product-page prices. Customs tariff and shipment are not guessed. The study criterion is the ₹2,00,000 ceiling in EVALUATION_CRITERIA.md / FREQ-032.
 
 ## 6. Comparison scorecard update
 
-EVALUATION_CRITERIA.md permits provisional scores supported by traceable ESTIMATE evidence. These scores use all seven proposed weights, but cover only four of twelve concepts and remain a partial four-concept comparison, not CP4 or a final recommendation.
+The proposed criteria allow estimate-supported provisional scores, but EC-05 requires evidence of how each concept supports Kritva Core, Edge, Sense and Motion demonstrations. This four-concept mechanical package does not establish that mapping, so EC-05 is NOT SCORED for all four concepts. The other six criteria represent 80% of proposed weight. EC-03 and HG-01 use the same economy baseline across all concepts; role/load alternatives stay separate under HG-02.
 
-| Criterion (weight) | DA-01 | QR-02 | DA-04 | QR-04 | Reason for score |
-|---|---:|---:|---:|---:|---|
-| EC-01 Mechanical feasibility (20%) | 4 | 3 | 2 | 2 | Fixed base is simplest; quadrupeds carry long-link and contact assumptions; DA-04 has mobile/tall tipping exposure. |
-| EC-02 Actuator compatibility (15%) | 4 | 2 | 3 | 2 | DA-01 torque screen fits 10 Nm; QR-02 static screen fits but L role conflicts; DA-04 1 kg shoulder branch needs >10 Nm; QR-04 high hip-flexion case exceeds 10 Nm. |
-| EC-03 Hardware cost (20%) | 3 | 2 | 2 | 1 | Economy scenario is under the ceiling, but compatible higher-torque/L alternatives exceed it for QR-04 and the high-payload DA-04 branch. |
-| EC-04 Fabrication simplicity (10%) | 4 | 3 | 2 | 2 | Fixed tabletop packaging is simplest; long legs, moving base and alignment add work. |
-| EC-05 Platform demonstration value (20%) | 3 | 4 | 5 | 4 | DA-04 combines mobility and arms; quadrupeds demonstrate locomotion; DA-01 is a controlled manipulation platform. |
-| EC-06 Modularity and upgrade (10%) | 3 | 3 | 3 | 4 | QR-04 has the clearest modular body/leg interface concept, still only an indicative interface. |
-| EC-07 Mechanical safety (5%) | 3 | 2 | 2 | 2 | Pinch/overturning, gait/contact and mobile-base hazards remain paper-assessed, not validated. |
-| **Weighted total (out of 5)** | **3.45** | **2.80** | **2.85** | **2.40** | Weights sum to 100%; provisional estimate-only scores. |
+| Criterion (proposed weight) | DA-01 | QR-02 | DA-04 | QR-04 |
+|---|---:|---:|---:|---:|
+| EC-01 Mechanical feasibility (20%) | 4 | 3 | 2 | 2 |
+| EC-02 Actuator compatibility (15%) | 4 | 2 | 3 | 2 |
+| EC-03 Hardware cost (20%) | 3 | 2 | 2 | 2 |
+| EC-04 Fabrication simplicity (10%) | 4 | 3 | 2 | 2 |
+| EC-05 Platform demonstration value (20%) | NOT SCORED | NOT SCORED | NOT SCORED | NOT SCORED |
+| EC-06 Modularity and upgrade (10%) | 3 | 3 | 3 | 4 |
+| EC-07 Mechanical safety (5%) | 3 | 2 | 2 | 2 |
+| **Scored weight** | **80%** | **80%** | **80%** | **80%** |
+| **Unscored weight** | **20%** | **20%** | **20%** | **20%** |
+| **Weighted subtotal / 5 (not normalized)** | **2.85** | **2.00** | **1.85** | **1.80** |
 
-Partial ordering among the four assigned concepts is DA-01 (3.45), DA-04 (2.85), QR-02 (2.80), QR-04 (2.40). This replaces the earlier 85%-weighted ordering because the new research supports an explicit provisional EC-02 estimate. It does not rank the other eight concepts, and does not satisfy CP4. Hard gates remain separate: D-003 is respected; the budget/actuator/safety gates are conditional or not passed where the load-compatible scenario exceeds budget or stability is unvalidated.
+These are unnormalized subtotals over the scored 80%; the missing weight is not set to zero or redistributed. EC-05 could mathematically contribute 0.00–1.00 points at its 20% weight, but that interval is not a score. The baseline total intervals are DA-01 2.85–3.85, QR-02 2.00–3.00, DA-04 1.85–2.85 and QR-04 1.80–2.80, so a complete ordering or shortlist is not supported. Safety- and actuator-emphasis weight sensitivities, per-score assumptions/uncertainty, minimum-evidence status and independent gates are in [COMPARISON_MATRIX.md](COMPARISON_MATRIX.md). The scored-only subtotal order is not CP4, a full 12-concept ranking or a final recommendation.
 
 ## 7. Scope branches replacing placeholders
 
