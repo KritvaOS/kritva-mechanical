@@ -1,9 +1,9 @@
 # Kritva Mechanical CAD Workflow
 
-Status: PROPOSED
+Status: ACCEPTED (documentation policy only; future implementation remains gated)
 Implementation Gate: HOLD (D-003)
-Owner Approval: PENDING (policy stays PROPOSED; open items recorded in kritva-program D-193, units and axis convention in D-192)
-Revision: v4, 2026-12-04 (adds section 16 change control, states that the evaluation weights stay proposed, and adds the licence of Kritva's own CAD files as an open decision; no change to status, gate or any recorded decision. v3 corrected the unverified DA-02 frame statement in section 7 and updated open decisions after owner acceptance in chat)
+Owner Approval: Accepted by the owner (Dinesh, chat, 2026-12-04), recorded as kritva-program D-194 for revision v4 at commit cb5871fe258fd7b0241820438094eb8edeccf9ce; open items recorded in D-193, units and axis convention in D-192
+Revision: v4.1, 2026-12-06 (header only: Status and Owner Approval now record D-194; the body is identical to v4, the revision D-194 accepts). Earlier: v4, 2026-12-04 (adds section 16 change control, states that the evaluation weights stay proposed, and adds the licence of Kritva's own CAD files as an open decision; no change to status, gate or any recorded decision. v3 corrected the unverified DA-02 frame statement in section 7 and updated open decisions after owner acceptance in chat)
 Intended path: `docs/CAD_WORKFLOW.md` in KritvaOS/kritva-mechanical
 Maintenance: owner-maintained. This is not an intern deliverable (INTERN_ASSIGNMENTS section 5 bars interns from editing common documents).
 
