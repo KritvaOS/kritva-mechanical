@@ -9,7 +9,7 @@
 | Owner | Dinesh |
 | Assigned Intern | INTERN-01 |
 | Version | 0.3.0 |
-| Last Updated | 2026-10-31 |
+| Last Updated | 2026-12-05 |
 | Authority | Feasibility study; subject to owner review |
 | Related Documents | `feasibility/STUDY_PLAN.md`, `feasibility/REQUIREMENTS_REGISTER.md`, `docs/images/ARTWORK_MANIFEST.json`, `REQUIREMENTS.md`, `ARCHITECTURE.md` |
 
@@ -23,7 +23,7 @@ QR-04 is the long-leg, higher-ground-clearance quadruped aimed at longer stride,
 - Family: Legged
 - Complexity: High (relative engineering category, not a validated assessment)
 - Assigned intern: INTERN-01
-- Assessment revision: Week 3/4 scenario assessment drafted (PROPOSED; owner review pending)
+- Assessment revision: Week 4 paper assessment drafted (PROPOSED; owner review pending)
 
 ## 2. Reference Artwork
 
@@ -117,8 +117,8 @@ Routes as labelled on the cross-section sheet. No harness design is implied.
 ## 9. Risks and Unknowns
 
 1. The body mounting interface (D7) is not on the concept sheet; its loads and tolerance effects are UNKNOWN until the owner decides.
-2. Dynamic locomotion: long legs with the printed 3 DOF need high joint torque and speed; peak torque and impact loads are not derived.
-3. Mass: 5 â 7 kg (est.) with long legs raises leg inertia; actuator sizing and S/M/L compatibility are unassessed.
+2. The static one-leg load screen gives 11.31 N·m at the upper hip-flexion pose for 7.43 kg and 11.42 N·m at the 7.50 kg rounded review mass, after the stated 1.5× factor. These are not dynamic gait, impact or continuous-duty requirements.
+3. The 7.43 kg estimate exceeds the printed 5–7 kg target by 0.43 kg before the optional camera; the camera case is 7.53 kg. The 10 N·m economy reference misses the upper hip-flexion screen and is below the proposed L-role band; no actuator is selected.
 4. Carbon links and composite options are named without any process, cost or supplier assessment.
 5. Battery runtime and thermal behaviour in a closed body are not assessed.
 
@@ -138,7 +138,7 @@ The two sheets now agree on four legs, 3 DOF per leg, 12 actuators, body 450 Ã�
 
 ## 11. Feasibility Activity
 
-Week 1 reference-study work and Week 2 architecture work are documented in the linked concept files. Week 2 scope is preliminary mechanical configuration, dimensions, joint layout, interfaces and mass assumptions.
+Week 1/2 architecture and interface evidence and Week 3/4 paper screens are linked below. All printed artwork values remain concept targets, not approved requirements.
 
 - Architecture and configuration: `ARCHITECTURE.md`.
 - Preliminary mechanical assessment, load paths, workspace/stability/stiffness/serviceability questions: `MECHANICAL_ANALYSIS.md`.
@@ -150,7 +150,13 @@ Week 1 reference-study work and Week 2 architecture work are documented in the l
 - Source traceability: `references/SOURCE_REGISTER.md`.
 - Open questions and qualitative risks: `OPEN_QUESTIONS.md`.
 
-No torque/speed, structural strength, stability, S/M/L compatibility, mass breakdown or cost result is claimed unless a traceable calculation is added. No simulation, bench or physical evidence is claimed. Mechanical HOLD D-003 remains active.
+### Week 4 paper disposition
+
+- **Mass and cost:** the 7.43 kg camera-excluded estimate is 0.43 kg above the printed 5–7 kg target; the optional-camera case is 7.53 kg. The ₹170,584 economy case includes the optional camera. Four 18 N·m hip-flexion upgrades raise the estimate to ₹396,885 before landed costs. See `MASS_BUDGET.md` and `COST_MODEL.md`.
+- **Load screen:** the high hip-flexion cases are 11.31 N·m at 7.43 kg and 11.42 N·m at 7.50 kg after the stated 1.5× planning factor. The full-weight-on-one-leg and hip-yaw offset assumptions are conservative static sensitivities, not gait or tipping validation. See `ACTUATOR_ANALYSIS.md`, `MECHANICAL_ANALYSIS.md` and the linked calculation.
+- **Paper recommendation:** do not claim the 10 N·m economy case covers the upper hip-flexion screen or satisfies the proposed L role. Resolve the target-mass gap, mounting-interface decision and dynamic requirements before any shortlist decision; no actuator or interface is selected.
+
+The linked calculations are estimates only. No buckling, fatigue, fastener capacity, impact, gait, traction, verified stability margin, FEA, simulation, bench or physical result is claimed. Mechanical HOLD D-003 remains active.
 
 ## 12. Revision and Traceability
 
@@ -164,18 +170,18 @@ No torque/speed, structural strength, stability, S/M/L compatibility, mass break
 
 ## 13. Folder Contents
 
-| File / folder | Purpose | Week 2 status |
+| File / folder | Purpose | Current status |
 |---|---|---|
-| `README.md` | Existing concept overview and study tracking | Sections 11 and 13â16 proposed for update |
+| `README.md` | Concept overview and study tracking | Week 4 paper disposition recorded; owner review pending |
 | `REQUIREMENTS.md` | Concept requirements, assumptions and unknowns | Retain Week 1 register; update only if traceable |
 | `ARCHITECTURE.md` | Configuration, dimension schedule, joints, DOF and assemblies | Updated for Week 2 |
-| `MECHANICAL_ANALYSIS.md` | Load paths, workspace, stability, stiffness, serviceability | Preliminary qualitative assessment; calculations incomplete |
+| `MECHANICAL_ANALYSIS.md` | Load paths, workspace, stability, stiffness, serviceability | Conservative static load-sharing screen documented; no structural verification |
 | `ACTUATOR_ANALYSIS.md` | Every joint's torque/speed/ROM/duty/S-M-L status | Sourced paper screens documented; exact ROM/duty requirements remain unapproved |
 | `INTERFACES.md` | Mechanical, compute, power, sensors, communication and cable provisions | Concept-level inventory; detailed interfaces TBD |
 | `MASS_BUDGET.md` | Mass assumptions and subsystem budget | Sourced economy/nominal/high scenarios; estimates, not measured mass |
 | `COST_MODEL.md` | Preliminary cost categories | Source-linked planning scenarios; not supplier quotations |
-| `OPEN_QUESTIONS.md` | Decisions, unknowns, dependencies and risks | Updated for Week 2 |
-| `calculations/` | Calculation notes | `WEEK2_ARCHITECTURE_CHECKS.md`; no unsupported loads calculated |
+| `OPEN_QUESTIONS.md` | Decisions, unknowns, dependencies and risks | Week 4 alternatives and owner decisions recorded |
+| `calculations/` | Calculation notes | `WEEK2_ARCHITECTURE_CHECKS.md`, `CALC-QR04-01_leg_torque_screen.md`; estimates only |
 | `references/` | Source register | `SOURCE_REGISTER.md` |
 | `reviews/` | Concept-level review record | `WEEK2_CONCEPT_REVIEW.md`; not reviewed |
 | `sketches/` | Paper sketches only | `WEEK2_CONCEPT_SKETCH.svg`; not CAD |
@@ -184,28 +190,24 @@ No `cad/` directory is permitted under HOLD D-003.
 
 ## 14. Current Assessment
 
-**Week 2 state: IN_PROGRESS / NOT_REVIEWED.** The concept's mechanical configuration, available dimensions, joint instances, major assemblies, conceptual interfaces, published mass target and initial mechanical concerns are documented in the linked files. Every artwork quantity remains `CONCEPT_TARGET`; every unsupported joint range, torque, speed, mass contribution, interface dimension and centre-of-mass value remains TBD/UNKNOWN.
+**Week 4 paper state: DRAFTED / NOT_REVIEWED.** The configuration, paper load/actuator screens, mass and cost scenarios are documented in the linked files. Every artwork quantity remains `CONCEPT_TARGET`; unsupported joint ranges, speed/duty requirements, interface dimensions, battery properties and centre-of-mass values remain TBD/UNKNOWN. This summary does not change task or acceptance status.
 
 Concept-specific configuration: Four symmetric long-leg assemblies on a central rigid body; three joints per leg: hip abduction/adduction, hip flexion/extension and knee flexion/extension. Baseline is 12 actuators. No ankle or foot actuator is in the current baseline. Feet are conceptually rubber/PU or interchangeable rubber/TPU; optional top RGB-D/IMU sensor module is height adjustable in the cross-section only. The cross-section also shows an indicative 4 Ã M5 / 2 Ã Ã5 mm dowel body mounting interface that requires owner review.
 
 Open artwork / owner decisions: Confirm disposition of cross-section-only 4 Ã M5 / 2 Ã Ã5 mm dowel body mount.
 
-The preliminary mechanical assessment is qualitative. No strength, stiffness, stability, gait, workspace, collision, actuator compatibility or budget compliance has been proven.
+The mechanical and actuator results are scenario screens. No buckling, fatigue, fastener capacity, impact, gait, traction, verified stability margin, thermal-duty or physical performance has been proven; budget comparison is based on estimates, not quotations.
 
 ## 15. Checkpoint Progress
 
-| Week 2 item | Status | Evidence |
+| Week 4 deliverable | Status | Evidence |
 |---|---|---|
-| Mechanical configuration | IMPLEMENTED IN OVERLAY; review pending | `ARCHITECTURE.md` |
-| Available dimensions with units and source labels | IMPLEMENTED IN OVERLAY; owner review pending | `ARCHITECTURE.md` section 2 |
-| DOF and joint instance mapping | IMPLEMENTED IN OVERLAY; ROM/frames TBD where absent | `ARCHITECTURE.md`, `ACTUATOR_ANALYSIS.md` |
-| Major assemblies and conceptual interfaces | IMPLEMENTED IN OVERLAY; not released | `ARCHITECTURE.md`, `INTERFACES.md` |
-| Preliminary mechanical assessment | IMPLEMENTED QUALITATIVELY; calculations incomplete | `MECHANICAL_ANALYSIS.md` |
-| Mass assumptions | IMPLEMENTED AS TRACEABILITY / UNKNOWN REGISTER; no component mass estimate | `MASS_BUDGET.md` |
-| Sketch | IMPLEMENTED IN OVERLAY; schematic only | `sketches/WEEK2_CONCEPT_SKETCH.svg` |
-| CP2 contribution | DRAFTED for INTERN-01 concept only | `feasibility/interns/INTERN-01/CP2_CONTRIBUTION.md` |
-| Week 3/4 paper calculations | COMPLETED as sourced scenarios | See linked calculations and estimate method; no CAD or physical verification |
-| Owner/reviewer acceptance | NOT RUN | Requires review against exact repository commit |
+| Architecture, dimensions and interfaces | DOCUMENTED; review pending | `ARCHITECTURE.md`, `INTERFACES.md` |
+| CP2 contribution | DRAFTED; owner review pending | `feasibility/interns/INTERN-01/CP2_CONTRIBUTION.md` |
+| Torque, speed and one-leg load screens | DRAFTED as assumption-based estimates; not validated | `ACTUATOR_ANALYSIS.md`, `MECHANICAL_ANALYSIS.md`, `calculations/CALC-QR04-01_leg_torque_screen.md` |
+| Mass and cost scenarios | DOCUMENTED as estimates; not measured or quoted | `MASS_BUDGET.md`, `COST_MODEL.md` |
+| Week 4 disposition and owner questions | DRAFTED; no design selection implied | `OPEN_QUESTIONS.md`, this README |
+| Owner/reviewer acceptance | NOT RUN | Requires review against the exact PR commit |
 
 ## 16. Open Decisions
 

@@ -9,7 +9,7 @@
 | Owner | Dinesh |
 | Assigned Intern | INTERN-01 |
 | Version | 0.3.0 |
-| Last Updated | 2026-10-31 |
+| Last Updated | 2026-12-05 |
 | Authority | Feasibility study; subject to owner review |
 | Related Documents | `feasibility/STUDY_PLAN.md`, `feasibility/REQUIREMENTS_REGISTER.md`, `docs/images/ARTWORK_MANIFEST.json`, `REQUIREMENTS.md`, `ARCHITECTURE.md` |
 
@@ -23,7 +23,7 @@ DA-01 is the simplest dual-arm concept in the study: two 3-DOF arms on a compact
 - Family: Dual-arm
 - Complexity: Low (relative engineering category, not a validated assessment)
 - Assigned intern: INTERN-01
-- Assessment revision: Week 3/4 scenario assessment drafted (PROPOSED; owner review pending)
+- Assessment revision: Week 4 paper assessment drafted (PROPOSED; owner review pending)
 
 ## 2. Reference Artwork
 
@@ -118,10 +118,10 @@ Routes as labelled on the cross-section sheet. No harness design is implied.
 
 ## 9. Risks and Unknowns
 
-1. Torso width (cross-section only) and wrist terminology are open (D3, D4); anything size-dependent is UNKNOWN until the owner decides.
+1. Torso width (cross-section only) and wrist terminology remain owner decisions (D3, D4); size-dependent conclusions remain conditional.
 2. Reach and width: the concept sheet prints 350 mm reach per side, 700 mm total reach and 700 mm overall width with a 300 mm base. These cannot describe the same arm posture without a stated pose. This is an observation by the author of this README, not a verified finding; the intern should establish the pose each number refers to.
-3. Tabletop stability and base loading under arm motion with the target payload: UNKNOWN, not calculated.
-4. Actuator sizing: torque and speed per joint are not derived; S/M/L compatibility is unassessed.
+3. Tabletop support has an optimistic static screen, not a pass: at 6.33 kg and a 250 mm footprint depth, the centered-mass restoring moment is 7.76 N·m; two fully extended conditional shoulder-pitch branches produce 4.99 N·m combined. Actual arm/base centre of mass, clamp condition and acceleration remain unresolved.
+4. Joint torque/speed screens now exist. The conditional shoulder-pitch branch is 4.77 N·m at the stated 1.5× screen; the 10 N·m Makiina reference clears that modeled load, while the 4 N·m HEBI T5-4 does not. No actuator is selected, and S/M/L role, speed, thermal duty and range compatibility are not established.
 5. Cable routing through three joints per arm, and thermal management of enclosed drivers: UNKNOWN.
 6. Weight 5 â 8 kg (est.) and payload 0.1 â 0.2 kg are printed targets with no stated basis.
 7. Gripper actuation, force sensing and camera arrangement are optional and undecided.
@@ -140,7 +140,7 @@ After the regeneration the two sheets agree on width 700 mm, height 400 mm, base
 
 ## 11. Feasibility Activity
 
-Week 1 reference-study work and Week 2 architecture work are documented in the linked concept files. Week 2 scope is preliminary mechanical configuration, dimensions, joint layout, interfaces and mass assumptions.
+Week 1/2 architecture and interface evidence and Week 3/4 paper screens are linked below. All printed artwork values remain concept targets, not approved requirements.
 
 - Architecture and configuration: `ARCHITECTURE.md`.
 - Preliminary mechanical assessment, load paths, workspace/stability/stiffness/serviceability questions: `MECHANICAL_ANALYSIS.md`.
@@ -152,7 +152,13 @@ Week 1 reference-study work and Week 2 architecture work are documented in the l
 - Source traceability: `references/SOURCE_REGISTER.md`.
 - Open questions and qualitative risks: `OPEN_QUESTIONS.md`.
 
-No torque/speed, structural strength, stability, S/M/L compatibility, mass breakdown or cost result is claimed unless a traceable calculation is added. No simulation, bench or physical evidence is claimed. Mechanical HOLD D-003 remains active.
+### Week 4 paper disposition
+
+- **Mass and cost:** the 6.33 kg central estimate is within the printed 5–8 kg target, while the 4.53/8.74 kg low/high scenarios straddle it. The ₹112,773 central cost case includes the optional camera/mast and two demonstration gripper kits; it is not a bare baseline and excludes foreign shipping/customs. See `MASS_BUDGET.md` and `COST_MODEL.md`.
+- **Load screen:** the 4.77 N·m conditional shoulder-pitch result and 7.76 N·m optimistic support-edge result are assumption-based comparisons, not structural or stability validation. See `ACTUATOR_ANALYSIS.md` and `MECHANICAL_ANALYSIS.md`.
+- **Paper recommendation:** keep the concept unresolved for owner review until the wrist axis, torso-width status, reach pose/datum and tabletop support/centre-of-mass assumptions are settled. Do not infer design approval or rank it from these screens.
+
+The linked calculations are estimates only. No strength, deflection, verified stability margin, FEA, simulation, bench or physical result is claimed. Mechanical HOLD D-003 remains active.
 
 ## 12. Revision and Traceability
 
@@ -166,18 +172,18 @@ No torque/speed, structural strength, stability, S/M/L compatibility, mass break
 
 ## 13. Folder Contents
 
-| File / folder | Purpose | Week 2 status |
+| File / folder | Purpose | Current status |
 |---|---|---|
-| `README.md` | Existing concept overview and study tracking | Sections 11 and 13â16 proposed for update |
+| `README.md` | Concept overview and study tracking | Week 4 paper disposition recorded; owner review pending |
 | `REQUIREMENTS.md` | Concept requirements, assumptions and unknowns | Retain Week 1 register; update only if traceable |
 | `ARCHITECTURE.md` | Configuration, dimension schedule, joints, DOF and assemblies | Updated for Week 2 |
-| `MECHANICAL_ANALYSIS.md` | Load paths, workspace, stability, stiffness, serviceability | Preliminary qualitative assessment; calculations incomplete |
+| `MECHANICAL_ANALYSIS.md` | Load paths, workspace, stability, stiffness, serviceability | Static scenario screen documented; no structural verification |
 | `ACTUATOR_ANALYSIS.md` | Every joint's torque/speed/ROM/duty/S-M-L status | Sourced paper screens documented; exact ROM/duty requirements remain unapproved |
 | `INTERFACES.md` | Mechanical, compute, power, sensors, communication and cable provisions | Concept-level inventory; detailed interfaces TBD |
 | `MASS_BUDGET.md` | Mass assumptions and subsystem budget | Sourced economy/nominal/high scenarios; estimates, not measured mass |
 | `COST_MODEL.md` | Preliminary cost categories | Source-linked planning scenarios; not supplier quotations |
-| `OPEN_QUESTIONS.md` | Decisions, unknowns, dependencies and risks | Updated for Week 2 |
-| `calculations/` | Calculation notes | `WEEK2_ARCHITECTURE_CHECKS.md`; no unsupported loads calculated |
+| `OPEN_QUESTIONS.md` | Decisions, unknowns, dependencies and risks | Week 4 alternatives and owner decisions recorded |
+| `calculations/` | Calculation notes | `WEEK2_ARCHITECTURE_CHECKS.md`, `CALC-DA01-01_joint_torque.md`; estimates only |
 | `references/` | Source register | `SOURCE_REGISTER.md` |
 | `reviews/` | Concept-level review record | `WEEK2_CONCEPT_REVIEW.md`; not reviewed |
 | `sketches/` | Paper sketches only | `WEEK2_CONCEPT_SKETCH.svg`; not CAD |
@@ -186,28 +192,24 @@ No `cad/` directory is permitted under HOLD D-003.
 
 ## 14. Current Assessment
 
-**Week 2 state: IN_PROGRESS / NOT_REVIEWED.** The concept's mechanical configuration, available dimensions, joint instances, major assemblies, conceptual interfaces, published mass target and initial mechanical concerns are documented in the linked files. Every artwork quantity remains `CONCEPT_TARGET`; every unsupported joint range, torque, speed, mass contribution, interface dimension and centre-of-mass value remains TBD/UNKNOWN.
+**Week 4 paper state: DRAFTED / NOT_REVIEWED.** The configuration, paper load/actuator screens, mass and cost scenarios are documented in the linked files. Every artwork quantity remains `CONCEPT_TARGET`; unsupported joint ranges, speed/duty requirements, interface dimensions and centre-of-mass values remain TBD/UNKNOWN. This summary does not change task or acceptance status.
 
 Concept-specific configuration: Two symmetric 3-DOF arms mounted on opposite sides of a fixed central base/torso enclosure and base plate. The central enclosure contains the conceptual compute, power-distribution and left/right motor-driver blocks. There is no mobile base. Two-finger parallel grippers are optional and may be passive or powered; powered-gripper motion is not part of the six-actuator baseline. The cross-section shows an optional adjustable camera mast; its inclusion in the baseline is not authorized.
 
 Open artwork / owner decisions: Confirm wrist axis: rotation, pitch, or another explicitly defined axis/frame.
 
-The preliminary mechanical assessment is qualitative. No strength, stiffness, stability, gait, workspace, collision, actuator compatibility or budget compliance has been proven.
+The mechanical and actuator results are scenario screens. No strength, deflection, verified stability margin, gait, collision, thermal-duty or physical performance has been proven; budget comparison is based on estimates, not quotations.
 
 ## 15. Checkpoint Progress
 
-| Week 2 item | Status | Evidence |
+| Week 4 deliverable | Status | Evidence |
 |---|---|---|
-| Mechanical configuration | IMPLEMENTED IN OVERLAY; review pending | `ARCHITECTURE.md` |
-| Available dimensions with units and source labels | IMPLEMENTED IN OVERLAY; owner review pending | `ARCHITECTURE.md` section 2 |
-| DOF and joint instance mapping | IMPLEMENTED IN OVERLAY; ROM/frames TBD where absent | `ARCHITECTURE.md`, `ACTUATOR_ANALYSIS.md` |
-| Major assemblies and conceptual interfaces | IMPLEMENTED IN OVERLAY; not released | `ARCHITECTURE.md`, `INTERFACES.md` |
-| Preliminary mechanical assessment | IMPLEMENTED QUALITATIVELY; calculations incomplete | `MECHANICAL_ANALYSIS.md` |
-| Mass assumptions | IMPLEMENTED AS TRACEABILITY / UNKNOWN REGISTER; no component mass estimate | `MASS_BUDGET.md` |
-| Sketch | IMPLEMENTED IN OVERLAY; schematic only | `sketches/WEEK2_CONCEPT_SKETCH.svg` |
-| CP2 contribution | DRAFTED for INTERN-01 concept only | `feasibility/interns/INTERN-01/CP2_CONTRIBUTION.md` |
-| Week 3/4 paper calculations | COMPLETED as sourced scenarios | See linked calculations and estimate method; no CAD or physical verification |
-| Owner/reviewer acceptance | NOT RUN | Requires review against exact repository commit |
+| Architecture, dimensions and interfaces | DOCUMENTED; review pending | `ARCHITECTURE.md`, `INTERFACES.md` |
+| CP2 contribution | DRAFTED; owner review pending | `feasibility/interns/INTERN-01/CP2_CONTRIBUTION.md` |
+| Torque, speed and static support screens | DRAFTED as assumption-based estimates; not validated | `ACTUATOR_ANALYSIS.md`, `MECHANICAL_ANALYSIS.md`, `calculations/CALC-DA01-01_joint_torque.md` |
+| Mass and cost scenarios | DOCUMENTED as estimates; not measured or quoted | `MASS_BUDGET.md`, `COST_MODEL.md` |
+| Week 4 disposition and owner questions | DRAFTED; no design selection implied | `OPEN_QUESTIONS.md`, this README |
+| Owner/reviewer acceptance | NOT RUN | Requires review against the exact PR commit |
 
 ## 16. Open Decisions
 
