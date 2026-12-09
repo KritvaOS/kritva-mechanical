@@ -31,7 +31,7 @@ The review inspected the upstream `SKILL.md` files and principal Python entry-po
 
 The upstream repository README advertises 33 skills. The repository-level `LICENSE` at the reviewed commit is MIT and requires preservation of the copyright and permission notice in copies or substantial portions.
 
-The MIT licence does not establish the licences or security posture of third-party packages, binaries, reference data, models or generated assets. The four audited skill directories do not provide a pinned dependency lockfile. Their setup instructions use unpinned `pip install` commands:
+The MIT licence does not establish the licences or security posture of third-party packages, binaries, reference data, models or generated assets. The audited skill directories do not provide a pinned dependency lockfile in the reviewed paths. Their setup instructions use unpinned `pip install` commands:
 
 - CAD: `cadquery`, with `build123d` as a fallback.
 - FEA: `gmsh`, `scikit-fem`, `matplotlib`, plus operating-system libraries.
