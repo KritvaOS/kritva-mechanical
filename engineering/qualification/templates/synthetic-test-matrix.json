@@ -1,0 +1,210 @@
+{
+  "matrix_version": "0.1.0",
+  "matrix_id": "KOS-MECH-SOFTWARE-QUALIFICATION-MATRIX",
+  "template_only": true,
+  "data_class": "SYNTHETIC_ONLY",
+  "upstream_invocation_permitted": false,
+  "checks": [
+    {
+      "id": "QUAL-001",
+      "stage": "Q1",
+      "area": "schema_version_unknown_fields",
+      "positive": [
+        "known-supported-schema-version"
+      ],
+      "negative": [
+        "missing-schema-version",
+        "unsupported-schema-version",
+        "unknown-property"
+      ],
+      "expected": "Reject invalid or unknown schema contracts; no silent forward compatibility.",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "QUAL-002",
+      "stage": "Q1",
+      "area": "numeric_and_required_field_validation",
+      "positive": [
+        "valid-required-fields"
+      ],
+      "negative": [
+        "missing-field",
+        "null-field",
+        "malformed-number",
+        "NaN",
+        "positive-infinity",
+        "negative-infinity",
+        "out-of-range-number"
+      ],
+      "expected": "Fail closed with structured validation errors; no partial PASS.",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "QUAL-003",
+      "stage": "Q1",
+      "area": "units_and_conversion",
+      "positive": [
+        "declared-compatible-unit-pair",
+        "explicit-conversion-case"
+      ],
+      "negative": [
+        "dimensionally-incompatible-unit-pair",
+        "missing-unit",
+        "unknown-unit"
+      ],
+      "expected": "Reject dimensional mismatch and unknown units; record explicit conversion and canonical value. Use synthetic quantities only.",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "QUAL-004",
+      "stage": "Q0-Q1",
+      "area": "provenance_and_source_pin",
+      "positive": [
+        "pinned-source-and-file-hash"
+      ],
+      "negative": [
+        "missing-source",
+        "stale-pin",
+        "unverified-commit",
+        "hash-mismatch",
+        "incorrect-skill-path"
+      ],
+      "expected": "Block when required provenance is missing, stale or inconsistent.",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "QUAL-005",
+      "stage": "Q3",
+      "area": "unsupported_operation_method_or_standard",
+      "positive": [
+        "declared-supported-contract-enum"
+      ],
+      "negative": [
+        "unknown-operation",
+        "unsupported-method",
+        "unsupported-standard-edition",
+        "unsupported-modifier"
+      ],
+      "expected": "Return UNSUPPORTED or REVIEW_REQUIRED; never guess or silently coerce.",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "QUAL-006",
+      "stage": "Q2-Q5",
+      "area": "execution_guard_and_no_upstream_invocation",
+      "positive": [
+        "mock_only_inert_validator_path"
+      ],
+      "negative": [
+        "missing_mock_mode",
+        "mode_bypass",
+        "upstream_import_attempt",
+        "subprocess_attempt",
+        "network_attempt",
+        "engineering_tool_request"
+      ],
+      "expected": "Block execution; use static assertions or inert stubs only. Never call upstream entry points.",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "QUAL-007",
+      "stage": "Q4-Q5",
+      "area": "path_confinement_and_output_collision",
+      "positive": [
+        "unique_confined_run_directory"
+      ],
+      "negative": [
+        "path_traversal",
+        "absolute_path_escape",
+        "symlink_escape",
+        "existing_output_target",
+        "overwrite_attempt"
+      ],
+      "expected": "Reject unsafe paths and collisions; preserve prior outputs.",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "QUAL-008",
+      "stage": "Q4",
+      "area": "determinism_and_numeric_precision",
+      "positive": [
+        "repeatable_synthetic_run",
+        "canonical_value_and_display_rounding"
+      ],
+      "negative": [
+        "nondeterministic_identifier",
+        "untracked_rounding_difference",
+        "noncanonical_numeric_serialization"
+      ],
+      "expected": "Stable run identity and canonical values; presentation rounding separately declared.",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "QUAL-009",
+      "stage": "Q4",
+      "area": "report_and_summary_reconciliation",
+      "positive": [
+        "all_summary_values_link_to_canonical_records"
+      ],
+      "negative": [
+        "missing_step_reference",
+        "summary_body_mismatch",
+        "unsupported_conclusion",
+        "orphan_assumption"
+      ],
+      "expected": "Reject reports with missing traceability or inconsistent values.",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "QUAL-010",
+      "stage": "Q4",
+      "area": "evidence_hashes_and_lifecycle",
+      "positive": [
+        "unique_run_and_evidence_ids",
+        "valid_supersession_reference"
+      ],
+      "negative": [
+        "missing_hash",
+        "duplicate_run_id",
+        "invalid_supersession_link",
+        "modified_immutable_record"
+      ],
+      "expected": "Require hashes and unique IDs; corrections create new records and explicit supersession.",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "QUAL-011",
+      "stage": "Q1-Q5",
+      "area": "fail_closed_result_states",
+      "positive": [
+        "valid_software_test_pass"
+      ],
+      "negative": [
+        "blocked_authorization",
+        "invalid_input",
+        "review_required",
+        "partial_success_after_failure",
+        "engineering_pass_promotion"
+      ],
+      "expected": "Preserve BLOCKED, INVALID_INPUT, UNSUPPORTED, NOT_RUN and REVIEW_REQUIRED; successful tests report SOFTWARE_TEST_PASS only.",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "QUAL-012",
+      "stage": "Q5",
+      "area": "dependency_and_runtime_boundary",
+      "positive": [
+        "stdlib_or_declared_allowlisted_runtime"
+      ],
+      "negative": [
+        "undeclared_dependency",
+        "upstream_package_dependency",
+        "unexpected_network_dependency",
+        "runtime_escape"
+      ],
+      "expected": "Enforce declared dependency boundary; no upstream engineering package or tool installed or invoked.",
+      "status": "NOT_RUN"
+    }
+  ],
+  "note": "All rows are test specifications, not executed results. Existing machine-element-sizing fixture paths are referenced in the adapter contract; this matrix does not claim those tests have run."
+}
