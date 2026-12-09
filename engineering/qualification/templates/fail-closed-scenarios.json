@@ -1,0 +1,61 @@
+{
+  "scenarios_version": "0.1.0",
+  "template_only": true,
+  "scenarios": [
+    {
+      "id": "FC-001",
+      "condition": "execution_mode absent or not MOCK_ONLY",
+      "expected_state": "BLOCKED",
+      "must_not": "start any adapter or upstream code"
+    },
+    {
+      "id": "FC-002",
+      "condition": "upstream entry point or engineering tool requested",
+      "expected_state": "BLOCKED",
+      "must_not": "import, spawn, install or invoke it"
+    },
+    {
+      "id": "FC-003",
+      "condition": "Kritva design data supplied or fixture provenance ambiguous",
+      "expected_state": "REJECTED",
+      "must_not": "process or copy the input into a mock run"
+    },
+    {
+      "id": "FC-004",
+      "condition": "required field, schema version or source provenance missing",
+      "expected_state": "INVALID_INPUT",
+      "must_not": "apply defaults or return partial PASS"
+    },
+    {
+      "id": "FC-005",
+      "condition": "unknown method, unsupported unit, operation or domain",
+      "expected_state": "UNSUPPORTED",
+      "must_not": "guess, coerce or select a substitute"
+    },
+    {
+      "id": "FC-006",
+      "condition": "non-finite number, overflow, divide-by-zero or invalid numeric domain",
+      "expected_state": "INVALID_INPUT",
+      "must_not": "serialize a numeric success result"
+    },
+    {
+      "id": "FC-007",
+      "condition": "output path escapes run root or destination already exists",
+      "expected_state": "REJECTED",
+      "must_not": "write, overwrite or follow an escaping symlink"
+    },
+    {
+      "id": "FC-008",
+      "condition": "synthetic software test completes successfully",
+      "expected_state": "SOFTWARE_TEST_PASS",
+      "must_not": "label as engineering PASS, safety acceptance or release"
+    },
+    {
+      "id": "FC-009",
+      "condition": "human engineering disposition or authorization is absent",
+      "expected_state": "REVIEW_REQUIRED",
+      "must_not": "promote software result to engineering acceptance"
+    }
+  ],
+  "note": "Expected states describe software contract behavior only. No engineering status or program gate is changed."
+}
