@@ -351,6 +351,20 @@ For each package, retain:
 
 A passing software qualification is scoped to the Kritva-owned software artefacts and their synthetic test set. It is not upstream-skill qualification, engineering-method validation, material/design approval, mechanical evidence, safety evidence or authorization under D-003/D-052.
 
+## 10.2 Qualification mock/sample templates
+
+The starter mock/sample template set is located at [`engineering/qualification/templates/`](qualification/templates/README.md). It contains:
+- a reusable qualification-case template;
+- a run-manifest template;
+- a per-test evidence-record template;
+- a synthetic test matrix covering all twelve minimum test groups in section 10.1;
+- nine fail-closed scenario definitions;
+- a human-readable qualification summary template.
+
+The matrix is a coverage specification, not an executed test report. Every row starts as `NOT_RUN`. The existing machine-element-sizing request/result schemas, validator, tests and synthetic fixtures remain the Q2 implementation target; the new templates do not replace them. No adapter tests, schema meta-validation or other qualification checks are claimed as passed by adding these files.
+
+Copy templates into a unique run directory rather than editing them in place. Replace placeholders only with verified software-test metadata and synthetic fixture references. Retain exact commands, runtime versions, exit codes, logs and hashes. A successful test must be recorded as `SOFTWARE_TEST_PASS`, never engineering `PASS`.
+
 ## 11. Design review, safety and acceptance boundaries
 
 Three decisions remain separate:
