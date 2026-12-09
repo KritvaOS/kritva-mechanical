@@ -13,12 +13,13 @@
 
 ## 1. Scope and method
 
-This is a bounded static review of the four P1 candidates in section 5 of [SKILL_INTEGRATION.md](SKILL_INTEGRATION.md):
+This is a bounded static review of the four P1 candidates and the first P2 candidate in section 5 of [SKILL_INTEGRATION.md](SKILL_INTEGRATION.md):
 
 - `parametric-part-cad`
 - `machine-element-sizing`
 - `quick-fea`
 - `linkage-synthesis`
+- `tolerance-stackup`
 
 The review inspected the upstream `SKILL.md` files and principal Python entry-point/source files at the exact commit above. It also inspected the linkage regression test source, the CAD defaults reference and repository-level README and MIT licence. The source tree was enumerated to identify additional files and available tests.
 
@@ -124,6 +125,42 @@ No packages were installed and no third-party licence compatibility was establis
 
 **Disposition:** static review only; execution NOT APPROVED for Kritva mechanical work. The planar-only assumptions make it unsuitable as a general humanoid joint/robot kinematics or dynamics solver.
 
+
+### 3.5 `tolerance-stackup`
+
+**Disposition: STATIC REVIEW ONLY; implementation risks require remediation before any future qualification.**
+
+**Observed source behaviour**
+
+- `SKILL.md` describes 1-D linear tolerance chains with worst-case, RSS and Monte Carlo analysis, contributor ranking and reject-rate estimation. It instructs the agent to convert GD&T to ± equivalents and permits sensitivity coefficients for linearized 2-D/3-D cases.
+- `scripts/stackup.py` reads a CSV, computes nominal/mean gap, worst-case and RSS ranges, Monte Carlo samples, percentile bounds and contributor percentages. It writes JSON plus contributor and histogram PNG files.
+- The script imports NumPy at module load and Matplotlib in the plotting path. No per-skill dependency lockfile or test file was identified in the reviewed paths. The repository README lists NumPy and Matplotlib among unpinned packages.
+- `scripts/example_chain.csv` supplies one example chain. No code was executed and the example was not processed.
+
+**Static findings and integration risks**
+
+1. **Input validation is absent.** CSV rows are converted directly to floats. There are no explicit checks for finite nominal/tolerance/direction/CPk values, non-negative tolerances, a non-empty chain, valid distribution names, or valid specification limits. Negative plus/minus values are silently converted with `abs()`; unknown distribution names silently fall through to the normal branch.
+2. **Cpk handling needs mathematical review.** For normal distributions the implementation uses `sigma = average_half_tolerance / (3 * cpk)`, where average half-tolerance is `(plus + minus)/2`. If `cpk` is intended to mean conventional process capability for an asymmetric tolerance, the nearest-side distance (the smaller of plus/minus, measured from the shifted mean) governs Cpk, not the average half-range. The current formula can therefore imply a capability different from the supplied Cpk. The intended statistical definition must be documented and independently reviewed before any future use.
+3. **Degenerate chains can fail.** An empty chain or a chain whose effective tolerances are all zero makes RSS equal zero; contributor calculation divides by `rss ** 2`. There is no guard for this case.
+4. **Monte Carlo sample count is not bounded or validated.** The CLI accepts arbitrary `--n`; zero/negative values can fail in NumPy statistics/percentile operations, while excessively large values can consume substantial memory. No explicit upper resource limit exists.
+5. **Direction and numeric domain are not constrained.** The script accepts any float as a direction/sensitivity coefficient, including non-finite values. The skill documentation allows sensitivity coefficients, so a future schema should distinguish ordinary ±1 chain signs from explicitly declared linearized sensitivity coefficients and reject non-finite values.
+6. **Specification consistency is unchecked.** There is no rejection of `lsl > usl`, and non-finite limits can enter the analysis.
+7. **Output writes are caller-controlled.** The output prefix is not confined to a dedicated workspace and JSON/PNG outputs can overwrite existing files at the supplied paths. A future adapter must enforce an allowlisted output directory and collision-safe run directory.
+8. **The Monte Carlo model needs explicit validation.** The code uses a symmetric triangular distribution around the shifted mean for asymmetric plus/minus limits, and an unbounded normal distribution. The distribution choice, process-capability interpretation, tail treatment and reject-rate confidence/uncertainty are not validated by the script. A point estimate from 200,000 samples is not itself a tolerance or process-qualification decision.
+9. **No skill-local tests were found at the expected `skills/tolerance-stackup/tests/` paths during this bounded review.** This is not a claim that no tests exist elsewhere in the repository. Known-answer, invalid-input, asymmetric-tolerance, zero-variance, sample-count and reproducibility tests are required before software qualification.
+
+**Required software-only controls**
+
+- Define a strict CSV/request schema with finite-number checks, explicit units, non-negative plus/minus tolerances, valid distributions and Cpk rules, non-empty rows, bounded sample count and ordered finite LSL/USL.
+- Define whether direction is a sign or a sensitivity coefficient; require an explicit mode and finite nonzero coefficient where applicable.
+- Fail closed on unknown distributions, invalid Cpk, zero-variance/degenerate chains and unsupported assumptions; do not silently coerce invalid input.
+- Prevent output path traversal and overwrite by writing only to a new, isolated run directory.
+- Add deterministic synthetic known-answer and negative tests for worst-case, RSS, mean shift, asymmetric tolerances, each distribution, invalid values, zero RSS, invalid sample counts, invalid limits and fixed-seed reproducibility.
+- Review the statistical model independently. These are software contract requirements, not approval to calculate or allocate tolerances for Kritva designs.
+
+**Disposition:** static review only. No upstream script, dependency, test, tolerance calculation or Kritva engineering output was executed or generated. Any future use for Kritva design work remains blocked by D-003 and requires separate authorization.
+
+
 ## 4. Cross-cutting controls
 
 | Area | Static finding | Required integration control |
@@ -131,7 +168,7 @@ No packages were installed and no third-party licence compatibility was establis
 | Execution | CAD runner executes a supplied Python script; FEA evaluates user expressions | No upstream script execution in the D-223 mock harness; future execution needs an explicit owner decision and isolated allowlisted runtime |
 | Dependencies | Setup commands are unpinned; no lockfile found in the four audited skill directories | Pin exact versions and hashes; record platform and transitive dependencies; licence/security review |
 | Inputs | CLI inputs and engineering assumptions are not uniformly schema-validated | Kritva-owned schemas, unit-bearing values, range checks, provenance and fail-closed handling |
-| Outputs | Skills produce geometry, calculations, FEA results or mechanism coordinates | D-223 mocks must emit only synthetic test records; never label them engineering evidence |
+| Outputs | Skills produce geometry, calculations, FEA results, mechanism coordinates or tolerance reports/plots | D-223 mocks must emit only synthetic test records; never label them engineering evidence |
 | Evidence | Upstream workflows describe checks, but not all checks are enforced by the scripts | Explicit check IDs, known-answer fixtures, negative tests, immutable manifests and reviewer disposition |
 | Authority | Upstream skill instructions can suggest defaults or recommendations | Kritva requirements, interfaces, owner decisions and human engineering review remain authoritative |
 
@@ -156,6 +193,9 @@ All hashes below are Git blob SHAs from the reviewed upstream tree at commit `11
 | `skills/linkage-synthesis/scripts/synth.py` | `ea20284ddb8f3b42567d550a4f6e586bc5530e3c` | Inspected |
 | `skills/linkage-synthesis/tests/test_linkage.py` | `ec11f1c6dd01f437a2a4f52397d43e142e7bd1d4` | Inspected; NOT RUN |
 | Upstream `LICENSE` | `811b884241b77b3433de4d4917937b00da58b3eb` | Inspected |
+| `skills/tolerance-stackup/SKILL.md` | `947977853d016eb6c1e2ecc0b7508f5b14880f41` | Inspected |
+| `skills/tolerance-stackup/scripts/stackup.py` | `3da66aaa06a898ec7831440e1d4fee690a05873f` | Inspected; NOT RUN |
+| `skills/tolerance-stackup/scripts/example_chain.csv` | `f3d945a09b401b32b0df2a75d5d36b92a9d0621e` | Inspected; NOT PROCESSED |
 | Upstream `README.md` | `e268617131ae950de9f23fc9acdc9dc0753271c6` | Inspected for project claims and install instructions |
 
 Other files were identified in the recursive tree but were not fully reviewed in this pass, including quick-fea hand-calculation notes, linkage example data and the CAD example part. This report is therefore not a complete per-skill audit.
@@ -168,7 +208,8 @@ Other files were identified in the recursive tree but were not fully reviewed in
 | `machine-element-sizing` | NOT_APPROVED for Kritva design calculations | Draft schema and synthetic known-answer/invalid-input test plan; formula validation remains outstanding |
 | `quick-fea` | NOT_APPROVED for execution | Specify safe declarative boundary-selector schema; do not call FEA |
 | `linkage-synthesis` | NOT_APPROVED for Kritva mechanism design | Define only a synthetic graph-schema contract; do not synthesize a Kritva mechanism |
+| `tolerance-stackup` | STATIC REVIEW ONLY; input/statistical/output controls required | Define a D-223 synthetic request/result contract and tests only; do not analyse Kritva tolerances or allocate dimensions |
 
-The recommended immediate software-only foundation has now been drafted in this PR: machine-element-sizing request/result schemas, an adapter contract, synthetic fixtures, a fail-closed validator and unit tests. The validator and tests have not been executed, and the JSON Schemas have not yet been checked with an approved Draft 2020-12 meta-validator. This work does not run the upstream calculator or produce Kritva sizing results. Owner review is still required; any move beyond static review or mock-only tests needs a separate scope decision.
+The first P2 static review (`tolerance-stackup`) is now recorded above. The recommended immediate software-only foundation has now been drafted in the earlier PR: machine-element-sizing request/result schemas, an adapter contract, synthetic fixtures, a fail-closed validator and unit tests. The validator and tests have not been executed, and the JSON Schemas have not yet been checked with an approved Draft 2020-12 meta-validator. This work does not run the upstream calculator or produce Kritva sizing results. Owner review is still required; any move beyond static review or mock-only tests needs a separate scope decision.
 
 No task ID, milestone, baseline, weight, credit, gate, HOLD flag or generated status is created or changed by this report.
