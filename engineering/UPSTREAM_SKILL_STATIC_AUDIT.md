@@ -13,7 +13,7 @@
 
 ## 1. Scope and method
 
-This is a bounded static review of the four P1 candidates and the first four P2 candidates in section 5 of [SKILL_INTEGRATION.md](SKILL_INTEGRATION.md):
+This is a bounded static review of the four P1 candidates and the first five P2 candidates in section 5 of [SKILL_INTEGRATION.md](SKILL_INTEGRATION.md):
 
 - `parametric-part-cad`
 - `machine-element-sizing`
@@ -350,7 +350,50 @@ Other files were identified in the recursive tree but were not fully reviewed in
 | `dfm-review` | STATIC REVIEW ONLY; generic rule provenance and measurement method gaps | Define only synthetic rule-applicability and provenance contracts; no Kritva geometry, process recommendations or manufacturing outputs |
 | `design-review-package` | STATIC REVIEW ONLY; FMEA/BOM/risk/evidence validation gaps | Define synthetic-only package schemas and validators; no Kritva DFMEA, BOM, cost or review package |
 | `material-selection` | STATIC REVIEW ONLY; property provenance, index semantics, unit and domain-validation gaps | Define synthetic-only property/index schemas and fail-closed validators; no Kritva material recommendation or allowables |
+| `drawing-gdt-review` | STATIC REVIEW ONLY; standard selection, GD&T grammar, extraction confidence and traceability gaps | Define synthetic-only drawing-extraction/GD&T contracts and fail-closed validators; no Kritva drawing review or red-line |
 
-The first four P2 static reviews (`tolerance-stackup`, `dfm-review`, `design-review-package` and `material-selection`) are now recorded above. The recommended immediate software-only foundation has now been drafted in the earlier PR: machine-element-sizing request/result schemas, an adapter contract, synthetic fixtures, a fail-closed validator and unit tests. The validator and tests have not been executed, and the JSON Schemas have not yet been checked with an approved Draft 2020-12 meta-validator. This work does not run the upstream calculator or produce Kritva sizing results. Owner review is still required; any move beyond static review or mock-only tests needs a separate scope decision.
+The first five P2 static reviews (`tolerance-stackup`, `dfm-review`, `design-review-package`, `material-selection` and `drawing-gdt-review`) are now recorded above. The recommended immediate software-only foundation has now been drafted in the earlier PR: machine-element-sizing request/result schemas, an adapter contract, synthetic fixtures, a fail-closed validator and unit tests. The validator and tests have not been executed, and the JSON Schemas have not yet been checked with an approved Draft 2020-12 meta-validator. This work does not run the upstream calculator or produce Kritva sizing results. Owner review is still required; any move beyond static review or mock-only tests needs a separate scope decision.
 
 No task ID, milestone, baseline, weight, credit, gate, HOLD flag or generated status is created or changed by this report.
+
+
+### 3.9 `drawing-gdt-review`
+
+**Disposition: STATIC REVIEW ONLY; not an authoritative drawing inspection or standards-conformance checker.**
+
+**Reviewed upstream source**
+
+- `skills/drawing-gdt-review/SKILL.md` — blob SHA `30ca26f7f1ba1cace1e1caeba0129936bbe78a6c`.
+- `skills/drawing-gdt-review/references/checklist.md` — blob SHA `6eaff1016a4c9d1e30b7eac33b3e1130467f0b5d`.
+- Upstream commit: `119b1a946e2ea43784f5d045057b59757a1a7dd1`; tree SHA `647d43c8e88b720d2fb5ab8b67a15fbfa3aa6162`.
+
+The skill instructs an agent to render PDF pages to PNG at 200+ dpi, inspect image/DXF views, infer whether ASME Y14.5-2018 or ISO GPS applies, infer part function, run a prose checklist, assign Critical/Major/Minor/Suggestion severities, and optionally add numbered red-line balloons to page images. The reviewed skill directory contains only the instruction file and checklist reference; no executable drawing parser, GD&T semantic engine, drawing test suite or structured output schema was present in that directory.
+
+**Static findings and integration risks**
+
+1. **Standard selection is not reliably determined by the stated cues.** The instructions suggest identifying ASME Y14.5-2018 or ISO 1101 / ISO 8015 from title-block text or a projection symbol. A projection symbol identifies projection convention, not by itself the governing dimensioning/GPS standard or edition. Drawings can invoke multiple standards or company supplements. A future contract must require an explicit controlled standard/edition and precedence declaration, with ambiguity reported as UNKNOWN rather than inferred.
+2. **Standards rules are overgeneralized and need clause-level verification.** Rules such as “flatness or straightness tolerance must be tighter than the size tolerance,” the stated tolerance hierarchy, blanket treatment of ± dimensions on position, and the general statements about profile without datums are not safe as universal pass/fail rules without feature type, applicable standard/edition, rule applicability, modifiers and drawing context. The checklist's “no obsolete symbols” rule is specifically tied to Y14.5-2018 and cannot be applied indiscriminately to ISO GPS or legacy drawings. Require each automated finding to cite the exact normative clause and applicability conditions, and independently review interpretations.
+3. **Datum establishment is not computable from the checklist alone.** “Physical, stable, and functional” and “primary datum should constrain 3 degrees of freedom” are engineering heuristics, not enough to validate a datum reference frame. The skill does not define datum-feature identification, simulator/contact constraints, degrees-of-freedom accounting, datum precedence parsing, datum targets, material-boundary modifiers or fixture/inspection context. Do not claim datum correctness from text matching.
+4. **Feature-control-frame parsing is underspecified.** The checklist gives a token order but no grammar for symbol libraries, composite frames, multiple single-segment frames, projected tolerance zones, tangent-plane/unequal/boundary modifiers, datum-feature modifiers, free-state/restraint conditions, or standard-dependent syntax. No parser, grammar, validated symbol map or negative/positive test vectors are supplied.
+5. **Basic dimensions and positional requirements need feature-context reasoning.** “Basic dimensions boxed for every positioned or profiled feature” and “position needs basic dimensions” require recognition of feature type, pattern, datum system, applicable standard and any permitted alternate dimensioning methods. The skill does not define how to distinguish basic dimensions from reference, theoretically exact or inspection dimensions across formats. Missing/ambiguous information must not be silently repaired.
+6. **Tolerance hierarchy is not universally expressible as a single scalar ordering.** The proposed form/orientation/location/size hierarchy can be misleading across different characteristics, controls, feature types and standards. A structured validator must model the actual controlled characteristic and applicable rules rather than compare arbitrary numeric tolerances globally.
+7. **Manufacturing feasibility references are external and context-sensitive.** The workflow borrows process limits from the separate `dfm-review` tables. Those tables were already identified as generic, incompletely sourced guidance. Drawing tolerances cannot be called unachievable/achievable without material, feature geometry, process route, supplier capability, measurement method and uncertainty. Avoid automatic feasibility verdicts.
+8. **Input inspection is vulnerable to incomplete visual evidence.** The prescribed 200+ dpi rasterization and visual inspection do not define PDF page-box handling, vector/text extraction validation, raster scale/calibration, scan distortion, line-weight/overlap handling, image orientation, OCR confidence, font/symbol substitution or cross-view consistency. DXF entity enumeration is not specified for units, layers, blocks, xrefs, dimensions, model/paper space or annotation scaling. A future software boundary needs explicit file-type limits, untrusted-file isolation, units/scale checks and evidence coordinates; OCR or visual ambiguity must produce INSUFFICIENT_DATA.
+9. **No confidence or uncertainty model exists.** Severity is defined by broad narrative categories, without confidence, evidence quality, rule applicability, reviewer escalation or an UNKNOWN/NOT_ASSESSED state. The proposed “Critical” label may overstate certainty when the system cannot read a symbol or dimension. Separate finding severity from extraction confidence and use REVIEW_REQUIRED for uncertain interpretation.
+10. **No structured traceability contract is supplied.** Location is given as sheet/view/zone but no stable coordinate system, source-page hash, crop/region reference, entity ID, dimension/callout text, rule ID, standard clause, extractor version or reviewer disposition schema is defined. A red-line balloon must map unambiguously to an immutable finding ID and source revision; edits must never overwrite the original drawing.
+11. **Red-line generation is an output/editing boundary.** The workflow proposes annotating page PNGs with PIL but specifies no coordinate transform, image DPI metadata, page rotation/crop transform, colour/contrast, annotation layer separation or output verification. A raster markup is not a controlled drawing revision and must not be represented as an approved drawing correction. No Kritva drawing annotation or derivative is authorized under D-003.
+12. **No skill-local executable tests or machine-readable fixtures were found in the reviewed skill directory.** The checklist is a manual prompt, not evidence of parser accuracy or standards conformance. A future D-223 software-only prototype can use only synthetic, explicitly non-engineering fixtures to test extraction schemas, parser grammar, invalid/ambiguous states, source-coordinate traceability and fail-closed behaviour. It must not process Kritva drawings or generate drawing/red-line deliverables.
+
+**Required software-only controls**
+
+- Require explicit governing standard, edition, units, projection, revision and precedence; never infer the standard from projection alone.
+- Build a versioned declarative grammar for each supported standard edition and supported drawing subset; unsupported symbols/modifiers return UNSUPPORTED / REVIEW_REQUIRED.
+- Preserve raw extracted text/symbols, source file hash, page/view/region coordinates and extraction confidence; distinguish NOT_PRESENT from NOT_READABLE and NOT_ASSESSED.
+- Require clause-level rule IDs, applicability predicates and traceable evidence for every standards finding; distinguish severity from extraction/interpretation confidence.
+- Model datum reference frames, feature types, feature-control frames, modifiers and dimension relationships explicitly; prohibit blanket scalar tolerance-hierarchy checks.
+- Treat PDFs, raster images and DXF files as untrusted inputs. Constrain parsing resources and file access; isolate any renderer/OCR/parser and validate outputs.
+- Do not assert process capability without sourced process/supplier evidence and measurement uncertainty. Generic DFM tables remain advisory only.
+- Use immutable source references and finding IDs. If a future owner-authorized mock renderer is developed, annotations must be separate derivatives with deterministic coordinate mapping and must never replace source documents.
+- Synthetic known-answer and malformed/ambiguous tests must cover standard selection, dimensions, datums, feature-control frames, modifiers, composite frames, units, drawing transforms, missing symbols and confidence thresholds. Tests must not be described as standards qualification.
+
+**Disposition:** static review only. No drawing, PDF, DXF, OCR, renderer, parser, CAD tool, GD&T calculation, checklist execution, annotation or test was run or generated. No Kritva drawing was reviewed or modified. D-003 and D-052 remain unchanged; this review does not authorize drawings with tolerances, red-lines, design corrections, inspection plans or manufacturing releases.
