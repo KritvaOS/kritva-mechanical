@@ -1,0 +1,26 @@
+{
+  "contract_version": "0.1.0",
+  "request_id": "mock-bolt-invalid-001",
+  "skill_id": "machine-element-sizing",
+  "operation": "bolt",
+  "execution_mode": "MOCK_ONLY",
+  "inputs": {
+    "size": "M8",
+    "grade": "8.8",
+    "load_N": 1200,
+    "n_bolts": 0,
+    "tensile_stress_area_mm2": 36.6,
+    "proof_strength_MPa": 600,
+    "preload_fraction": 0.7,
+    "joint_stiffness_C": 0.25,
+    "target_safety_factor": 1.5,
+    "fatigue": false
+  },
+  "provenance": {
+    "upstream_repository": "BaratiLab/mechanical-engineering-skills",
+    "upstream_commit": "119b1a946e2ea43784f5d045057b59757a1a7dd1",
+    "upstream_skill_path": "skills/machine-element-sizing",
+    "adapter_revision": "0.1.0"
+  },
+  "assumptions": []
+}

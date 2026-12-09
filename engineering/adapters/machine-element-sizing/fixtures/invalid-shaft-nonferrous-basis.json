@@ -1,0 +1,29 @@
+{
+  "contract_version": "0.1.0",
+  "request_id": "mock-shaft-invalid-basis-001",
+  "skill_id": "machine-element-sizing",
+  "operation": "shaft",
+  "execution_mode": "MOCK_ONLY",
+  "inputs": {
+    "material_class": "NONFERROUS",
+    "alternating_bending_moment_Nmm": 100,
+    "mean_bending_moment_Nmm": 50,
+    "alternating_torque_Nmm": 40,
+    "mean_torque_Nmm": 20,
+    "Kf": 1.5,
+    "Kfs": 1.4,
+    "Sut_MPa": 310,
+    "Sy_MPa": 276,
+    "fatigue_strength_MPa": 97,
+    "fatigue_strength_basis": "ENDURANCE_LIMIT",
+    "reliability": 0.95,
+    "target_safety_factor": 1.5
+  },
+  "provenance": {
+    "upstream_repository": "BaratiLab/mechanical-engineering-skills",
+    "upstream_commit": "119b1a946e2ea43784f5d045057b59757a1a7dd1",
+    "upstream_skill_path": "skills/machine-element-sizing",
+    "adapter_revision": "0.1.0"
+  },
+  "assumptions": []
+}
