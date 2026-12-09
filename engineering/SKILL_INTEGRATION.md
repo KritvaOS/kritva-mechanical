@@ -98,7 +98,6 @@ This specification itself is stored at `engineering/SKILL_INTEGRATION.md`. The c
 ## 5. Initial skill shortlist
 
 The upstream project currently advertises 33 skills. The following shortlist is based on their published skill instructions and is a candidate evaluation order, not an approval to install or execute them.
-
 | Skill | Proposed Kritva use | Important limitation / gate | Initial priority |
 |---|---|---|---|
 | `parametric-part-cad` | Parametric brackets, plates, mounts, enclosures and fixtures | Geometry generation is prohibited for Kritva while D-003 is active; CAD tool choice remains governed by CAD_WORKFLOW.md | P1 |
@@ -198,7 +197,6 @@ Use the accepted CAD workflow convention: SI-based values with units on every qu
 D-223 permits execution of Kritva-owned software adapters, validators and mock harnesses against synthetic fixtures only. It does not permit invoking upstream engineering scripts or CAD/FEA/solver tools. The following sequence is a future contract for any engineering-skill execution after a separate scope-specific owner decision lifts the applicable hold; it is not an execution authorization:
 
 When execution is eventually authorized, every skill adapter must follow this sequence:
-
 1. **Preflight:** verify authorization, hold state, task scope, inputs, revisions, units, provenance and environment.
 2. **Input freeze:** create a read-only snapshot of all inputs and record checksums.
 3. **Assumption declaration:** list missing values, defaults and idealizations. Ask for essential missing design inputs; never silently invent loads, material allowables, interface dimensions or safety factors.
@@ -286,7 +284,7 @@ Fabrication, procurement, assembly and physical testing require their own explic
 | Stage | Scope | Exit evidence | Current state |
 |---|---|---|---|
 | E0 — Paper specification | Define integration boundary, shortlist, contracts and risks | Owner-reviewed specification; no skill execution | Proposed; D-223 boundary accepted |
-| E1 — Static upstream audit | Inspect selected source, tests, licences, dependency metadata and security without running skill code | Per-skill static audit records, file hashes and pinned provenance | Four P1 candidates and the first P2 candidate (tolerance-stackup) statically reviewed at the pinned commit; five remaining P2 candidates not reviewed |
+| E1 — Static upstream audit | Inspect selected source, tests, licences, dependency metadata and security without running skill code | Per-skill static audit records, file hashes and pinned provenance | Four P1 candidates and the first two P2 candidates (tolerance-stackup, dfm-review) statically reviewed at the pinned commit; four remaining P2 candidates not reviewed |
 | E2 — Software-only mock qualification | Test Kritva-owned adapters, schemas, validators and manifests against synthetic fixtures; no upstream skill scripts or engineering tools | Reproducible mock tests, fail-closed tests and evidence package | Machine-element-sizing request/result schemas, synthetic fixtures, fail-closed validator and unit tests added; schema meta-validation and test execution remain pending |
 | E3 — Controlled engineering pilot | Apply approved skills to one explicitly authorized subsystem | Frozen inputs, engineering calculations/CAD evidence, independent review | Blocked by D-003; separate owner decision required |
 | E4 — Workflow integration | Integrate software-only manifests, validators, CI checks, regression and review packages | Passing software gates and traceable mock evidence | Permitted only within D-223 software-only boundary; not started |
@@ -297,7 +295,6 @@ A stage cannot be declared complete by elapsed time or by creating files. Its ex
 ## 13. Proposed first pilot (future, not authorized)
 
 Once robot-level work is explicitly reopened, the recommended first pilot is one actuator-to-robot joint subsystem, such as a knee or shoulder mounting assembly. The subsystem must be selected by the owner; this specification does not choose a robot concept or joint architecture.
-
 The controlled pilot would exercise the following chain:
 
 1. consume an approved actuator interface package;
