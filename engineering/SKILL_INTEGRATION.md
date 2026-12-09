@@ -268,6 +268,89 @@ A simulation or calculation is not physical-test evidence. A generated report is
 
 The upstream skill's own documented limits must be repeated in every relevant output. In particular, quick-fea is linear elastic, small-deflection analysis and does not model contact, preload or plasticity; machine-element gear sizing is screening only; linkage-synthesis is planar and revolute-only. No output may be represented as a qualified safety analysis solely because the script completed.
 
+## 10.1 Software-only qualification plan under D-223
+
+**Status: PROPOSED; no skill qualification or engineering execution is authorized by this plan.** This section defines a sequence for qualifying Kritva-owned software contracts, validators and mock orchestration only. It does not qualify upstream engineering methods, mechanical outputs, design data or safety evidence.
+
+### Qualification boundary
+
+Permitted work is limited to static source review, software schemas, adapters, manifest/evidence packaging, documentation and tests against Kritva-owned synthetic fixtures. Mock inputs must be obviously synthetic and must not represent Kritva geometry, loads, materials, tolerances, mechanisms, drawings, supplier data or engineering requirements.
+
+Explicitly prohibited under the current scope: invoking upstream skill scripts, installing/running CAD/FEA/solver/OCR/drawing-analysis tools for Kritva, processing Kritva design inputs, producing geometry/drawings/BOM/engineering calculations or engineering reports, selecting materials/components, procurement, fabrication, prototypes, physical tests or design release. Synthetic test results are software evidence only.
+
+### Work packages and sequence
+
+| Order | Work package | Deliverables | Software exit evidence | Restrictions |
+|---|---|---|---|---|
+| Q0 | Establish baseline and source inventory | Pinned upstream commit/tree; audited skill list and file hashes; dependency/licence/security inventory; explicit scope record | Provenance record is reproducible and all ten static audit sections are linked | No upstream code execution or installation |
+| Q1 | Common contract vocabulary | Versioned status/result vocabulary, provenance model, source-reference schema, assumption model, error model, immutable run-manifest schema | Schema examples validate; missing/unknown states fail closed; schemas identify their own version and compatibility | Do not create a program status schema or update generated status |
+| Q2 | Machine-element-sizing mock completion | Complete request/result contract; synthetic fixtures; fail-closed validator; validator unit tests; JSON Schema 2020-12 meta-validation evidence | Execute only Kritva-owned tests with synthetic fixtures; known-answer and negative cases pass; record exact commands, tool versions and logs | Never invoke upstream sizing code; no Kritva sizing or recommendations |
+| Q3 | Cross-skill static contracts | Candidate input/output contracts for CAD, FEA, linkage, tolerance, DFM, design review/FMEA, material, drawing/GD&T and calculation-report workflows | Each contract has explicit NOT_RUN/BLOCKED/REVIEW_REQUIRED handling, provenance and no-execution guard | Define interfaces only; do not run upstream tools or process design artefacts |
+| Q4 | Evidence packaging and report consistency | Synthetic manifest builder, source/output hashing, report reconciliation and evidence index | Repeated synthetic run is deterministic; all displayed values trace to canonical structured values and immutable inputs | No real engineering report or evidence |
+| Q5 | Integration and negative testing | CI checks for schemas, validators, manifest rules, path safety, dependency boundary and regression | CI demonstrates fail-closed behaviour when authorization, inputs, schemas, provenance or dependencies are absent | All test fixtures synthetic; no external engineering packages/tools |
+| Q6 | Owner review and disposition | Qualification summary, deviations, unresolved risks, proposed next decision | Owner explicitly accepts/rejects software-only qualification results | Owner approval does not lift D-003 or authorize engineering execution |
+
+### Required contract fields
+
+Every software-only request/result contract should account for:
+- contract ID, semantic version and schema URI/version;
+- explicit mode (`MOCK_ONLY` for the current permitted test work);
+- skill identifier, upstream commit, audited source-file hashes and adapter revision;
+- synthetic fixture identity and provenance label;
+- input fields with type, unit, allowed domain and validation rule;
+- assumptions with explicit status and owner-approved versus unapproved distinction;
+- requested operation and declared exclusions;
+- result state, structured errors, warnings and unsupported/unknown conditions;
+- evidence class and clear statement that synthetic outputs are not engineering evidence;
+- deterministic run ID, UTC timestamp, tool/runtime versions and command identity;
+- immutable input/output hashes, output media types and confined run-directory identity;
+- reviewer status, approval reference and supersession relation (left unset unless actually recorded).
+
+### Mandatory fail-closed outcomes
+
+| Condition | Required outcome |
+|---|---|
+| Mode missing or not `MOCK_ONLY` | BLOCKED; no execution |
+| Upstream entry point or engineering tool requested | BLOCKED; do not import, spawn or invoke |
+| Kritva design data or ambiguous fixture provenance supplied | REJECTED / BLOCKED |
+| Missing required input, schema version or source provenance | INVALID_INPUT / BLOCKED |
+| Unknown method, unsupported unit or domain | UNSUPPORTED / REVIEW_REQUIRED |
+| Non-finite number, overflow, divide-by-zero or invalid domain | INVALID_INPUT; no partial PASS |
+| Output path escapes the dedicated run root or already exists | REJECTED; do not overwrite |
+| Test completes successfully | SOFTWARE_TEST_PASS only; never engineering PASS or design acceptance |
+| Human engineering disposition or authorization absent | REVIEW_REQUIRED / BLOCKED for engineering use |
+
+### Minimum synthetic test matrix
+
+Tests must include positive known-answer fixtures and negative cases for:
+1. schema version and unknown-field rejection;
+2. missing, null, malformed, non-finite and out-of-range numeric values;
+3. unit dimensional mismatch and explicit unit conversion;
+4. provenance missing, stale, unpinned or incorrectly attributed;
+5. unsupported operation, method, standards edition or modifier;
+6. mode bypass, upstream import/invocation and subprocess/network attempts;
+7. path traversal, absolute paths, symlink escape and output overwrite;
+8. deterministic identifiers, canonical numeric values and rounding consistency;
+9. summary/report-to-canonical-data reconciliation;
+10. missing evidence hash, duplicate run ID and invalid supersession links;
+11. fail-closed result states and prevention of partial success;
+12. dependency allowlist and runtime boundary enforcement.
+
+Tests that probe blocked upstream invocation must do so using inert mocks/stubs or static assertions; they must not call the upstream entry points.
+
+### Qualification evidence package
+
+For each package, retain:
+- reviewed contract/schema versions and SHA-256 hashes;
+- synthetic fixture IDs and hashes;
+- exact test commands, runtime versions, timestamps and exit codes;
+- machine-readable test results and relevant logs;
+- list of skipped tests with reason;
+- known limitations, deviations and open risks;
+- reviewer and Owner disposition, if recorded.
+
+A passing software qualification is scoped to the Kritva-owned software artefacts and their synthetic test set. It is not upstream-skill qualification, engineering-method validation, material/design approval, mechanical evidence, safety evidence or authorization under D-003/D-052.
+
 ## 11. Design review, safety and acceptance boundaries
 
 Three decisions remain separate:
