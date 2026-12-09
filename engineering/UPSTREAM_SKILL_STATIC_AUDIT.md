@@ -98,7 +98,8 @@ No packages were installed and no third-party licence compatibility was establis
 **Integration risks / required controls**
 
 1. The `eval` use is a critical code-execution risk: the expression is not parsed by a safe expression grammar, and Python's built-ins remain available to `eval`. Replace it with a constrained declarative selector schema (for example, axis-aligned plane, tolerance and face-selection mode) before any future execution.
-2. STEP parsing and meshing must be treated as untrusted-input processing in an isolated runtime.3. Validate material constants, Poisson ratio, density, mesh size, force-vector shape, boundary selections and output paths before computation.
+2. STEP parsing and meshing must be treated as untrusted-input processing in an isolated runtime.
+3. Validate material constants, Poisson ratio, density, mesh size, force-vector shape, boundary selections and output paths before computation.
 4. Make equilibrium, reaction balance, mesh convergence, hand-check comparison and singularity review explicit machine-readable gates; do not infer them from the existence of a report.
 5. Even a numerically successful run cannot qualify a design or safety case by itself.
 
@@ -238,6 +239,7 @@ All hashes below are Git blob SHAs from the reviewed upstream tree at commit `11
 | `skills/dfm-review/references/process_select.md` | `2fdc068f027a995aab5663d9832a9a7033eed246` | Inspected |
 | `skills/dfm-review/references/rules.md` | `adb51fc656e8726e679e4f9acc0f3226901e56a5` | Inspected |
 | Upstream `README.md` | `e268617131ae950de9f23fc9acdc9dc0753271c6` | Inspected for project claims and install instructions |
+
 Other files were identified in the recursive tree but were not fully reviewed in this pass, including quick-fea hand-calculation notes, linkage example data and the CAD example part. This report is therefore not a complete per-skill audit.
 
 ## 6. Disposition and next software-only work
