@@ -13,7 +13,7 @@
 
 ## 1. Scope and method
 
-This is a bounded static review of the four P1 candidates and the first three P2 candidates in section 5 of [SKILL_INTEGRATION.md](SKILL_INTEGRATION.md):
+This is a bounded static review of the four P1 candidates and the first four P2 candidates in section 5 of [SKILL_INTEGRATION.md](SKILL_INTEGRATION.md):
 
 - `parametric-part-cad`
 - `machine-element-sizing`
@@ -22,8 +22,9 @@ This is a bounded static review of the four P1 candidates and the first three P2
 - `tolerance-stackup`
 - `dfm-review`
 - `design-review-package`
+- `material-selection`
 
-The review inspected the upstream `SKILL.md` files and principal Python entry-point/source files at the exact commit above. It also inspected the linkage regression test source, the CAD defaults reference and repository-level README and MIT licence. For `dfm-review`, the bounded inspection covered its `SKILL.md`, process-selection reference and process-rules reference; for `design-review-package`, it covered the `SKILL.md`, table-generation script, example FMEA/BOM CSVs, FMEA rating reference and review checklist. Repository code search was used to look for skill-local tests. The source tree was enumerated to identify additional files and available tests.
+The review inspected the upstream `SKILL.md` files and principal Python entry-point/source files at the exact commit above. It also inspected the linkage regression test source, the CAD defaults reference and repository-level README and MIT licence. For `dfm-review`, the bounded inspection covered its `SKILL.md`, process-selection reference and process-rules reference; for `design-review-package`, it covered the `SKILL.md`, table-generation script, example FMEA/BOM CSVs, FMEA rating reference and review checklist; for `material-selection`, it covered the `SKILL.md`, performance-index reference, ranking script and material-property CSV. Repository code search was used to look for skill-local tests. The source tree was enumerated to identify additional files and available tests.
 
 **No upstream skill was installed or executed.** No dependency was installed, no CAD/FEA/solver tool was run, no geometry or engineering result was generated, and no test suite was run. Findings below are source-inspection observations, not dynamic test results, a complete security audit, a formula certification or engineering approval.
 
@@ -37,6 +38,7 @@ The MIT licence does not establish the licences or security posture of third-par
 - FEA: `gmsh`, `scikit-fem`, `matplotlib`, plus operating-system libraries.
 - Linkage: `numpy`, `scipy`, `matplotlib`.
 - Machine-element sizing: Python standard library in the inspected calculator.
+- Material selection: Python standard library for ranking; Matplotlib for the E–ρ chart, with no skill-specific version pin in the reviewed files.
 
 No packages were installed and no third-party licence compatibility was established. A future import must retain the upstream MIT notice, separately inventory and pin dependencies, and review their licences and vulnerabilities.
 
@@ -241,6 +243,49 @@ No packages were installed and no third-party licence compatibility was establis
 **Disposition:** static review only. No upstream script, sample CSV, FMEA, BOM, risk scoring, cost roll-up, design-review document, dependency or test was executed or generated. The sample files were inspected but not processed. No Kritva engineering or commercial output was created. Any future use for Kritva design work requires separate authorization and accountable mechanical, safety and program review.
 
 
+### 3.8 `material-selection`
+
+**Disposition: STATIC REVIEW ONLY; the upstream database and rankings are screening aids, not approved material allowables or design recommendations.**
+
+**Observed source behaviour**
+
+- `SKILL.md` describes an Ashby-style workflow: define function, constraints, objective and free variable; select or derive a performance index; screen/rank a material database; then apply qualitative judgment for manufacturability, joining, corrosion, availability, fatigue, anisotropy and brittleness.
+- `scripts/rank_materials.py` loads `references/materials.csv`, evaluates one of twelve hard-coded indices, applies optional temperature/strength/modulus/fracture-toughness/family filters, sorts candidates, and writes JSON plus an E–ρ PNG chart.
+- `references/indices.md` provides index formulas and a short derivation example for a stiff beam. It says that minimum-cost selection can be handled by replacing density with density times material cost.
+- `references/materials.csv` labels the database values as typical mid-range screening values in the skill instructions. The table includes nominal modulus, density, yield/strength, fracture toughness, cost/kg, conductivity, thermal expansion and maximum temperature values, but no per-row source citation, date, product form, heat treatment/temper, orientation, test method or statistical basis.
+- The script uses Python standard-library modules for CSV/JSON and Matplotlib for plotting. No skill-local test file was found in the expected `skills/material-selection/tests/` path or in the bounded code-search results. The repository README lists Matplotlib among broad, unpinned dependencies; no skill-specific lockfile was identified in the reviewed files.
+
+**Static findings and integration risks**
+
+1. **Material-property provenance is insufficient for design use.** The CSV has no source, revision/date, supplier, specification/standard, product form, heat treatment/temper, processing route, test method, specimen orientation, temperature or statistical/allowable basis per property. A generic alloy/family label and a single nominal value cannot establish design allowables. The skill itself says supplier datasheets or MMPDS values are needed before final design.
+2. **Property fields collapse important material state and direction.** The database uses one scalar E and strength value for each row. CFRP UD is annotated as fiber-direction data, but the model has no orientation/laminate definition or transverse/shear properties. Composite quasi-isotropic properties still need laminate, layup, environment and knockdown provenance. Similar grade/temper/product-form distinctions matter for metals and polymers.
+3. **Ceramic strength is semantically misused by generic indices.** The database notes compressive strength for alumina and silicon carbide, but the script feeds the same `sy` field into tensile/tie, beam, panel, spring and flexure indices as if it were a generic yield strength. Brittle ceramics generally require flaw/statistics- and mode-specific strength/fracture treatment; compressive strength is not a tensile yield allowable.
+4. **Cost optimization is applied too broadly.** `--minimize-cost` divides every performance index by cost/kg, although the correct cost index must be derived for the objective, free variable and cost basis. Replacing density by density×cost/kg is appropriate only for certain mass/cost forms; it is not a universal transformation for indices such as `sy²/E`, `KIC/sy`, `sy/E` or `k/alpha`. Zero cost also causes division by zero; negative or non-finite costs are not rejected.
+5. **The damage-tolerance index has inconsistent units.** The loader converts `sy` from MPa to Pa but leaves `KIC` in MPa√m, then computes `KIC/sy`. This makes the reported index dimensionally inconsistent. Although the uniform scale mismatch may leave relative order unchanged for the current table, the absolute index is not meaningful and the implementation needs a unit-consistent definition and independent derivation.
+6. **Thermal-expansion data is silently coerced.** The loader applies `max(alpha, 0.1)`, replacing zero and all negative expansion coefficients with 0.1. This silently changes source data and can distort the thermal-stability ranking, particularly for near-zero or negative-CTE materials. Units and sign convention also need to be explicit and validated.
+7. **Temperature screening is one-sided and ambiguously named.** `--Tmin` is described as required service temperature and the code only rejects materials whose `Tmax` is below that threshold. It does not screen a minimum service temperature, low-temperature embrittlement or a full operating-temperature range. Material Tmax itself has no stated test/allowable basis in the CSV.
+8. **The chart does not visualize the selected index.** The output always plots E against density, even when ranking by strength, fracture toughness, spring, thermal or cost indices. This can imply a visual basis that is not the ranking criterion and omits uncertainty/constraints.
+9. **Numeric and database validation is missing.** CSV fields are converted directly to floats without checks for missing columns, malformed values, NaN/Inf, physically invalid negative values, zero cost or property-specific domains. `--top` is not constrained to a positive bounded integer; an empty or malformed database has no explicit BLOCKED/INSUFFICIENT_DATA outcome.
+10. **Output paths are caller-controlled.** `--out` is used directly to write JSON and PNG files and can overwrite existing files or target paths outside a dedicated workspace. A future adapter must use an isolated, collision-safe output directory.
+11. **Performance-index assumptions are not sufficiently guarded.** The table gives a short stiff-beam derivation but does not document derivation/shape factors, boundary conditions, geometric similarity, failure modes or applicability for every index. The damage-tolerance ratio alone does not establish leak-before-break; flaw size, geometry factor, loading, environment and a validated fracture criterion are needed. The thermal index similarly needs a defined thermal boundary/operating case.
+12. **The ranking omits many hard service constraints.** The skill asks for qualitative consideration of fatigue, corrosion, availability, joining and brittleness, but the executable filters only family, Tmax, yield/strength, modulus and KIC. Creep, wear, chemical compatibility, fatigue life, fire/flammability, moisture, UV, electrical properties, joining/process restrictions and supply availability are not represented as structured constraints.
+
+**Required software-only controls**
+
+- Define a property schema with SI units, property meaning (yield, tensile ultimate, compressive, fatigue, etc.), source/revision/date, material specification, grade/temper, product form, processing route, test method, orientation, temperature, statistics/allowable basis and uncertainty.
+- Model anisotropic and brittle materials explicitly; reject a material/index combination when the property type, direction or failure model does not match the selected index.
+- Derive and version each cost-performance index from the declared objective and cost basis. Reject unsupported combinations; validate currency, price date, source and positive finite cost.
+- Use unit-consistent formulas and dimensional checks. Do not silently floor, clamp or coerce source properties; missing/invalid values must produce BLOCKED or INSUFFICIENT_DATA.
+- Replace ambiguous temperature filtering with explicit service-temperature minimum and maximum requirements and material property/allowable validity ranges.
+- Validate all CSV columns and finite/domain-bounded values, index applicability, positive bounded `top`, empty result sets and family identifiers before ranking.
+- Generate plots whose axes/labels correspond to the selected index and clearly identify filters, data revision and screening-only status; keep uncertainty visible.
+- Restrict output to a new, isolated run directory with collision-safe filenames. Add synthetic known-answer and negative tests for each index, units, zero/negative/NaN/Inf values, cost transformations, ceramic/composite applicability, thermal-expansion sign, temperature ranges, empty databases and output-path traversal.
+- Keep every result explicitly SCREENING_ONLY / REVIEW_REQUIRED. Supplier data, standards, material allowables and independent mechanical review are required before any engineering use.
+- Do not rank materials for a Kritva subsystem, select a grade, set design allowables or create a Kritva material recommendation under D-003/D-052.
+
+**Disposition:** static review only. No upstream ranking script, material database, dependency, chart, performance-index calculation or test was executed or generated. The material CSV was inspected but not processed. No Kritva material was selected and no engineering allowable or design output was produced. Any future use for Kritva design work requires separate authorization and accountable mechanical/safety review.
+
+
 ## 4. Cross-cutting controls
 
 | Area | Static finding | Required integration control |
@@ -248,7 +293,7 @@ No packages were installed and no third-party licence compatibility was establis
 | Execution | CAD runner executes a supplied Python script; FEA evaluates user expressions | No upstream script execution in the D-223 mock harness; future execution needs an explicit owner decision and isolated allowlisted runtime |
 | Dependencies | Setup commands are unpinned; no lockfile found in the four audited skill directories | Pin exact versions and hashes; record platform and transitive dependencies; licence/security review |
 | Inputs | CLI inputs and engineering assumptions are not uniformly schema-validated | Kritva-owned schemas, unit-bearing values, range checks, provenance and fail-closed handling |
-| Outputs | Skills produce geometry, calculations, FEA results, mechanism coordinates, tolerance reports/plots, DFM recommendations/CAD edits or design-review, DFMEA, BOM and cost outputs | D-223 mocks must emit only synthetic test records; never label them engineering evidence |
+| Outputs | Skills produce geometry, calculations, FEA results, mechanism coordinates, tolerance reports/plots, DFM recommendations/CAD edits, design-review/DFMEA/BOM/cost outputs or material rankings/charts | D-223 mocks must emit only synthetic test records; never label them engineering evidence |
 | Evidence | Upstream workflows describe checks, but not all checks are enforced by the scripts | Explicit check IDs, known-answer fixtures, negative tests, immutable manifests and reviewer disposition |
 | Authority | Upstream skill instructions can suggest defaults or recommendations | Kritva requirements, interfaces, owner decisions and human engineering review remain authoritative |
 
@@ -285,6 +330,10 @@ All hashes below are Git blob SHAs from the reviewed upstream tree at commit `11
 | `skills/design-review-package/scripts/example_bom.csv` | `bb77ea2a0f4cef968589c7bbdabed0fa9edabeec` | Inspected; NOT PROCESSED |
 | `skills/design-review-package/references/fmea_scales.md` | `69a9c4828050b506be39e3544f4c4deda50702e4` | Inspected |
 | `skills/design-review-package/references/review_checklist.md` | `b2dfecd571456214ca02ee9ada461dfa38ba05f5` | Inspected |
+| `skills/material-selection/SKILL.md` | `b733ec2e38df3e71bfb9a287746ca4941eb86799` | Inspected |
+| `skills/material-selection/scripts/rank_materials.py` | `8c3b1f7354236df7472418633ef031a27588e88d` | Inspected; NOT RUN |
+| `skills/material-selection/references/materials.csv` | `bb03b8d94fa55c4ae7e7882945dc7cb2f249ca20` | Inspected; NOT PROCESSED |
+| `skills/material-selection/references/indices.md` | `2dd9aa918485f4aa202f8d676e8e44d7b9a1920b` | Inspected |
 | Upstream `README.md` | `e268617131ae950de9f23fc9acdc9dc0753271c6` | Inspected for project claims and install instructions |
 
 Other files were identified in the recursive tree but were not fully reviewed in this pass, including quick-fea hand-calculation notes, linkage example data and the CAD example part. This report is therefore not a complete per-skill audit.
@@ -300,7 +349,8 @@ Other files were identified in the recursive tree but were not fully reviewed in
 | `tolerance-stackup` | STATIC REVIEW ONLY; input/statistical/output controls required | Define a D-223 synthetic request/result contract and tests only; do not analyse Kritva tolerances or allocate dimensions |
 | `dfm-review` | STATIC REVIEW ONLY; generic rule provenance and measurement method gaps | Define only synthetic rule-applicability and provenance contracts; no Kritva geometry, process recommendations or manufacturing outputs |
 | `design-review-package` | STATIC REVIEW ONLY; FMEA/BOM/risk/evidence validation gaps | Define synthetic-only package schemas and validators; no Kritva DFMEA, BOM, cost or review package |
+| `material-selection` | STATIC REVIEW ONLY; property provenance, index semantics, unit and domain-validation gaps | Define synthetic-only property/index schemas and fail-closed validators; no Kritva material recommendation or allowables |
 
-The first three P2 static reviews (`tolerance-stackup`, `dfm-review` and `design-review-package`) are now recorded above. The recommended immediate software-only foundation has now been drafted in the earlier PR: machine-element-sizing request/result schemas, an adapter contract, synthetic fixtures, a fail-closed validator and unit tests. The validator and tests have not been executed, and the JSON Schemas have not yet been checked with an approved Draft 2020-12 meta-validator. This work does not run the upstream calculator or produce Kritva sizing results. Owner review is still required; any move beyond static review or mock-only tests needs a separate scope decision.
+The first four P2 static reviews (`tolerance-stackup`, `dfm-review`, `design-review-package` and `material-selection`) are now recorded above. The recommended immediate software-only foundation has now been drafted in the earlier PR: machine-element-sizing request/result schemas, an adapter contract, synthetic fixtures, a fail-closed validator and unit tests. The validator and tests have not been executed, and the JSON Schemas have not yet been checked with an approved Draft 2020-12 meta-validator. This work does not run the upstream calculator or produce Kritva sizing results. Owner review is still required; any move beyond static review or mock-only tests needs a separate scope decision.
 
 No task ID, milestone, baseline, weight, credit, gate, HOLD flag or generated status is created or changed by this report.
