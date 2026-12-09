@@ -1,0 +1,69 @@
+{
+  "template_version": "0.1.0",
+  "record_type": "qualification_case",
+  "template_only": true,
+  "case_id": "REPLACE_ME_UNIQUE_CASE_ID",
+  "qualification_stage": "Q1",
+  "check_id": "REPLACE_ME_CHECK_ID",
+  "check_title": "REPLACE_ME",
+  "scope": {
+    "execution_mode": "MOCK_ONLY",
+    "data_class": "SYNTHETIC_ONLY",
+    "engineering_result": "NOT_RUN",
+    "upstream_invoked": false,
+    "engineering_evidence": false
+  },
+  "subject": {
+    "skill_id": "REPLACE_ME_SKILL_OR_COMMON_CONTRACT",
+    "adapter_revision": "REPLACE_ME_OR_NOT_APPLICABLE",
+    "contract_id": "REPLACE_ME_CONTRACT_ID",
+    "contract_version": "REPLACE_ME_VERSION",
+    "schema_uri": "REPLACE_ME_SCHEMA_URI"
+  },
+  "provenance": {
+    "repository": "KritvaOS/kritva-mechanical",
+    "source_revision": "REPLACE_ME_GIT_SHA",
+    "source_paths": [
+      "REPLACE_ME_PATH"
+    ],
+    "source_sha256": [
+      "REPLACE_ME_SHA256"
+    ],
+    "upstream_repository": "BaratiLab/mechanical-engineering-skills",
+    "upstream_commit": "119b1a946e2ea43784f5d045057b59757a1a7dd1"
+  },
+  "fixture": {
+    "fixture_id": "REPLACE_ME_SYNTHETIC_FIXTURE_ID",
+    "fixture_path": "REPLACE_ME_PATH",
+    "fixture_sha256": "REPLACE_ME_SHA256",
+    "synthetic_description": "REPLACE_ME_NON_ENGINEERING_DESCRIPTION"
+  },
+  "expectation": {
+    "expected_outcome": "REPLACE_ME",
+    "expected_result_state": "NOT_RUN",
+    "expected_errors": [
+      "REPLACE_ME_IF_NEGATIVE_CASE"
+    ]
+  },
+  "execution": {
+    "status": "NOT_RUN",
+    "command": "REPLACE_ME_EXACT_COMMAND",
+    "runtime": "REPLACE_ME",
+    "tool_versions": {},
+    "started_utc": "REPLACE_ME_ISO8601_UTC",
+    "completed_utc": "REPLACE_ME_ISO8601_UTC",
+    "exit_code": null,
+    "log_path": "REPLACE_ME_PATH_OR_EMPTY",
+    "log_sha256": "REPLACE_ME_SHA256_OR_EMPTY"
+  },
+  "review": {
+    "reviewer": "UNASSIGNED",
+    "disposition": "PENDING",
+    "approval_reference": null,
+    "notes": ""
+  },
+  "limitations": [
+    "Software-only synthetic test; not engineering evidence.",
+    "No upstream skill or engineering tool may be invoked."
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "record_version": "0.1.0",
+  "record_type": "software_test_evidence",
+  "template_only": true,
+  "evidence_id": "REPLACE_ME_UNIQUE_EVIDENCE_ID",
+  "run_id": "REPLACE_ME_RUN_ID",
+  "case_id": "REPLACE_ME_CASE_ID",
+  "check_id": "REPLACE_ME_CHECK_ID",
+  "fixture": {
+    "id": "REPLACE_ME_SYNTHETIC_FIXTURE_ID",
+    "sha256": "REPLACE_ME_SHA256"
+  },
+  "test": {
+    "name": "REPLACE_ME_TEST_NAME",
+    "implementation_path": "REPLACE_ME_TEST_PATH",
+    "command": "REPLACE_ME_EXACT_COMMAND",
+    "runtime": "REPLACE_ME_RUNTIME_AND_VERSION",
+    "started_utc": "REPLACE_ME_ISO8601_UTC",
+    "completed_utc": "REPLACE_ME_ISO8601_UTC",
+    "exit_code": null
+  },
+  "expectation": {
+    "expected": "REPLACE_ME_EXPECTED_BEHAVIOUR",
+    "actual": "NOT_OBSERVED",
+    "status": "NOT_RUN"
+  },
+  "evidence": {
+    "log_path": "REPLACE_ME_RELATIVE_PATH",
+    "log_sha256": "REPLACE_ME_SHA256",
+    "output_path": "REPLACE_ME_RELATIVE_PATH_OR_EMPTY",
+    "output_sha256": "REPLACE_ME_SHA256_OR_EMPTY"
+  },
+  "safety_assertions": {
+    "execution_mode": "MOCK_ONLY",
+    "upstream_invoked": false,
+    "engineering_tools_invoked": false,
+    "engineering_result": "NOT_RUN",
+    "engineering_evidence": false
+  },
+  "reviewer": {
+    "identity": "UNASSIGNED",
+    "disposition": "PENDING",
+    "approval_reference": null
+  },
+  "limitations": [
+    "Software test evidence only; no engineering conclusion."
+  ]
+}
