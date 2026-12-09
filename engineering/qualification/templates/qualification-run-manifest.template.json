@@ -1,0 +1,92 @@
+{
+  "manifest_version": "0.1.0",
+  "manifest_type": "software_qualification_run",
+  "template_only": true,
+  "run_id": "REPLACE_ME_UNIQUE_RUN_ID",
+  "qualification_plan": "D-223-Q0-Q6",
+  "qualification_stage": "REPLACE_ME_Q_STAGE",
+  "created_utc": "REPLACE_ME_ISO8601_UTC",
+  "repository": {
+    "name": "KritvaOS/kritva-mechanical",
+    "commit": "REPLACE_ME_FULL_GIT_SHA",
+    "branch": "REPLACE_ME_BRANCH",
+    "dirty_worktree": false
+  },
+  "execution_boundary": {
+    "mode": "MOCK_ONLY",
+    "data_class": "SYNTHETIC_ONLY",
+    "upstream_invoked": false,
+    "engineering_tools_invoked": false,
+    "engineering_result": "NOT_RUN",
+    "engineering_evidence": false
+  },
+  "subjects": [
+    {
+      "skill_id": "REPLACE_ME",
+      "contract_id": "REPLACE_ME",
+      "contract_version": "REPLACE_ME",
+      "adapter_revision": "REPLACE_ME_OR_NOT_APPLICABLE",
+      "upstream_repository": "BaratiLab/mechanical-engineering-skills",
+      "upstream_commit": "119b1a946e2ea43784f5d045057b59757a1a7dd1",
+      "source_files": [
+        {
+          "path": "REPLACE_ME_PATH",
+          "sha256": "REPLACE_ME_SHA256"
+        }
+      ]
+    }
+  ],
+  "fixtures": [
+    {
+      "fixture_id": "REPLACE_ME_SYNTHETIC_ID",
+      "path": "REPLACE_ME_PATH",
+      "sha256": "REPLACE_ME_SHA256",
+      "classification": "SYNTHETIC_ONLY"
+    }
+  ],
+  "environment": {
+    "operating_system": "REPLACE_ME",
+    "runtime": "REPLACE_ME",
+    "runtime_version": "REPLACE_ME",
+    "dependency_lock_hash": "REPLACE_ME_SHA256_OR_NOT_APPLICABLE",
+    "network_access": "DISABLED",
+    "external_engineering_packages": "NOT_INSTALLED"
+  },
+  "executions": [
+    {
+      "case_id": "REPLACE_ME",
+      "check_id": "REPLACE_ME",
+      "status": "NOT_RUN",
+      "command": "REPLACE_ME_EXACT_COMMAND",
+      "exit_code": null,
+      "started_utc": "REPLACE_ME_ISO8601_UTC",
+      "completed_utc": "REPLACE_ME_ISO8601_UTC",
+      "log_path": "REPLACE_ME",
+      "log_sha256": "REPLACE_ME_SHA256"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "REPLACE_ME_RELATIVE_PATH",
+      "media_type": "REPLACE_ME",
+      "size_bytes": 0,
+      "sha256": "REPLACE_ME_SHA256"
+    }
+  ],
+  "summary": {
+    "total_cases": 0,
+    "software_test_pass": 0,
+    "software_test_fail": 0,
+    "blocked": 0,
+    "not_run": 0,
+    "review_required": 0,
+    "qualification_disposition": "PENDING_OWNER_REVIEW"
+  },
+  "review": {
+    "owner": "UNASSIGNED",
+    "disposition": "PENDING",
+    "approval_reference": null,
+    "reviewed_utc": null
+  },
+  "statement": "This manifest describes synthetic software qualification only. It is not engineering evidence or authorization under D-003/D-052."
+}
