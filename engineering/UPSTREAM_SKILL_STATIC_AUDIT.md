@@ -291,7 +291,7 @@ No packages were installed and no third-party licence compatibility was establis
 | Area | Static finding | Required integration control |
 |---|---|---|
 | Execution | CAD runner executes a supplied Python script; FEA evaluates user expressions | No upstream script execution in the D-223 mock harness; future execution needs an explicit owner decision and isolated allowlisted runtime |
-| Dependencies | Setup commands are unpinned; no lockfile found in the four audited skill directories | Pin exact versions and hashes; record platform and transitive dependencies; licence/security review |
+| Dependencies | Setup commands are unpinned; no lockfile found in the audited skill directories | Pin exact versions and hashes; record platform and transitive dependencies; licence/security review |
 | Inputs | CLI inputs and engineering assumptions are not uniformly schema-validated | Kritva-owned schemas, unit-bearing values, range checks, provenance and fail-closed handling |
 | Outputs | Skills produce geometry, calculations, FEA results, mechanism coordinates, tolerance reports/plots, DFM recommendations/CAD edits, design-review/DFMEA/BOM/cost outputs or material rankings/charts | D-223 mocks must emit only synthetic test records; never label them engineering evidence |
 | Evidence | Upstream workflows describe checks, but not all checks are enforced by the scripts | Explicit check IDs, known-answer fixtures, negative tests, immutable manifests and reviewer disposition |
