@@ -13,15 +13,16 @@
 
 ## 1. Scope and method
 
-This is a bounded static review of the four P1 candidates and the first P2 candidate in section 5 of [SKILL_INTEGRATION.md](SKILL_INTEGRATION.md):
+This is a bounded static review of the four P1 candidates and the first two P2 candidates in section 5 of [SKILL_INTEGRATION.md](SKILL_INTEGRATION.md):
 
 - `parametric-part-cad`
 - `machine-element-sizing`
 - `quick-fea`
 - `linkage-synthesis`
 - `tolerance-stackup`
+- `dfm-review`
 
-The review inspected the upstream `SKILL.md` files and principal Python entry-point/source files at the exact commit above. It also inspected the linkage regression test source, the CAD defaults reference and repository-level README and MIT licence. The source tree was enumerated to identify additional files and available tests.
+The review inspected the upstream `SKILL.md` files and principal Python entry-point/source files at the exact commit above. It also inspected the linkage regression test source, the CAD defaults reference and repository-level README and MIT licence. For `dfm-review`, the bounded inspection covered its `SKILL.md`, process-selection reference and process-rules reference; repository code search was used to look for skill-local scripts and tests. The source tree was enumerated to identify additional files and available tests.
 
 **No upstream skill was installed or executed.** No dependency was installed, no CAD/FEA/solver tool was run, no geometry or engineering result was generated, and no test suite was run. Findings below are source-inspection observations, not dynamic test results, a complete security audit, a formula certification or engineering approval.
 
@@ -97,8 +98,7 @@ No packages were installed and no third-party licence compatibility was establis
 **Integration risks / required controls**
 
 1. The `eval` use is a critical code-execution risk: the expression is not parsed by a safe expression grammar, and Python's built-ins remain available to `eval`. Replace it with a constrained declarative selector schema (for example, axis-aligned plane, tolerance and face-selection mode) before any future execution.
-2. STEP parsing and meshing must be treated as untrusted-input processing in an isolated runtime.
-3. Validate material constants, Poisson ratio, density, mesh size, force-vector shape, boundary selections and output paths before computation.
+2. STEP parsing and meshing must be treated as untrusted-input processing in an isolated runtime.3. Validate material constants, Poisson ratio, density, mesh size, force-vector shape, boundary selections and output paths before computation.
 4. Make equilibrium, reaction balance, mesh convergence, hand-check comparison and singularity review explicit machine-readable gates; do not infer them from the existence of a report.
 5. Even a numerically successful run cannot qualify a design or safety case by itself.
 
@@ -161,6 +161,44 @@ No packages were installed and no third-party licence compatibility was establis
 **Disposition:** static review only. No upstream script, dependency, test, tolerance calculation or Kritva engineering output was executed or generated. Any future use for Kritva design work remains blocked by D-003 and requires separate authorization.
 
 
+### 3.6 `dfm-review`
+
+**Disposition: STATIC REVIEW ONLY; do not use its generic guidance as a Kritva manufacturing release or supplier instruction.**
+
+**Observed source behaviour**
+
+- `SKILL.md` defines a qualitative DFM/DFA workflow for CNC machining, sheet metal, injection molding, casting and additive manufacturing. It requests process, annual volume, material and critical functions; asks the agent to measure STEP geometry with CadQuery or read dimensions from drawings/images; applies a rule table; ranks cost drivers; and proposes geometry changes.
+- The workflow directs the agent to create a violations table containing feature, rule, measured value, limit, impact and proposed fix. It may provide before/after sketches or CadQuery edits.
+- `references/process_select.md` provides a rough process-selection matrix by annual volume and broad geometry class, plus tooling-cost ranges for selected molding, casting and stamping processes.
+- `references/rules.md` contains typical numeric guidelines for CNC, sheet metal, injection molding, die/sand casting and FDM/SLA/SLS/MJF/metal-LPBF. It begins with the caveat “typical; confirm with your supplier”.
+- No skill-local executable script or test file was located in the bounded search of the named skill paths and repository code-search results. The skill nevertheless instructs an agent to use CadQuery for geometry measurements. No CadQuery workflow, measurement implementation or automated acceptance test is supplied by the reviewed skill files.
+- The upstream repository README lists CadQuery among the broader package set, but the reviewed DFM skill files do not pin a CadQuery version or provide a skill-specific dependency lockfile.
+
+**Static findings and integration risks**
+
+1. **Rules are generic guidance, not controlled process specifications.** The tables do not consistently identify the applicable standard, edition, material grade/temper, resin grade, stock form, tool class, machine capability, feature size range or supplier capability basis. A single numeric guideline can be unsuitable across different alloys, polymers, machines, tooling, orientations and suppliers. The opening caveat does not itself define a verification process.
+2. **Process-selection inputs are incomplete.** The matrix uses annual volume and broad geometry categories, but does not explicitly model part envelope, material/process compatibility, dimensional capability, surface/finish requirements, tooling amortization, lead time, certification, supply-chain geography, scrap/yield or supplier-specific constraints. It is suitable only as a conversation starter, not as a process decision.
+3. **Tooling-cost ranges lack provenance.** The reviewed table gives dollar ranges but no source, date, geography, currency basis, tooling scope, cavity count, material, life, complexity assumptions or quote validity. They must not be presented as current estimates, cost commitments or procurement evidence.
+4. **Geometry measurement is underspecified.** “Sample with ray casts or offset tests” does not define sampling density, adaptive refinement, convergence, geometric-kernel tolerance, STEP import healing, unit handling or uncertainty. A finite sampling strategy can miss a local minimum wall or small feature. Hole depth, internal radii, face normals, undercuts and setup directions also need explicit geometric definitions and validation against model topology.
+5. **Drawing/image inputs have unbounded measurement uncertainty.** The instructions say to list what could not be measured, but do not require image scale/calibration, drawing revision, projection interpretation, dimension-source traceability, uncertainty bounds or a rule preventing inferred values from being reported as measured facts.
+6. **No machine-readable rule provenance or applicability schema exists in the reviewed skill.** A rule needs an ID, source/edition, process, material, feature class, units, applicability limits, exception conditions and supplier confirmation record. Without these, the agent can apply an inapplicable rule while still producing a confident-looking violation table.
+7. **DFA index is not reproducible as specified.** The expression `3 × N_min / total assembly time estimate` depends on a subjective theoretical minimum part count and an undefined assembly-time estimate. The time unit, assumed ideal handling/insertion time represented by the factor 3, task breakdown, source method and treatment of automated/manual assembly are not specified in the reviewed instructions. The score should not be compared across assemblies without a controlled method.
+8. **Function preservation is asserted, not verified.** The workflow says suggestions must keep function and asks for critical functions, but does not define requirement traceability or a check that each proposed change preserves interfaces, loads, thermal behaviour, sealing, serviceability, safety or regulatory constraints. Fastener-to-snap-fit and part-consolidation suggestions can alter load paths, retention, creep, fatigue, service access and failure modes.
+9. **Geometry-edit suggestions cross the current boundary.** The skill permits before/after sketches or CadQuery edits. Those are design/geometry outputs, not merely static documentation. They must not be generated for Kritva designs while D-003 remains active; D-223 does not authorize upstream execution or CAD modification.
+10. **Verdict and confidence handling are underspecified.** The three verdicts (manufacturable as-is / with changes / wrong process) do not provide a structured UNKNOWN / INSUFFICIENT_DATA state, confidence, unmeasured-feature list, or explicit escalation rule when supplier capability and critical requirements are unavailable. An agent must not turn missing information into an “as-is” conclusion.
+
+**Required software-only controls**
+
+- Treat every rule as advisory until it has an approved source, revision, material/process applicability and supplier capability confirmation. Preserve source references and units with each rule.
+- Require controlled input provenance: drawing/model revision and checksum, units, material grade/condition, process, annual volume, critical functions, tolerance/GD&T basis, finish, inspection and supplier identity/capability evidence.
+- Separate measured geometry from drawing-read values, assumptions and unknowns. Record measurement method, kernel/version, tolerances, sampling strategy and uncertainty; never label sampled minima as proven global minima without a justified method.
+- Define deterministic, synthetic-only schemas and tests for rule applicability, units, missing data, unsupported process/material combinations, measurement uncertainty, cost-estimate provenance and DFA time basis. Do not process Kritva geometry.
+- Make UNKNOWN / INSUFFICIENT_DATA and REVIEW_REQUIRED explicit outcomes; no automatic “manufacturable” verdict or manufacturing instruction from unverified rules.
+- Block geometry edits, drawings, supplier recommendations, quotes, procurement, fabrication and manufacturing release under the current D-003/D-052 boundaries.
+
+**Disposition:** static review only. No CadQuery, CAD, CAM, geometry measurement, manufacturing process analysis, supplier lookup, quote, cost model, upstream script, dependency or test was executed. No manufacturing recommendation or geometry change was generated for a Kritva design. Any future DFM use for Kritva work requires separate authorization and accountable mechanical/supplier review.
+
+
 ## 4. Cross-cutting controls
 
 | Area | Static finding | Required integration control |
@@ -168,7 +206,7 @@ No packages were installed and no third-party licence compatibility was establis
 | Execution | CAD runner executes a supplied Python script; FEA evaluates user expressions | No upstream script execution in the D-223 mock harness; future execution needs an explicit owner decision and isolated allowlisted runtime |
 | Dependencies | Setup commands are unpinned; no lockfile found in the four audited skill directories | Pin exact versions and hashes; record platform and transitive dependencies; licence/security review |
 | Inputs | CLI inputs and engineering assumptions are not uniformly schema-validated | Kritva-owned schemas, unit-bearing values, range checks, provenance and fail-closed handling |
-| Outputs | Skills produce geometry, calculations, FEA results, mechanism coordinates or tolerance reports/plots | D-223 mocks must emit only synthetic test records; never label them engineering evidence |
+| Outputs | Skills produce geometry, calculations, FEA results, mechanism coordinates, tolerance reports/plots or DFM/manufacturing recommendations and possible CAD edits | D-223 mocks must emit only synthetic test records; never label them engineering evidence |
 | Evidence | Upstream workflows describe checks, but not all checks are enforced by the scripts | Explicit check IDs, known-answer fixtures, negative tests, immutable manifests and reviewer disposition |
 | Authority | Upstream skill instructions can suggest defaults or recommendations | Kritva requirements, interfaces, owner decisions and human engineering review remain authoritative |
 
@@ -196,8 +234,10 @@ All hashes below are Git blob SHAs from the reviewed upstream tree at commit `11
 | `skills/tolerance-stackup/SKILL.md` | `947977853d016eb6c1e2ecc0b7508f5b14880f41` | Inspected |
 | `skills/tolerance-stackup/scripts/stackup.py` | `3da66aaa06a898ec7831440e1d4fee690a05873f` | Inspected; NOT RUN |
 | `skills/tolerance-stackup/scripts/example_chain.csv` | `f3d945a09b401b32b0df2a75d5d36b92a9d0621e` | Inspected; NOT PROCESSED |
+| `skills/dfm-review/SKILL.md` | `4f216a8cb0a175e3749dcf3a52c979c163e88492` | Inspected |
+| `skills/dfm-review/references/process_select.md` | `2fdc068f027a995aab5663d9832a9a7033eed246` | Inspected |
+| `skills/dfm-review/references/rules.md` | `adb51fc656e8726e679e4f9acc0f3226901e56a5` | Inspected |
 | Upstream `README.md` | `e268617131ae950de9f23fc9acdc9dc0753271c6` | Inspected for project claims and install instructions |
-
 Other files were identified in the recursive tree but were not fully reviewed in this pass, including quick-fea hand-calculation notes, linkage example data and the CAD example part. This report is therefore not a complete per-skill audit.
 
 ## 6. Disposition and next software-only work
@@ -209,7 +249,8 @@ Other files were identified in the recursive tree but were not fully reviewed in
 | `quick-fea` | NOT_APPROVED for execution | Specify safe declarative boundary-selector schema; do not call FEA |
 | `linkage-synthesis` | NOT_APPROVED for Kritva mechanism design | Define only a synthetic graph-schema contract; do not synthesize a Kritva mechanism |
 | `tolerance-stackup` | STATIC REVIEW ONLY; input/statistical/output controls required | Define a D-223 synthetic request/result contract and tests only; do not analyse Kritva tolerances or allocate dimensions |
+| `dfm-review` | STATIC REVIEW ONLY; generic rule provenance and measurement method gaps | Define only synthetic rule-applicability and provenance contracts; no Kritva geometry, process recommendations or manufacturing outputs |
 
-The first P2 static review (`tolerance-stackup`) is now recorded above. The recommended immediate software-only foundation has now been drafted in the earlier PR: machine-element-sizing request/result schemas, an adapter contract, synthetic fixtures, a fail-closed validator and unit tests. The validator and tests have not been executed, and the JSON Schemas have not yet been checked with an approved Draft 2020-12 meta-validator. This work does not run the upstream calculator or produce Kritva sizing results. Owner review is still required; any move beyond static review or mock-only tests needs a separate scope decision.
+The first two P2 static reviews (`tolerance-stackup` and `dfm-review`) are now recorded above. The recommended immediate software-only foundation has now been drafted in the earlier PR: machine-element-sizing request/result schemas, an adapter contract, synthetic fixtures, a fail-closed validator and unit tests. The validator and tests have not been executed, and the JSON Schemas have not yet been checked with an approved Draft 2020-12 meta-validator. This work does not run the upstream calculator or produce Kritva sizing results. Owner review is still required; any move beyond static review or mock-only tests needs a separate scope decision.
 
 No task ID, milestone, baseline, weight, credit, gate, HOLD flag or generated status is created or changed by this report.
