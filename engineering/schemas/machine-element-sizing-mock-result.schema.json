@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:kritva:schemas:machine-element-sizing-mock-result:0.1.0",
+  "title": "Kritva machine-element-sizing mock result",
+  "description": "Mock contract-validation result only. It cannot contain an engineering calculation result.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contract_version",
+    "request_id",
+    "skill_id",
+    "execution_mode",
+    "contract_status",
+    "engineering_result",
+    "upstream_invoked",
+    "engineering_evidence",
+    "fixture_id",
+    "messages"
+  ],
+  "properties": {
+    "contract_version": {
+      "const": "0.1.0"
+    },
+    "request_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$"
+    },
+    "skill_id": {
+      "const": "machine-element-sizing"
+    },
+    "execution_mode": {
+      "const": "MOCK_ONLY"
+    },
+    "contract_status": {
+      "enum": [
+        "PASS",
+        "FAIL",
+        "BLOCKED",
+        "NOT_RUN"
+      ]
+    },
+    "engineering_result": {
+      "const": "NOT_RUN"
+    },
+    "upstream_invoked": {
+      "const": false
+    },
+    "engineering_evidence": {
+      "const": false
+    },
+    "fixture_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$"
+    },
+    "messages": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "maxLength": 500
+      },
+      "maxItems": 50
+    }
+  }
+}

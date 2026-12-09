@@ -1,0 +1,15 @@
+{
+  "contract_version": "0.1.0",
+  "request_id": "mock-bolt-valid-001",
+  "skill_id": "machine-element-sizing",
+  "execution_mode": "MOCK_ONLY",
+  "contract_status": "PASS",
+  "engineering_result": "NOT_RUN",
+  "upstream_invoked": false,
+  "engineering_evidence": false,
+  "fixture_id": "valid-bolt-request",
+  "messages": [
+    "Synthetic fixture shape accepted by the mock contract example only.",
+    "No upstream calculator was invoked; no engineering calculation was performed."
+  ]
+}

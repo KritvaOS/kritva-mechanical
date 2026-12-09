@@ -1,0 +1,607 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:kritva:schemas:machine-element-sizing-request:0.1.0",
+  "title": "Kritva machine-element-sizing mock request",
+  "description": "Software contract for schema/validator/mock tests only. It must not invoke upstream engineering scripts or produce engineering results.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contract_version",
+    "request_id",
+    "skill_id",
+    "operation",
+    "execution_mode",
+    "inputs",
+    "provenance",
+    "assumptions"
+  ],
+  "properties": {
+    "contract_version": {
+      "const": "0.1.0"
+    },
+    "request_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$"
+    },
+    "skill_id": {
+      "const": "machine-element-sizing"
+    },
+    "operation": {
+      "enum": [
+        "bolt",
+        "shaft",
+        "bearing",
+        "spring",
+        "weld",
+        "gear"
+      ]
+    },
+    "execution_mode": {
+      "const": "MOCK_ONLY"
+    },
+    "inputs": {
+      "type": "object"
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "upstream_repository",
+        "upstream_commit",
+        "upstream_skill_path",
+        "adapter_revision"
+      ],
+      "properties": {
+        "upstream_repository": {
+          "const": "BaratiLab/mechanical-engineering-skills"
+        },
+        "upstream_commit": {
+          "const": "119b1a946e2ea43784f5d045057b59757a1a7dd1"
+        },
+        "upstream_skill_path": {
+          "const": "skills/machine-element-sizing"
+        },
+        "adapter_revision": {
+          "type": "string",
+          "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+        }
+      }
+    },
+    "assumptions": {
+      "type": "array",
+      "maxItems": 50,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "value",
+          "unit",
+          "rationale",
+          "source_reference",
+          "disposition"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "value": {
+            "type": [
+              "number",
+              "string",
+              "boolean"
+            ]
+          },
+          "unit": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 32
+          },
+          "rationale": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500
+          },
+          "source_reference": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "disposition": {
+            "const": "UNAPPROVED_FOR_ENGINEERING"
+          }
+        }
+      }
+    }
+  },
+  "oneOf": [
+    {
+      "properties": {
+        "operation": {
+          "const": "bolt"
+        },
+        "inputs": {
+          "$ref": "#/$defs/boltInputs"
+        }
+      },
+      "required": [
+        "operation",
+        "inputs"
+      ]
+    },
+    {
+      "properties": {
+        "operation": {
+          "const": "shaft"
+        },
+        "inputs": {
+          "$ref": "#/$defs/shaftInputs"
+        }
+      },
+      "required": [
+        "operation",
+        "inputs"
+      ]
+    },
+    {
+      "properties": {
+        "operation": {
+          "const": "bearing"
+        },
+        "inputs": {
+          "$ref": "#/$defs/bearingInputs"
+        }
+      },
+      "required": [
+        "operation",
+        "inputs"
+      ]
+    },
+    {
+      "properties": {
+        "operation": {
+          "const": "spring"
+        },
+        "inputs": {
+          "$ref": "#/$defs/springInputs"
+        }
+      },
+      "required": [
+        "operation",
+        "inputs"
+      ]
+    },
+    {
+      "properties": {
+        "operation": {
+          "const": "weld"
+        },
+        "inputs": {
+          "$ref": "#/$defs/weldInputs"
+        }
+      },
+      "required": [
+        "operation",
+        "inputs"
+      ]
+    },
+    {
+      "properties": {
+        "operation": {
+          "const": "gear"
+        },
+        "inputs": {
+          "$ref": "#/$defs/gearInputs"
+        }
+      },
+      "required": [
+        "operation",
+        "inputs"
+      ]
+    }
+  ],
+  "$defs": {
+    "positive": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "nonnegative": {
+      "type": "number",
+      "minimum": 0
+    },
+    "boltInputs": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "size",
+        "grade",
+        "load_N",
+        "n_bolts",
+        "tensile_stress_area_mm2",
+        "proof_strength_MPa",
+        "preload_fraction",
+        "joint_stiffness_C",
+        "target_safety_factor",
+        "fatigue"
+      ],
+      "properties": {
+        "size": {
+          "type": "string",
+          "enum": [
+            "M3",
+            "M4",
+            "M5",
+            "M6",
+            "M8",
+            "M10",
+            "M12",
+            "M14",
+            "M16",
+            "M20",
+            "M24",
+            "M30",
+            "M36"
+          ]
+        },
+        "grade": {
+          "type": "string",
+          "enum": [
+            "8.8",
+            "9.8",
+            "10.9",
+            "12.9"
+          ]
+        },
+        "load_N": {
+          "$ref": "#/$defs/positive"
+        },
+        "n_bolts": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "tensile_stress_area_mm2": {
+          "$ref": "#/$defs/positive"
+        },
+        "proof_strength_MPa": {
+          "$ref": "#/$defs/positive"
+        },
+        "preload_fraction": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 1
+        },
+        "joint_stiffness_C": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "exclusiveMaximum": 1
+        },
+        "target_safety_factor": {
+          "$ref": "#/$defs/positive"
+        },
+        "fatigue": {
+          "type": "boolean"
+        },
+        "fatigue_strength_MPa": {
+          "$ref": "#/$defs/positive"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "fatigue": {
+                "const": true
+              }
+            },
+            "required": [
+              "fatigue"
+            ]
+          },
+          "then": {
+            "required": [
+              "fatigue_strength_MPa"
+            ]
+          }
+        }
+      ]
+    },
+    "shaftInputs": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "material_class",
+        "alternating_bending_moment_Nmm",
+        "mean_bending_moment_Nmm",
+        "alternating_torque_Nmm",
+        "mean_torque_Nmm",
+        "Kf",
+        "Kfs",
+        "Sut_MPa",
+        "Sy_MPa",
+        "fatigue_strength_MPa",
+        "fatigue_strength_basis",
+        "reliability",
+        "target_safety_factor"
+      ],
+      "properties": {
+        "material_class": {
+          "enum": [
+            "FERROUS",
+            "NONFERROUS"
+          ]
+        },
+        "alternating_bending_moment_Nmm": {
+          "$ref": "#/$defs/nonnegative"
+        },
+        "mean_bending_moment_Nmm": {
+          "$ref": "#/$defs/nonnegative"
+        },
+        "alternating_torque_Nmm": {
+          "$ref": "#/$defs/nonnegative"
+        },
+        "mean_torque_Nmm": {
+          "$ref": "#/$defs/nonnegative"
+        },
+        "Kf": {
+          "$ref": "#/$defs/positive"
+        },
+        "Kfs": {
+          "$ref": "#/$defs/positive"
+        },
+        "Sut_MPa": {
+          "$ref": "#/$defs/positive"
+        },
+        "Sy_MPa": {
+          "$ref": "#/$defs/positive"
+        },
+        "fatigue_strength_MPa": {
+          "$ref": "#/$defs/positive"
+        },
+        "fatigue_strength_basis": {
+          "enum": [
+            "ENDURANCE_LIMIT",
+            "DESIGN_LIFE"
+          ]
+        },
+        "reliability": {
+          "enum": [
+            0.5,
+            0.9,
+            0.95,
+            0.99,
+            0.999,
+            0.9999
+          ]
+        },
+        "target_safety_factor": {
+          "$ref": "#/$defs/positive"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "material_class": {
+                "const": "NONFERROUS"
+              }
+            },
+            "required": [
+              "material_class"
+            ]
+          },
+          "then": {
+            "properties": {
+              "fatigue_strength_basis": {
+                "const": "DESIGN_LIFE"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "bearingInputs": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "bearing_type",
+        "equivalent_load_N",
+        "dynamic_rating_N",
+        "rpm",
+        "target_life_h",
+        "reliability",
+        "application_factor"
+      ],
+      "properties": {
+        "bearing_type": {
+          "enum": [
+            "ball",
+            "roller"
+          ]
+        },
+        "equivalent_load_N": {
+          "$ref": "#/$defs/positive"
+        },
+        "dynamic_rating_N": {
+          "$ref": "#/$defs/positive"
+        },
+        "rpm": {
+          "$ref": "#/$defs/positive"
+        },
+        "target_life_h": {
+          "$ref": "#/$defs/positive"
+        },
+        "reliability": {
+          "enum": [
+            0.9,
+            0.95,
+            0.96,
+            0.97,
+            0.98,
+            0.99
+          ]
+        },
+        "application_factor": {
+          "$ref": "#/$defs/positive"
+        }
+      }
+    },
+    "springInputs": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "wire_diameter_mm",
+        "mean_coil_diameter_mm",
+        "active_coils",
+        "working_force_N",
+        "shear_modulus_MPa",
+        "ultimate_strength_MPa",
+        "shear_yield_fraction",
+        "target_safety_factor"
+      ],
+      "properties": {
+        "wire_diameter_mm": {
+          "$ref": "#/$defs/positive"
+        },
+        "mean_coil_diameter_mm": {
+          "$ref": "#/$defs/positive"
+        },
+        "active_coils": {
+          "$ref": "#/$defs/positive"
+        },
+        "working_force_N": {
+          "$ref": "#/$defs/positive"
+        },
+        "shear_modulus_MPa": {
+          "$ref": "#/$defs/positive"
+        },
+        "ultimate_strength_MPa": {
+          "$ref": "#/$defs/positive"
+        },
+        "shear_yield_fraction": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 1
+        },
+        "target_safety_factor": {
+          "$ref": "#/$defs/positive"
+        }
+      }
+    },
+    "weldInputs": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "shear_force_N",
+        "leg_size_mm",
+        "total_weld_length_mm",
+        "electrode_strength_MPa",
+        "target_safety_factor"
+      ],
+      "properties": {
+        "shear_force_N": {
+          "$ref": "#/$defs/positive"
+        },
+        "leg_size_mm": {
+          "$ref": "#/$defs/positive"
+        },
+        "total_weld_length_mm": {
+          "$ref": "#/$defs/positive"
+        },
+        "electrode_strength_MPa": {
+          "$ref": "#/$defs/positive"
+        },
+        "bending_moment_Nmm": {
+          "$ref": "#/$defs/nonnegative"
+        },
+        "unit_second_moment_mm3": {
+          "$ref": "#/$defs/positive"
+        },
+        "extreme_fibre_distance_mm": {
+          "$ref": "#/$defs/positive"
+        },
+        "target_safety_factor": {
+          "$ref": "#/$defs/positive"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "anyOf": [
+              {
+                "required": [
+                  "bending_moment_Nmm"
+                ]
+              },
+              {
+                "required": [
+                  "unit_second_moment_mm3"
+                ]
+              },
+              {
+                "required": [
+                  "extreme_fibre_distance_mm"
+                ]
+              }
+            ]
+          },
+          "then": {
+            "required": [
+              "bending_moment_Nmm",
+              "unit_second_moment_mm3",
+              "extreme_fibre_distance_mm"
+            ]
+          }
+        }
+      ]
+    },
+    "gearInputs": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "module_mm",
+        "tooth_count",
+        "face_width_mm",
+        "torque_Nmm",
+        "rpm",
+        "yield_strength_MPa",
+        "manufacturing_profile",
+        "target_safety_factor"
+      ],
+      "properties": {
+        "module_mm": {
+          "$ref": "#/$defs/positive"
+        },
+        "tooth_count": {
+          "type": "integer",
+          "minimum": 12,
+          "maximum": 400
+        },
+        "face_width_mm": {
+          "$ref": "#/$defs/positive"
+        },
+        "torque_Nmm": {
+          "$ref": "#/$defs/positive"
+        },
+        "rpm": {
+          "$ref": "#/$defs/positive"
+        },
+        "yield_strength_MPa": {
+          "$ref": "#/$defs/positive"
+        },
+        "manufacturing_profile": {
+          "enum": [
+            "cast",
+            "cut",
+            "hobbed",
+            "ground"
+          ]
+        },
+        "target_safety_factor": {
+          "$ref": "#/$defs/positive"
+        }
+      }
+    }
+  }
+}

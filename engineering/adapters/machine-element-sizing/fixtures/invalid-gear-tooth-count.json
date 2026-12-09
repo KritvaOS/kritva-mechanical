@@ -1,0 +1,24 @@
+{
+  "contract_version": "0.1.0",
+  "request_id": "mock-gear-invalid-count-001",
+  "skill_id": "machine-element-sizing",
+  "operation": "gear",
+  "execution_mode": "MOCK_ONLY",
+  "inputs": {
+    "module_mm": 2,
+    "tooth_count": 8,
+    "face_width_mm": 12,
+    "torque_Nmm": 1000,
+    "rpm": 500,
+    "yield_strength_MPa": 250,
+    "manufacturing_profile": "cut",
+    "target_safety_factor": 2
+  },
+  "provenance": {
+    "upstream_repository": "BaratiLab/mechanical-engineering-skills",
+    "upstream_commit": "119b1a946e2ea43784f5d045057b59757a1a7dd1",
+    "upstream_skill_path": "skills/machine-element-sizing",
+    "adapter_revision": "0.1.0"
+  },
+  "assumptions": []
+}
