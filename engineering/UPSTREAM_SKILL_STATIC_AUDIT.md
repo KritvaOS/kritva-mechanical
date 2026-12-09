@@ -13,7 +13,7 @@
 
 ## 1. Scope and method
 
-This is a bounded static review of the four P1 candidates and the first two P2 candidates in section 5 of [SKILL_INTEGRATION.md](SKILL_INTEGRATION.md):
+This is a bounded static review of the four P1 candidates and the first three P2 candidates in section 5 of [SKILL_INTEGRATION.md](SKILL_INTEGRATION.md):
 
 - `parametric-part-cad`
 - `machine-element-sizing`
@@ -21,8 +21,9 @@ This is a bounded static review of the four P1 candidates and the first two P2 c
 - `linkage-synthesis`
 - `tolerance-stackup`
 - `dfm-review`
+- `design-review-package`
 
-The review inspected the upstream `SKILL.md` files and principal Python entry-point/source files at the exact commit above. It also inspected the linkage regression test source, the CAD defaults reference and repository-level README and MIT licence. For `dfm-review`, the bounded inspection covered its `SKILL.md`, process-selection reference and process-rules reference; repository code search was used to look for skill-local scripts and tests. The source tree was enumerated to identify additional files and available tests.
+The review inspected the upstream `SKILL.md` files and principal Python entry-point/source files at the exact commit above. It also inspected the linkage regression test source, the CAD defaults reference and repository-level README and MIT licence. For `dfm-review`, the bounded inspection covered its `SKILL.md`, process-selection reference and process-rules reference; for `design-review-package`, it covered the `SKILL.md`, table-generation script, example FMEA/BOM CSVs, FMEA rating reference and review checklist. Repository code search was used to look for skill-local tests. The source tree was enumerated to identify additional files and available tests.
 
 **No upstream skill was installed or executed.** No dependency was installed, no CAD/FEA/solver tool was run, no geometry or engineering result was generated, and no test suite was run. Findings below are source-inspection observations, not dynamic test results, a complete security audit, a formula certification or engineering approval.
 
@@ -200,6 +201,46 @@ No packages were installed and no third-party licence compatibility was establis
 **Disposition:** static review only. No CadQuery, CAD, CAM, geometry measurement, manufacturing process analysis, supplier lookup, quote, cost model, upstream script, dependency or test was executed. No manufacturing recommendation or geometry change was generated for a Kritva design. Any future DFM use for Kritva work requires separate authorization and accountable mechanical/supplier review.
 
 
+### 3.7 `design-review-package`
+
+**Disposition: STATIC REVIEW ONLY; its generated tables are not an engineering review, safety case, cost commitment or release decision.**
+
+**Observed source behaviour**
+
+- `SKILL.md` describes a workflow that assembles requirements traceability, DFMEA, multi-level BOM/cost roll-up, a 5×5 risk register and review-type checklists into a single review document. It asks the agent to rewrite vague requirements into measurable shall-statements and retain the original wording.
+- `scripts/review_tables.py` provides CSV-to-CSV/Markdown table generation for BOM and FMEA data. It computes extended quantities/costs, Pareto contributors and a maximum individual lead-time row; for FMEA it computes RPN, a simplified action-priority classification and flags rows.
+- `references/fmea_scales.md` describes itself as condensed AIAG-VDA 1–10 scales and gives a simplified action-priority rule. `references/review_checklist.md` supplies concept/SRR, PDR, CDR and production-readiness checklist bullets.
+- The example FMEA and BOM CSVs provide illustrative rows. No test file was found in the expected `skills/design-review-package/tests/` location or in the bounded repository code-search results. No package-specific dependency lockfile was identified in the reviewed files; the table script itself imports only Python standard-library modules.
+- The workflow says one source CSV should feed every table, but the implementation only combines the FMEA CSV and BOM CSV separately; requirements, risk register, checklist evidence and review decisions remain agent-authored document content.
+
+**Static findings and integration risks**
+
+1. **FMEA rating validation is absent.** The script converts S/O/D directly to integers but does not enforce the documented 1–10 range, reject malformed/blank/non-finite values in a controlled way, or validate the RPN threshold. Invalid ratings can generate meaningless RPN and action-priority output.
+2. **Action-priority logic is explicitly simplified.** The script implements a few boolean conditions rather than a complete controlled AIAG-VDA action-priority table and the reference calls its scales condensed. Do not present its H/M/L values as a certified AIAG-VDA assessment without an approved method, edition, applicability review and independent validation. A single RPN threshold also cannot replace severity-based action priority.
+3. **High-AP action governance is not enforced.** The skill requires an action, owner and due date for every High-AP row, but the CSV schema and script only carry an optional `action` field. They do not require or validate an accountable owner, due date, action status, closure evidence or residual S/O/D reassessment. The example's action text also has no owner/date fields.
+4. **BOM cost semantics can double-count.** The script sums extended costs for every hierarchy row. Its comment allows parent rows to carry assembly-labour cost, but the input contract does not distinguish incremental assembly cost from a parent assembly price that already includes child components. Without a declared cost basis, the total can double-count embedded child cost.
+5. **Unknown BOM cost is silently treated as zero.** Blank `unit_cost` becomes 0.0, making missing price data appear free and distorting unit cost, Pareto and program cost. There is no currency, quote date, supplier, validity, MOQ, tax/freight/overhead or source/provenance field.
+6. **“Critical path” is overstated.** The script selects the row with the largest individual `lead_time_wk`; it does not model parallel/serial procurement, supplier capacity, predecessor dependencies, internal operations, buffers or schedule logic. This is a longest individual lead-time item, not a validated project critical path.
+7. **BOM input/hierarchy validation is missing.** There are no explicit checks for positive quantities, valid/nonnegative hierarchy levels, valid root structure, duplicate part numbers, parent/child consistency, finite numeric values, sensible lead times or a positive build quantity. Malformed hierarchies and negative or missing quantities can yield plausible-looking totals.
+8. **FMEA and BOM outputs lack robust document-safe serialization.** User-supplied text is written directly into Markdown table cells without escaping pipes/newlines, which can corrupt the table. CSV cells are not protected against spreadsheet formula injection when opened in spreadsheet software. Output prefixes are caller-controlled and can overwrite or target paths outside a dedicated workspace.
+9. **Requirements traceability is procedural, not validated.** The workflow asks for measurable shall-statements, source links, verification methods, evidence and status, but no schema or checker verifies unique IDs, source provenance, verification closure, evidence existence, approved requirement baselines or the mapping from each requirement to an accepted verification result. Rewriting vague requirements can change intent unless original and proposed wording receive owner approval.
+10. **Risk-register and checklist ratings are not governed.** The 5×5 likelihood/consequence method lacks defined scales, risk acceptance thresholds, residual-risk rules and escalation ownership. Checklist Ready/Gap/N/A states have no required evidence schema or gate logic; a completed-looking checklist is not proof that a PDR/CDR or production-readiness criterion is satisfied.
+11. **Document consistency is not fully machine-enforced.** The “one source CSV feeds every table” instruction does not create a canonical source model for requirements, DFMEA, BOM, risks, checklist, actions and evidence. There is no package-level validator for cross-table IDs, stale references, duplicate actions, version alignment or missing decision authority.
+
+**Required software-only controls**
+
+- Define strict schemas for requirements, DFMEA, BOM, risks, checklist items, actions and evidence, with stable IDs, revisions, units, provenance and owner disposition.
+- Validate S/O/D within the approved scale; use an owner-approved and versioned action-priority method. Require owner, due date, action status, closure evidence and residual ratings for every action-required item.
+- Distinguish incremental assembly cost from rolled-up component cost. Treat unknown cost/lead time as UNKNOWN, not zero; record currency, source, supplier, quote date, validity and cost inclusions.
+- Label the current lead-time output as the longest listed item unless a real dependency-based schedule model is implemented and validated.
+- Add hierarchy, numeric-domain, output-path, Markdown escaping and spreadsheet-formula-injection controls. Write only to a fresh, isolated output directory.
+- Add synthetic known-answer and negative tests for BOM hierarchy/cost roll-up, parent-cost semantics, missing prices, lead-time interpretation, FMEA score bounds/AP decisions, mandatory actions, malformed CSV, path traversal and output escaping.
+- Require human review of requirement rewrites, risk acceptance, checklist evidence and the decision requested. A generated package must remain DRAFT / REVIEW_REQUIRED until the accountable review board records its disposition.
+- Do not create or populate any Kritva BOM, cost estimate, DFMEA, risk register, design-review package or safety/release recommendation under the current D-003/D-052 boundaries.
+
+**Disposition:** static review only. No upstream script, sample CSV, FMEA, BOM, risk scoring, cost roll-up, design-review document, dependency or test was executed or generated. The sample files were inspected but not processed. No Kritva engineering or commercial output was created. Any future use for Kritva design work requires separate authorization and accountable mechanical, safety and program review.
+
+
 ## 4. Cross-cutting controls
 
 | Area | Static finding | Required integration control |
@@ -207,7 +248,7 @@ No packages were installed and no third-party licence compatibility was establis
 | Execution | CAD runner executes a supplied Python script; FEA evaluates user expressions | No upstream script execution in the D-223 mock harness; future execution needs an explicit owner decision and isolated allowlisted runtime |
 | Dependencies | Setup commands are unpinned; no lockfile found in the four audited skill directories | Pin exact versions and hashes; record platform and transitive dependencies; licence/security review |
 | Inputs | CLI inputs and engineering assumptions are not uniformly schema-validated | Kritva-owned schemas, unit-bearing values, range checks, provenance and fail-closed handling |
-| Outputs | Skills produce geometry, calculations, FEA results, mechanism coordinates, tolerance reports/plots or DFM/manufacturing recommendations and possible CAD edits | D-223 mocks must emit only synthetic test records; never label them engineering evidence |
+| Outputs | Skills produce geometry, calculations, FEA results, mechanism coordinates, tolerance reports/plots, DFM recommendations/CAD edits or design-review, DFMEA, BOM and cost outputs | D-223 mocks must emit only synthetic test records; never label them engineering evidence |
 | Evidence | Upstream workflows describe checks, but not all checks are enforced by the scripts | Explicit check IDs, known-answer fixtures, negative tests, immutable manifests and reviewer disposition |
 | Authority | Upstream skill instructions can suggest defaults or recommendations | Kritva requirements, interfaces, owner decisions and human engineering review remain authoritative |
 
@@ -238,6 +279,12 @@ All hashes below are Git blob SHAs from the reviewed upstream tree at commit `11
 | `skills/dfm-review/SKILL.md` | `4f216a8cb0a175e3749dcf3a52c979c163e88492` | Inspected |
 | `skills/dfm-review/references/process_select.md` | `2fdc068f027a995aab5663d9832a9a7033eed246` | Inspected |
 | `skills/dfm-review/references/rules.md` | `adb51fc656e8726e679e4f9acc0f3226901e56a5` | Inspected |
+| `skills/design-review-package/SKILL.md` | `743e879e0370af14935d52795142bcbb873da48b` | Inspected |
+| `skills/design-review-package/scripts/review_tables.py` | `5c296fdc531d2b4365528d155048050d58e28784` | Inspected; NOT RUN |
+| `skills/design-review-package/scripts/example_fmea.csv` | `e3470ba59fe16c90ce051aedc65c3582f0cfbb1f` | Inspected; NOT PROCESSED |
+| `skills/design-review-package/scripts/example_bom.csv` | `bb77ea2a0f4cef968589c7bbdabed0fa9edabeec` | Inspected; NOT PROCESSED |
+| `skills/design-review-package/references/fmea_scales.md` | `69a9c4828050b506be39e3544f4c4deda50702e4` | Inspected |
+| `skills/design-review-package/references/review_checklist.md` | `b2dfecd571456214ca02ee9ada461dfa38ba05f5` | Inspected |
 | Upstream `README.md` | `e268617131ae950de9f23fc9acdc9dc0753271c6` | Inspected for project claims and install instructions |
 
 Other files were identified in the recursive tree but were not fully reviewed in this pass, including quick-fea hand-calculation notes, linkage example data and the CAD example part. This report is therefore not a complete per-skill audit.
@@ -252,7 +299,8 @@ Other files were identified in the recursive tree but were not fully reviewed in
 | `linkage-synthesis` | NOT_APPROVED for Kritva mechanism design | Define only a synthetic graph-schema contract; do not synthesize a Kritva mechanism |
 | `tolerance-stackup` | STATIC REVIEW ONLY; input/statistical/output controls required | Define a D-223 synthetic request/result contract and tests only; do not analyse Kritva tolerances or allocate dimensions |
 | `dfm-review` | STATIC REVIEW ONLY; generic rule provenance and measurement method gaps | Define only synthetic rule-applicability and provenance contracts; no Kritva geometry, process recommendations or manufacturing outputs |
+| `design-review-package` | STATIC REVIEW ONLY; FMEA/BOM/risk/evidence validation gaps | Define synthetic-only package schemas and validators; no Kritva DFMEA, BOM, cost or review package |
 
-The first two P2 static reviews (`tolerance-stackup` and `dfm-review`) are now recorded above. The recommended immediate software-only foundation has now been drafted in the earlier PR: machine-element-sizing request/result schemas, an adapter contract, synthetic fixtures, a fail-closed validator and unit tests. The validator and tests have not been executed, and the JSON Schemas have not yet been checked with an approved Draft 2020-12 meta-validator. This work does not run the upstream calculator or produce Kritva sizing results. Owner review is still required; any move beyond static review or mock-only tests needs a separate scope decision.
+The first three P2 static reviews (`tolerance-stackup`, `dfm-review` and `design-review-package`) are now recorded above. The recommended immediate software-only foundation has now been drafted in the earlier PR: machine-element-sizing request/result schemas, an adapter contract, synthetic fixtures, a fail-closed validator and unit tests. The validator and tests have not been executed, and the JSON Schemas have not yet been checked with an approved Draft 2020-12 meta-validator. This work does not run the upstream calculator or produce Kritva sizing results. Owner review is still required; any move beyond static review or mock-only tests needs a separate scope decision.
 
 No task ID, milestone, baseline, weight, credit, gate, HOLD flag or generated status is created or changed by this report.
