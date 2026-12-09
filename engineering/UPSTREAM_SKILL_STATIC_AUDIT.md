@@ -13,7 +13,7 @@
 
 ## 1. Scope and method
 
-This is a bounded static review of the four P1 candidates and the first five P2 candidates in section 5 of [SKILL_INTEGRATION.md](SKILL_INTEGRATION.md):
+This is a bounded static review of the four P1 candidates and all six P2 candidates in section 5 of [SKILL_INTEGRATION.md](SKILL_INTEGRATION.md):
 
 - `parametric-part-cad`
 - `machine-element-sizing`
@@ -351,8 +351,9 @@ Other files were identified in the recursive tree but were not fully reviewed in
 | `design-review-package` | STATIC REVIEW ONLY; FMEA/BOM/risk/evidence validation gaps | Define synthetic-only package schemas and validators; no Kritva DFMEA, BOM, cost or review package |
 | `material-selection` | STATIC REVIEW ONLY; property provenance, index semantics, unit and domain-validation gaps | Define synthetic-only property/index schemas and fail-closed validators; no Kritva material recommendation or allowables |
 | `drawing-gdt-review` | STATIC REVIEW ONLY; standard selection, GD&T grammar, extraction confidence and traceability gaps | Define synthetic-only drawing-extraction/GD&T contracts and fail-closed validators; no Kritva drawing review or red-line |
+| `engineering-calc-report` | STATIC REVIEW ONLY; dimensional checking does not establish method validity, provenance and output-control gaps | Define synthetic-only calculation-report schemas and fail-closed validators; no Kritva calculation/reporting or sign-off |
 
-The first five P2 static reviews (`tolerance-stackup`, `dfm-review`, `design-review-package`, `material-selection` and `drawing-gdt-review`) are now recorded above. The recommended immediate software-only foundation has now been drafted in the earlier PR: machine-element-sizing request/result schemas, an adapter contract, synthetic fixtures, a fail-closed validator and unit tests. The validator and tests have not been executed, and the JSON Schemas have not yet been checked with an approved Draft 2020-12 meta-validator. This work does not run the upstream calculator or produce Kritva sizing results. Owner review is still required; any move beyond static review or mock-only tests needs a separate scope decision.
+All six P2 static reviews (`tolerance-stackup`, `dfm-review`, `design-review-package`, `material-selection`, `drawing-gdt-review` and `engineering-calc-report`) are now recorded above. The recommended immediate software-only foundation has now been drafted in the earlier PR: machine-element-sizing request/result schemas, an adapter contract, synthetic fixtures, a fail-closed validator and unit tests. The validator and tests have not been executed, and the JSON Schemas have not yet been checked with an approved Draft 2020-12 meta-validator. This work does not run the upstream calculator or produce Kritva sizing results. Owner review is still required; any move beyond static review or mock-only tests needs a separate scope decision.
 
 No task ID, milestone, baseline, weight, credit, gate, HOLD flag or generated status is created or changed by this report.
 
@@ -397,3 +398,48 @@ The skill instructs an agent to render PDF pages to PNG at 200+ dpi, inspect ima
 - Synthetic known-answer and malformed/ambiguous tests must cover standard selection, dimensions, datums, feature-control frames, modifiers, composite frames, units, drawing transforms, missing symbols and confidence thresholds. Tests must not be described as standards qualification.
 
 **Disposition:** static review only. No drawing, PDF, DXF, OCR, renderer, parser, CAD tool, GD&T calculation, checklist execution, annotation or test was run or generated. No Kritva drawing was reviewed or modified. D-003 and D-052 remain unchanged; this review does not authorize drawings with tolerances, red-lines, design corrections, inspection plans or manufacturing releases.
+
+
+
+### 3.10 `engineering-calc-report`
+
+**Disposition: STATIC REVIEW ONLY; report formatting and unit arithmetic do not establish engineering validity or sign-off readiness.**
+
+**Reviewed upstream source**
+
+- `skills/engineering-calc-report/SKILL.md` — blob SHA `d9a3bc299b742d05e87c2068a2a9634e56a028f3`.
+- `skills/engineering-calc-report/references/report_structure.md` — blob SHA `9494f61c087046aa22898e4de57dcb2bd1e0abdd`.
+- `skills/engineering-calc-report/scripts/calc_template.py` — blob SHA `6861eb933f8dc6351eeb326423b28ca49c021ab5`.
+- Upstream commit: `119b1a946e2ea43784f5d045057b59757a1a7dd1`; tree SHA `647d43c8e88b720d2fb5ab8b67a15fbfa3aa6162`.
+
+The skill instructs an agent to gather calculations from other skills or user files, recompute every number, use Pint for dimensional checks, generate a report with inputs/assumptions/method/results/margins/references, and leave sign-off fields blank for human reviewers. The skill directory contains one Python template and one report-structure reference; no dedicated tests, schema, sample report fixture or dependency lockfile was present in that directory at the pinned tree.
+
+**Static findings and integration risks**
+
+1. **Dimensional validity is not method validity.** Pint can detect incompatible units, but cannot establish that an equation is the correct physical model, assumptions are valid, boundary conditions apply, failure modes are complete, or selected allowables are appropriate. A dimensionally consistent calculation can still be unsafe or wrong. Every method needs an independently reviewed derivation, applicability envelope and governing source/edition.
+2. **The example is not a validated general bolt design method.** The template models direct shear as equal load sharing across (n) bolts and a circular shank area, with a single shear plane. It does not account for bolt-circle distribution/eccentricity, joint geometry, prying, bearing, tear-out, net section, preload/slip, thread shear-plane area, fatigue, combined loading, stiffness/load sharing or installation/loosening. Its embedded strength conversion and material source statement are assumptions in an illustrative example, not verified universal allowables for every fastener context.
+3. **Hard-coded sample inputs and safety factors can be mistaken for accepted data.** The example embeds a load specification, drawing number, bolt size, strength conversion and a factor of safety of 2.0. No machine-readable distinction exists between illustrative placeholder, user input, sourced value, derived value, approved allowable and verified datum. The sample references may look authoritative without source artefacts, revision/date, scope and qualification. Never reuse them as Kritva inputs or defaults.
+4. **Margin-of-safety formula is applied without validating its domain or basis.** The code computes (MS = allowable/(applied \times FoS)-1) and declares PASS for (MS \geq 0), but it does not validate a positive finite FoS, positive applied demand, non-negative/finite allowable, failure-mode-specific demand/allowable pairing, limit/ultimate basis, load factors, resistance factors, code format or sign convention. Zero applied demand can divide by zero; negative inputs can produce a misleading PASS. The formula may be suitable for some scalar checks but is not a universal acceptance rule.
+5. **Input/source/assumption completeness is a prose instruction, not enforced.** The template stores input symbol, rendered value and free-text source only. It does not require source URI/path, owner, document ID, revision, page/section, effective date, extraction method, units, uncertainty, status/maturity or approval. Assumptions are not represented in the script's data structure, so the prescribed “every assumption is used somewhere” check cannot be mechanically verified.
+6. **The computation model is not reproducible as a controlled calculation package.** There is no schema for inputs, steps, checks, equation identifiers, method revisions, references, toolchain, Pint version, environment or run manifest. It does not record source hashes, script hash, deterministic run ID or dependency versions. Free-form LaTeX and reference strings are not parsed or cross-checked against the executable expression.
+7. **The output representation loses precision and can hide discrepancies.** Step values are rounded to four significant digits and margins to three decimals in the JSON structure; no explicit precision/rounding policy or unrounded canonical result is preserved. The rendered summary could therefore differ from higher-precision calculations or a downstream report. Input quantities are formatted as strings, complicating independent machine validation.
+8. **Validation and error states are absent.** No checks exist for missing inputs, malformed quantities, NaN/Inf, zero/negative counts, zero dimensions, invalid FoS, negative allowables, unsupported units, non-finite intermediate results, empty steps/checks or inconsistent report fields. There are no explicit BLOCKED / INVALID_INPUT / NOT_ASSESSED / REVIEW_REQUIRED result states.
+9. **Output file safety and collision handling are weak.** The script writes fixed names `calc_steps.json` and `calc_steps.md` in the current working directory and overwrites existing files. The JSON write does not use a context manager or atomic replacement. There is no controlled output root, path allowlist, collision-safe run directory, source preservation or artifact hash.
+10. **Report checklist does not ensure traceability.** The structure requests references, equations, source data and revision history but does not require a stable calculation/check ID, exact clause or equation reference, source revision, line/page, applicability statement, tool version, independent reviewer disposition, supersession relationship or evidence hash. A blank Prepared/Checked/Approved block is useful but does not mean the calculation has passed independent review.
+11. **The script does not implement the full report workflow.** It only emits a narrow JSON/Markdown body from hard-coded sample data; the header, objective, assumptions, discussion, conclusions, references and appendices remain agent-authored. The self-check requirements are not automated.
+12. **No skill-local tests or synthetic known-answer vectors were found.** No template run, package import, Pint dimensional test, output generation, or test suite was executed in this audit.
+
+**Required software-only controls**
+
+- Treat calculation method and dimensional checking as separate assurance dimensions. Require an independently reviewed method ID, equation/version, applicability limits, governing standard/edition and failure-mode coverage before any engineering use.
+- Use a strict typed schema for inputs, derived quantities, assumptions, checks, allowables, factors and sources. Require source revision/date, unit, provenance state and approval maturity; reject free-text-only critical inputs.
+- Keep illustrative examples in clearly isolated synthetic fixtures with conspicuously synthetic identifiers and no implied approved values. Never import sample numbers into Kritva work.
+- Validate finite numeric domains, strictly positive factors of safety and demand where the formula requires them, allowable domains, quantity/count bounds, unit compatibility and result finiteness; fail closed on invalid or unsupported combinations.
+- Preserve unrounded canonical numeric values and define presentation rounding separately. Cross-check every rendered number against canonical values and include an explicit precision policy.
+- Record immutable input/source/script/dependency hashes, Pint version, execution environment, run ID, method revision, equation IDs, units and output hashes in a run manifest.
+- Generate outputs only in a confined, unique run directory; prevent traversal and overwrite; use atomic writes and preserve prior run records.
+- Make report-generation checks machine-readable: all required source fields present, every assumption referenced, every result linked to a calculation step, every conclusion supported, and summary/body values reconciled.
+- Require explicit `NOT_ASSESSED` / `REVIEW_REQUIRED` states; a script-generated PASS is a numerical check result only, never engineering approval, safety acceptance or release.
+- Add synthetic known-answer and negative tests for dimensional mismatch, correct conversion, zero/negative/NaN/Inf values, invalid FoS, zero demand, unsupported model, missing provenance, rounding consistency, output collisions and report-field reconciliation. These tests must never process Kritva engineering inputs under the present hold.
+
+**Disposition:** static review only. No upstream script, Python package, Pint registry, calculation, output file, sample report or test was executed or generated. No Kritva calculation was reviewed or reproduced. D-003 and D-052 remain unchanged; this audit does not authorize engineering calculations, reports, recommendations, sign-off, design, procurement or physical work.
