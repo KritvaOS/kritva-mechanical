@@ -227,6 +227,8 @@
         "initial_state",
         "missing_authorization",
         "ambiguous_or_unsupported",
+        "unsupported_state",
+        "unsupported_disposition",
         "invalid_input",
         "success_state",
         "engineering_result",
@@ -257,6 +259,12 @@
         },
         "engineering_evidence": {
           "const": false
+        },
+        "unsupported_state": {
+          "const": "UNSUPPORTED"
+        },
+        "unsupported_disposition": {
+          "const": "REVIEW_REQUIRED"
         }
       }
     },
