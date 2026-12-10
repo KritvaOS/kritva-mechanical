@@ -1,0 +1,775 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "catalog_id": "KMECH-CROSS-SKILL-STATIC-CONTRACTS",
+  "catalog_version": "0.1.0",
+  "status": "PROPOSED",
+  "scope": "D-223 software-only static interface definitions and synthetic metadata contract design. No upstream skill execution, engineering input processing or engineering output generation.",
+  "upstream_provenance": {
+    "repository": "BaratiLab/mechanical-engineering-skills",
+    "commit": "119b1a946e2ea43784f5d045057b59757a1a7dd1",
+    "tree": "647d43c8e88b720d2fb5ab8b67a15fbfa3aa6162",
+    "hash_semantics": "Git blob SHA-1 identifiers from the pinned upstream tree; these are not SHA-256 file checksums."
+  },
+  "common_contract_rules": {
+    "execution_mode": "MOCK_ONLY",
+    "initial_state": "NOT_RUN",
+    "blocked_state": "BLOCKED",
+    "review_state": "REVIEW_REQUIRED",
+    "invalid_state": "INVALID_INPUT",
+    "unsupported_state": "UNSUPPORTED",
+    "success_state": "SOFTWARE_TEST_PASS",
+    "engineering_result": "NOT_RUN",
+    "upstream_invoked": false,
+    "engineering_evidence": false,
+    "input_policy": "Synthetic fixture descriptors and static source metadata only; no Kritva design artefacts or real engineering values.",
+    "output_policy": "Software contract, schema, provenance and metadata-consistency reports only; no engineering calculations, geometry, drawings, recommendations or approvals."
+  },
+  "contracts": [
+    {
+      "contract_id": "KMECH-CSC-001",
+      "contract_version": "0.1.0",
+      "skill_id": "parametric-part-cad",
+      "source_audit": {
+        "document": "engineering/UPSTREAM_SKILL_STATIC_AUDIT.md",
+        "section": "3.1",
+        "upstream_commit": "119b1a946e2ea43784f5d045057b59757a1a7dd1",
+        "upstream_tree": "647d43c8e88b720d2fb5ab8b67a15fbfa3aa6162",
+        "source_files": [
+          {
+            "path": "skills/parametric-part-cad/SKILL.md",
+            "git_blob_sha": "7bac4aeee7ed2af69aa25ec43e312217a9367cab",
+            "review_state": "INSPECTED"
+          },
+          {
+            "path": "skills/parametric-part-cad/scripts/build_part.py",
+            "git_blob_sha": "f8cd441482a669021923400eb6f86c4586a1121c",
+            "review_state": "INSPECTED"
+          },
+          {
+            "path": "skills/parametric-part-cad/references/design_defaults.md",
+            "git_blob_sha": "25afe11bdf02abe46fcaaf952ab6cc9eabd25794",
+            "review_state": "INSPECTED"
+          }
+        ]
+      },
+      "static_disposition": "NOT_APPROVED_FOR_EXECUTION",
+      "execution_mode": "MOCK_ONLY",
+      "candidate_inputs": [
+        {
+          "name": "source_inventory",
+          "artifact_class": "STATIC_SOURCE_REFERENCE",
+          "representation": "Repository path and pinned source identifier",
+          "required_metadata": "upstream commit; Git blob SHA; review coverage",
+          "constraints": "No source execution or import."
+        },
+        {
+          "name": "fixture_descriptor",
+          "artifact_class": "SYNTHETIC_FIXTURE_DESCRIPTOR",
+          "representation": "Non-geometric metadata identifying a synthetic contract fixture",
+          "required_metadata": "fixture ID; synthetic label; schema version",
+          "constraints": "Must not contain dimensions, coordinates, solids, CAD files or Kritva design data."
+        }
+      ],
+      "candidate_outputs": [
+        {
+          "name": "static_boundary_assessment",
+          "artifact_class": "SOFTWARE_CONTRACT_REPORT",
+          "meaning": "Whether metadata conforms to the non-executing adapter boundary",
+          "prohibited_interpretations": "contract ID; source references; state; findings"
+        }
+      ],
+      "static_risks": [
+        "The reviewed runner executes supplied Python in-process through runpy and writes geometry and mass-property outputs.",
+        "Defaults include dimensional and process guidance without sufficient controlled applicability provenance."
+      ],
+      "mandatory_blockers": [
+        "Any request to execute a part script, import CAD tooling, process geometry, infer dimensions or create CAD-derived properties is BLOCKED.",
+        "Any source execution or engineering output request is BLOCKED."
+      ],
+      "result_state_policy": {
+        "initial_state": "NOT_RUN",
+        "missing_authorization": "BLOCKED",
+        "ambiguous_or_unsupported": "REVIEW_REQUIRED",
+        "invalid_input": "INVALID_INPUT",
+        "success_state": "SOFTWARE_TEST_PASS",
+        "engineering_result": "NOT_RUN",
+        "upstream_invoked": false,
+        "engineering_evidence": false,
+        "unsupported_state": "UNSUPPORTED",
+        "unsupported_disposition": "REVIEW_REQUIRED"
+      },
+      "execution_guard": {
+        "upstream_invocation_allowed": false,
+        "engineering_tool_invocation_allowed": false,
+        "kritva_design_data_allowed": false,
+        "engineering_output_generation_allowed": false,
+        "synthetic_fixtures_only": true,
+        "write_scope": "contract metadata and synthetic software-test evidence only"
+      }
+    },
+    {
+      "contract_id": "KMECH-CSC-002",
+      "contract_version": "0.1.0",
+      "skill_id": "quick-fea",
+      "source_audit": {
+        "document": "engineering/UPSTREAM_SKILL_STATIC_AUDIT.md",
+        "section": "3.3",
+        "upstream_commit": "119b1a946e2ea43784f5d045057b59757a1a7dd1",
+        "upstream_tree": "647d43c8e88b720d2fb5ab8b67a15fbfa3aa6162",
+        "source_files": [
+          {
+            "path": "skills/quick-fea/SKILL.md",
+            "git_blob_sha": "2192876bc4655a970331a62cb70a458699d88dce",
+            "review_state": "INSPECTED"
+          },
+          {
+            "path": "skills/quick-fea/scripts/fea.py",
+            "git_blob_sha": "6476f4e994a30ef2d0c54f0f901891e15883bcb2",
+            "review_state": "INSPECTED"
+          }
+        ]
+      },
+      "static_disposition": "NOT_APPROVED_FOR_EXECUTION",
+      "execution_mode": "MOCK_ONLY",
+      "candidate_inputs": [
+        {
+          "name": "selector_fixture",
+          "artifact_class": "SYNTHETIC_SELECTOR_DESCRIPTOR",
+          "representation": "Inert declarative selector tokens only; no geometry or face evaluation",
+          "required_metadata": "fixture ID; synthetic label; selector kind; tolerance field metadata",
+          "constraints": "No STEP, mesh, geometry, coordinate evaluation or solver input."
+        },
+        {
+          "name": "material_metadata_fixture",
+          "artifact_class": "SYNTHETIC_PROPERTY_DESCRIPTOR",
+          "representation": "Placeholder property-field names and unit labels only",
+          "required_metadata": "fixture ID; synthetic label; property keys; unit labels",
+          "constraints": "No actual material allowables or Kritva material data."
+        }
+      ],
+      "candidate_outputs": [
+        {
+          "name": "selector_contract_report",
+          "artifact_class": "SOFTWARE_CONTRACT_REPORT",
+          "meaning": "Schema conformance and explicit unsupported-selector states",
+          "prohibited_interpretations": "contract ID; fixture refs; status; structured errors"
+        }
+      ],
+      "static_risks": [
+        "The upstream source evaluates fix/load expressions with Python eval.",
+        "The workflow's hand-check and mesh-convergence expectations are not enforced as one automated gate."
+      ],
+      "mandatory_blockers": [
+        "Any STEP parsing, meshing, solver call, eval-like expression evaluation, or Kritva design input is BLOCKED.",
+        "Selector ambiguity or unsupported selector grammar is REVIEW_REQUIRED."
+      ],
+      "result_state_policy": {
+        "initial_state": "NOT_RUN",
+        "missing_authorization": "BLOCKED",
+        "ambiguous_or_unsupported": "REVIEW_REQUIRED",
+        "invalid_input": "INVALID_INPUT",
+        "success_state": "SOFTWARE_TEST_PASS",
+        "engineering_result": "NOT_RUN",
+        "upstream_invoked": false,
+        "engineering_evidence": false,
+        "unsupported_state": "UNSUPPORTED",
+        "unsupported_disposition": "REVIEW_REQUIRED"
+      },
+      "execution_guard": {
+        "upstream_invocation_allowed": false,
+        "engineering_tool_invocation_allowed": false,
+        "kritva_design_data_allowed": false,
+        "engineering_output_generation_allowed": false,
+        "synthetic_fixtures_only": true,
+        "write_scope": "contract metadata and synthetic software-test evidence only"
+      }
+    },
+    {
+      "contract_id": "KMECH-CSC-003",
+      "contract_version": "0.1.0",
+      "skill_id": "linkage-synthesis",
+      "source_audit": {
+        "document": "engineering/UPSTREAM_SKILL_STATIC_AUDIT.md",
+        "section": "3.4",
+        "upstream_commit": "119b1a946e2ea43784f5d045057b59757a1a7dd1",
+        "upstream_tree": "647d43c8e88b720d2fb5ab8b67a15fbfa3aa6162",
+        "source_files": [
+          {
+            "path": "skills/linkage-synthesis/SKILL.md",
+            "git_blob_sha": "9762287a04cb87b5a651888dc55449a86fad10d6",
+            "review_state": "INSPECTED"
+          },
+          {
+            "path": "skills/linkage-synthesis/scripts/linkage.py",
+            "git_blob_sha": "e3908a8122c048d04015dc89b3f1e1d14a34f0d7",
+            "review_state": "INSPECTED"
+          },
+          {
+            "path": "skills/linkage-synthesis/scripts/synth.py",
+            "git_blob_sha": "ea20284ddb8f3b42567d550a4f6e586bc5530e3c",
+            "review_state": "INSPECTED"
+          },
+          {
+            "path": "skills/linkage-synthesis/tests/test_linkage.py",
+            "git_blob_sha": "ec11f1c6dd01f437a2a4f52397d43e142e7bd1d4",
+            "review_state": "INSPECTED_NOT_RUN"
+          }
+        ]
+      },
+      "static_disposition": "STATIC_REVIEW_ONLY",
+      "execution_mode": "MOCK_ONLY",
+      "candidate_inputs": [
+        {
+          "name": "abstract_graph_fixture",
+          "artifact_class": "SYNTHETIC_GRAPH_DESCRIPTOR",
+          "representation": "Synthetic node/edge labels with no coordinates or mechanism geometry",
+          "required_metadata": "fixture ID; synthetic label; node and edge identifiers; graph schema version",
+          "constraints": "No coordinates, lengths, path points, kinematic targets or Kritva mechanism data."
+        }
+      ],
+      "candidate_outputs": [
+        {
+          "name": "graph_contract_report",
+          "artifact_class": "SOFTWARE_CONTRACT_REPORT",
+          "meaning": "Graph-envelope conformance and unsupported topology reporting only",
+          "prohibited_interpretations": "contract ID; fixture refs; status; validation messages"
+        }
+      ],
+      "static_risks": [
+        "The implementation is planar, revolute-only and rigid-link with limited mechanism assumptions.",
+        "The included regression test exercises synthesis and was inspected but not run."
+      ],
+      "mandatory_blockers": [
+        "Any optimizer, synthesis routine, regression synthesis test or mechanism geometry generation is BLOCKED.",
+        "Unsupported graph topology or assumptions are REVIEW_REQUIRED."
+      ],
+      "result_state_policy": {
+        "initial_state": "NOT_RUN",
+        "missing_authorization": "BLOCKED",
+        "ambiguous_or_unsupported": "REVIEW_REQUIRED",
+        "invalid_input": "INVALID_INPUT",
+        "success_state": "SOFTWARE_TEST_PASS",
+        "engineering_result": "NOT_RUN",
+        "upstream_invoked": false,
+        "engineering_evidence": false,
+        "unsupported_state": "UNSUPPORTED",
+        "unsupported_disposition": "REVIEW_REQUIRED"
+      },
+      "execution_guard": {
+        "upstream_invocation_allowed": false,
+        "engineering_tool_invocation_allowed": false,
+        "kritva_design_data_allowed": false,
+        "engineering_output_generation_allowed": false,
+        "synthetic_fixtures_only": true,
+        "write_scope": "contract metadata and synthetic software-test evidence only"
+      }
+    },
+    {
+      "contract_id": "KMECH-CSC-004",
+      "contract_version": "0.1.0",
+      "skill_id": "tolerance-stackup",
+      "source_audit": {
+        "document": "engineering/UPSTREAM_SKILL_STATIC_AUDIT.md",
+        "section": "3.5",
+        "upstream_commit": "119b1a946e2ea43784f5d045057b59757a1a7dd1",
+        "upstream_tree": "647d43c8e88b720d2fb5ab8b67a15fbfa3aa6162",
+        "source_files": [
+          {
+            "path": "skills/tolerance-stackup/SKILL.md",
+            "git_blob_sha": "947977853d016eb6c1e2ecc0b7508f5b14880f41",
+            "review_state": "INSPECTED"
+          },
+          {
+            "path": "skills/tolerance-stackup/scripts/stackup.py",
+            "git_blob_sha": "3da66aaa06a898ec7831440e1d4fee690a05873f",
+            "review_state": "INSPECTED"
+          },
+          {
+            "path": "skills/tolerance-stackup/scripts/example_chain.csv",
+            "git_blob_sha": "f3d945a09b401b32b0df2a75d5d36b92a9d0621e",
+            "review_state": "INSPECTED_NOT_PROCESSED"
+          }
+        ]
+      },
+      "static_disposition": "STATIC_REVIEW_ONLY",
+      "execution_mode": "MOCK_ONLY",
+      "candidate_inputs": [
+        {
+          "name": "contributor_fixture",
+          "artifact_class": "SYNTHETIC_TOLERANCE_METADATA",
+          "representation": "Synthetic contributor field descriptors; values are not evaluated",
+          "required_metadata": "fixture ID; synthetic label; units; tolerance-side field names; distribution vocabulary version",
+          "constraints": "No Kritva dimensions, tolerances, datums, process capability or allocation."
+        },
+        {
+          "name": "run_policy_fixture",
+          "artifact_class": "SYNTHETIC_POLICY_DESCRIPTOR",
+          "representation": "Sample-count, seed and output-policy metadata only",
+          "required_metadata": "fixture ID; synthetic label; bounded policy field names",
+          "constraints": "No Monte Carlo sampling or statistical calculation."
+        }
+      ],
+      "candidate_outputs": [
+        {
+          "name": "input_contract_report",
+          "artifact_class": "SOFTWARE_CONTRACT_REPORT",
+          "meaning": "Validation of field presence, units vocabulary and unsupported states only",
+          "prohibited_interpretations": "contract ID; fixture refs; status; errors and warnings"
+        }
+      ],
+      "static_risks": [
+        "Input numeric/domain validation is absent; unknown distributions fall through to a normal branch.",
+        "Cpk interpretation, asymmetric tolerance treatment, zero-variance handling, sample bounds and output overwrite need remediation."
+      ],
+      "mandatory_blockers": [
+        "Any tolerance calculation, Monte Carlo sampling, Cpk/reject-rate estimate or Kritva tolerance processing is BLOCKED.",
+        "Unknown distribution, ambiguous sensitivity mode, unsupported statistical assumption or missing source is REVIEW_REQUIRED."
+      ],
+      "result_state_policy": {
+        "initial_state": "NOT_RUN",
+        "missing_authorization": "BLOCKED",
+        "ambiguous_or_unsupported": "REVIEW_REQUIRED",
+        "invalid_input": "INVALID_INPUT",
+        "success_state": "SOFTWARE_TEST_PASS",
+        "engineering_result": "NOT_RUN",
+        "upstream_invoked": false,
+        "engineering_evidence": false,
+        "unsupported_state": "UNSUPPORTED",
+        "unsupported_disposition": "REVIEW_REQUIRED"
+      },
+      "execution_guard": {
+        "upstream_invocation_allowed": false,
+        "engineering_tool_invocation_allowed": false,
+        "kritva_design_data_allowed": false,
+        "engineering_output_generation_allowed": false,
+        "synthetic_fixtures_only": true,
+        "write_scope": "contract metadata and synthetic software-test evidence only"
+      }
+    },
+    {
+      "contract_id": "KMECH-CSC-005",
+      "contract_version": "0.1.0",
+      "skill_id": "dfm-review",
+      "source_audit": {
+        "document": "engineering/UPSTREAM_SKILL_STATIC_AUDIT.md",
+        "section": "3.6",
+        "upstream_commit": "119b1a946e2ea43784f5d045057b59757a1a7dd1",
+        "upstream_tree": "647d43c8e88b720d2fb5ab8b67a15fbfa3aa6162",
+        "source_files": [
+          {
+            "path": "skills/dfm-review/SKILL.md",
+            "git_blob_sha": "4f216a8cb0a175e3749dcf3a52c979c163e88492",
+            "review_state": "INSPECTED"
+          },
+          {
+            "path": "skills/dfm-review/references/process_select.md",
+            "git_blob_sha": "2fdc068f027a995aab5663d9832a9a7033eed246",
+            "review_state": "INSPECTED"
+          },
+          {
+            "path": "skills/dfm-review/references/rules.md",
+            "git_blob_sha": "adb51fc656e8726e679e4f9acc0f3226901e56a5",
+            "review_state": "INSPECTED"
+          }
+        ]
+      },
+      "static_disposition": "STATIC_REVIEW_ONLY",
+      "execution_mode": "MOCK_ONLY",
+      "candidate_inputs": [
+        {
+          "name": "rule_metadata_fixture",
+          "artifact_class": "SYNTHETIC_RULE_METADATA",
+          "representation": "Synthetic advisory rule records without real limits or process recommendations",
+          "required_metadata": "fixture ID; synthetic label; rule ID; source edition placeholder; process/material applicability labels; units vocabulary",
+          "constraints": "No supplier data, real process limits, costs or manufacturability inputs."
+        },
+        {
+          "name": "part_context_fixture",
+          "artifact_class": "SYNTHETIC_CONTEXT_DESCRIPTOR",
+          "representation": "Non-geometric labels describing hypothetical context categories",
+          "required_metadata": "fixture ID; synthetic label; declared unknowns",
+          "constraints": "No CAD, STEP, drawing, image or measured geometry."
+        }
+      ],
+      "candidate_outputs": [
+        {
+          "name": "rule_provenance_report",
+          "artifact_class": "SOFTWARE_CONTRACT_REPORT",
+          "meaning": "Completeness of rule provenance and applicability metadata only",
+          "prohibited_interpretations": "contract ID; rule refs; missing metadata; status"
+        }
+      ],
+      "static_risks": [
+        "Guidelines and tooling costs lack consistent source, date and applicability provenance.",
+        "Geometry measurement and DFA scoring methods are underspecified; proposed edits cross the D-003 boundary."
+      ],
+      "mandatory_blockers": [
+        "Any geometry measurement, CAD edit, process recommendation, cost estimate, supplier comparison or manufacturing verdict is BLOCKED.",
+        "Missing rule source/edition/applicability or supplier confirmation is REVIEW_REQUIRED."
+      ],
+      "result_state_policy": {
+        "initial_state": "NOT_RUN",
+        "missing_authorization": "BLOCKED",
+        "ambiguous_or_unsupported": "REVIEW_REQUIRED",
+        "invalid_input": "INVALID_INPUT",
+        "success_state": "SOFTWARE_TEST_PASS",
+        "engineering_result": "NOT_RUN",
+        "upstream_invoked": false,
+        "engineering_evidence": false,
+        "unsupported_state": "UNSUPPORTED",
+        "unsupported_disposition": "REVIEW_REQUIRED"
+      },
+      "execution_guard": {
+        "upstream_invocation_allowed": false,
+        "engineering_tool_invocation_allowed": false,
+        "kritva_design_data_allowed": false,
+        "engineering_output_generation_allowed": false,
+        "synthetic_fixtures_only": true,
+        "write_scope": "contract metadata and synthetic software-test evidence only"
+      }
+    },
+    {
+      "contract_id": "KMECH-CSC-006",
+      "contract_version": "0.1.0",
+      "skill_id": "design-review-package",
+      "source_audit": {
+        "document": "engineering/UPSTREAM_SKILL_STATIC_AUDIT.md",
+        "section": "3.7",
+        "upstream_commit": "119b1a946e2ea43784f5d045057b59757a1a7dd1",
+        "upstream_tree": "647d43c8e88b720d2fb5ab8b67a15fbfa3aa6162",
+        "source_files": [
+          {
+            "path": "skills/design-review-package/SKILL.md",
+            "git_blob_sha": "743e879e0370af14935d52795142bcbb873da48b",
+            "review_state": "INSPECTED"
+          },
+          {
+            "path": "skills/design-review-package/scripts/review_tables.py",
+            "git_blob_sha": "5c296fdc531d2b4365528d155048050d58e28784",
+            "review_state": "INSPECTED"
+          },
+          {
+            "path": "skills/design-review-package/scripts/example_fmea.csv",
+            "git_blob_sha": "e3470ba59fe16c90ce051aedc65c3582f0cfbb1f",
+            "review_state": "INSPECTED_NOT_PROCESSED"
+          },
+          {
+            "path": "skills/design-review-package/scripts/example_bom.csv",
+            "git_blob_sha": "bb77ea2a0f4cef968589c7bbdabed0fa9edabeec",
+            "review_state": "INSPECTED_NOT_PROCESSED"
+          },
+          {
+            "path": "skills/design-review-package/references/fmea_scales.md",
+            "git_blob_sha": "69a9c4828050b506be39e3544f4c4deda50702e4",
+            "review_state": "INSPECTED"
+          },
+          {
+            "path": "skills/design-review-package/references/review_checklist.md",
+            "git_blob_sha": "b2dfecd571456214ca02ee9ada461dfa38ba05f5",
+            "review_state": "INSPECTED"
+          }
+        ]
+      },
+      "static_disposition": "STATIC_REVIEW_ONLY",
+      "execution_mode": "MOCK_ONLY",
+      "candidate_inputs": [
+        {
+          "name": "review_issue_fixture",
+          "artifact_class": "SYNTHETIC_REVIEW_RECORDS",
+          "representation": "Synthetic issue IDs and metadata fields only",
+          "required_metadata": "fixture ID; synthetic label; issue ID; source reference token; status vocabulary",
+          "constraints": "No Kritva DFMEA, hazard assessment, severity/occurrence/detection scoring or design review."
+        },
+        {
+          "name": "package_manifest_fixture",
+          "artifact_class": "SYNTHETIC_PACKAGE_DESCRIPTOR",
+          "representation": "Names and presence flags for hypothetical package sections",
+          "required_metadata": "fixture ID; synthetic label; section identifiers",
+          "constraints": "No BOM line items, prices, suppliers, quantities or procurement information."
+        }
+      ],
+      "candidate_outputs": [
+        {
+          "name": "package_completeness_report",
+          "artifact_class": "SOFTWARE_CONTRACT_REPORT",
+          "meaning": "Presence and traceability metadata checks only",
+          "prohibited_interpretations": "contract ID; fixture refs; missing sections; status"
+        }
+      ],
+      "static_risks": [
+        "FMEA rating scales and generated risk/cost data require accountable human review and sourced inputs.",
+        "The workflow's example FMEA/BOM data are not approved design data."
+      ],
+      "mandatory_blockers": [
+        "Any real or Kritva DFMEA, BOM, cost roll-up, risk rating or design-review package is BLOCKED.",
+        "Missing source traceability or ambiguous severity semantics is REVIEW_REQUIRED."
+      ],
+      "result_state_policy": {
+        "initial_state": "NOT_RUN",
+        "missing_authorization": "BLOCKED",
+        "ambiguous_or_unsupported": "REVIEW_REQUIRED",
+        "invalid_input": "INVALID_INPUT",
+        "success_state": "SOFTWARE_TEST_PASS",
+        "engineering_result": "NOT_RUN",
+        "upstream_invoked": false,
+        "engineering_evidence": false,
+        "unsupported_state": "UNSUPPORTED",
+        "unsupported_disposition": "REVIEW_REQUIRED"
+      },
+      "execution_guard": {
+        "upstream_invocation_allowed": false,
+        "engineering_tool_invocation_allowed": false,
+        "kritva_design_data_allowed": false,
+        "engineering_output_generation_allowed": false,
+        "synthetic_fixtures_only": true,
+        "write_scope": "contract metadata and synthetic software-test evidence only"
+      }
+    },
+    {
+      "contract_id": "KMECH-CSC-007",
+      "contract_version": "0.1.0",
+      "skill_id": "material-selection",
+      "source_audit": {
+        "document": "engineering/UPSTREAM_SKILL_STATIC_AUDIT.md",
+        "section": "3.8",
+        "upstream_commit": "119b1a946e2ea43784f5d045057b59757a1a7dd1",
+        "upstream_tree": "647d43c8e88b720d2fb5ab8b67a15fbfa3aa6162",
+        "source_files": [
+          {
+            "path": "skills/material-selection/SKILL.md",
+            "git_blob_sha": "b733ec2e38df3e71bfb9a287746ca4941eb86799",
+            "review_state": "INSPECTED"
+          },
+          {
+            "path": "skills/material-selection/scripts/rank_materials.py",
+            "git_blob_sha": "8c3b1f7354236df7472418633ef031a27588e88d",
+            "review_state": "INSPECTED"
+          },
+          {
+            "path": "skills/material-selection/references/materials.csv",
+            "git_blob_sha": "bb03b8d94fa55c4ae7e7882945dc7cb2f249ca20",
+            "review_state": "INSPECTED_NOT_PROCESSED"
+          },
+          {
+            "path": "skills/material-selection/references/indices.md",
+            "git_blob_sha": "2dd9aa918485f4aa202f8d676e8e44d7b9a1920b",
+            "review_state": "INSPECTED"
+          }
+        ]
+      },
+      "static_disposition": "STATIC_REVIEW_ONLY",
+      "execution_mode": "MOCK_ONLY",
+      "candidate_inputs": [
+        {
+          "name": "property_record_fixture",
+          "artifact_class": "SYNTHETIC_PROPERTY_METADATA",
+          "representation": "Synthetic property names and unit labels; no material candidates or values",
+          "required_metadata": "fixture ID; synthetic label; property key; unit label; source-state enum",
+          "constraints": "No actual material property values, grade selection, design allowables or Kritva material data."
+        },
+        {
+          "name": "index_definition_fixture",
+          "artifact_class": "SYNTHETIC_INDEX_METADATA",
+          "representation": "Synthetic index formula identifier and required-input field names only",
+          "required_metadata": "fixture ID; synthetic label; index ID; formula revision token",
+          "constraints": "No index computation or material ranking."
+        }
+      ],
+      "candidate_outputs": [
+        {
+          "name": "property_provenance_report",
+          "artifact_class": "SOFTWARE_CONTRACT_REPORT",
+          "meaning": "Checks required property provenance fields and unit labels only",
+          "prohibited_interpretations": "contract ID; fixture refs; missing provenance; status"
+        }
+      ],
+      "static_risks": [
+        "Property sources, units, index semantics and domain validation need independent control.",
+        "The material-property CSV and ranking script were inspected but not run or processed."
+      ],
+      "mandatory_blockers": [
+        "Any material ranking, recommendation, allowable derivation or Kritva material selection is BLOCKED.",
+        "Unknown units, missing property provenance or unsupported index semantics is REVIEW_REQUIRED."
+      ],
+      "result_state_policy": {
+        "initial_state": "NOT_RUN",
+        "missing_authorization": "BLOCKED",
+        "ambiguous_or_unsupported": "REVIEW_REQUIRED",
+        "invalid_input": "INVALID_INPUT",
+        "success_state": "SOFTWARE_TEST_PASS",
+        "engineering_result": "NOT_RUN",
+        "upstream_invoked": false,
+        "engineering_evidence": false,
+        "unsupported_state": "UNSUPPORTED",
+        "unsupported_disposition": "REVIEW_REQUIRED"
+      },
+      "execution_guard": {
+        "upstream_invocation_allowed": false,
+        "engineering_tool_invocation_allowed": false,
+        "kritva_design_data_allowed": false,
+        "engineering_output_generation_allowed": false,
+        "synthetic_fixtures_only": true,
+        "write_scope": "contract metadata and synthetic software-test evidence only"
+      }
+    },
+    {
+      "contract_id": "KMECH-CSC-008",
+      "contract_version": "0.1.0",
+      "skill_id": "drawing-gdt-review",
+      "source_audit": {
+        "document": "engineering/UPSTREAM_SKILL_STATIC_AUDIT.md",
+        "section": "3.9",
+        "upstream_commit": "119b1a946e2ea43784f5d045057b59757a1a7dd1",
+        "upstream_tree": "647d43c8e88b720d2fb5ab8b67a15fbfa3aa6162",
+        "source_files": [
+          {
+            "path": "skills/drawing-gdt-review/SKILL.md",
+            "git_blob_sha": "30ca26f7f1ba1cace1e1caeba0129936bbe78a6c",
+            "review_state": "INSPECTED"
+          },
+          {
+            "path": "skills/drawing-gdt-review/references/checklist.md",
+            "git_blob_sha": "6eaff1016a4c9d1e30b7eac33b3e1130467f0b5d",
+            "review_state": "INSPECTED"
+          }
+        ]
+      },
+      "static_disposition": "STATIC_REVIEW_ONLY",
+      "execution_mode": "MOCK_ONLY",
+      "candidate_inputs": [
+        {
+          "name": "extraction_token_fixture",
+          "artifact_class": "SYNTHETIC_DRAWING_TOKEN_METADATA",
+          "representation": "Synthetic symbol/text tokens and source-coordinate placeholders only; no drawing file",
+          "required_metadata": "fixture ID; synthetic label; token ID; page/view/region coordinate schema version; extraction confidence enum",
+          "constraints": "No PDF, DXF, raster drawing, OCR, actual dimensions, GD&T callouts or Kritva drawing."
+        },
+        {
+          "name": "standard_context_fixture",
+          "artifact_class": "SYNTHETIC_STANDARD_METADATA",
+          "representation": "Explicit synthetic standard/edition labels and precedence metadata",
+          "required_metadata": "fixture ID; synthetic label; standard identifier; edition token; precedence declaration",
+          "constraints": "Standard may not be inferred from projection symbol or incomplete text."
+        }
+      ],
+      "candidate_outputs": [
+        {
+          "name": "extraction_traceability_report",
+          "artifact_class": "SOFTWARE_CONTRACT_REPORT",
+          "meaning": "Token/source-reference completeness and ambiguity states only",
+          "prohibited_interpretations": "contract ID; fixture refs; token IDs; confidence state; status"
+        }
+      ],
+      "static_risks": [
+        "The checklist does not provide a validated GD&T grammar or parser.",
+        "Standard selection, datum semantics, modifier handling, extraction confidence and traceability are underspecified."
+      ],
+      "mandatory_blockers": [
+        "Any drawing/PDF/DXF processing, OCR, standards interpretation, GD&T assessment, red-line or drawing modification is BLOCKED.",
+        "Unknown standard/edition, ambiguous symbol or low extraction confidence is REVIEW_REQUIRED."
+      ],
+      "result_state_policy": {
+        "initial_state": "NOT_RUN",
+        "missing_authorization": "BLOCKED",
+        "ambiguous_or_unsupported": "REVIEW_REQUIRED",
+        "invalid_input": "INVALID_INPUT",
+        "success_state": "SOFTWARE_TEST_PASS",
+        "engineering_result": "NOT_RUN",
+        "upstream_invoked": false,
+        "engineering_evidence": false,
+        "unsupported_state": "UNSUPPORTED",
+        "unsupported_disposition": "REVIEW_REQUIRED"
+      },
+      "execution_guard": {
+        "upstream_invocation_allowed": false,
+        "engineering_tool_invocation_allowed": false,
+        "kritva_design_data_allowed": false,
+        "engineering_output_generation_allowed": false,
+        "synthetic_fixtures_only": true,
+        "write_scope": "contract metadata and synthetic software-test evidence only"
+      }
+    },
+    {
+      "contract_id": "KMECH-CSC-009",
+      "contract_version": "0.1.0",
+      "skill_id": "engineering-calc-report",
+      "source_audit": {
+        "document": "engineering/UPSTREAM_SKILL_STATIC_AUDIT.md",
+        "section": "3.10",
+        "upstream_commit": "119b1a946e2ea43784f5d045057b59757a1a7dd1",
+        "upstream_tree": "647d43c8e88b720d2fb5ab8b67a15fbfa3aa6162",
+        "source_files": [
+          {
+            "path": "skills/engineering-calc-report/SKILL.md",
+            "git_blob_sha": "d9a3bc299b742d05e87c2068a2a9634e56a028f3",
+            "review_state": "INSPECTED"
+          },
+          {
+            "path": "skills/engineering-calc-report/references/report_structure.md",
+            "git_blob_sha": "9494f61c087046aa22898e4de57dcb2bd1e0abdd",
+            "review_state": "INSPECTED"
+          },
+          {
+            "path": "skills/engineering-calc-report/scripts/calc_template.py",
+            "git_blob_sha": "6861eb933f8dc6351eeb326423b28ca49c021ab5",
+            "review_state": "INSPECTED"
+          }
+        ]
+      },
+      "static_disposition": "STATIC_REVIEW_ONLY",
+      "execution_mode": "MOCK_ONLY",
+      "candidate_inputs": [
+        {
+          "name": "calculation_record_fixture",
+          "artifact_class": "SYNTHETIC_CALCULATION_METADATA",
+          "representation": "Synthetic step/equation identifiers and quantity-field descriptors only",
+          "required_metadata": "fixture ID; synthetic label; calculation ID; method/version token; quantity/unit field names; source-reference token",
+          "constraints": "No numeric engineering inputs, calculations, margins, allowables or Kritva requirements."
+        },
+        {
+          "name": "report_manifest_fixture",
+          "artifact_class": "SYNTHETIC_REPORT_METADATA",
+          "representation": "Synthetic report section and provenance-field presence descriptors",
+          "required_metadata": "fixture ID; synthetic label; source revision token; runtime/dependency metadata field names",
+          "constraints": "No engineering report content or sign-off data."
+        }
+      ],
+      "candidate_outputs": [
+        {
+          "name": "report_consistency_report",
+          "artifact_class": "SOFTWARE_CONTRACT_REPORT",
+          "meaning": "Completeness and cross-reference consistency of synthetic report metadata only",
+          "prohibited_interpretations": "contract ID; fixture refs; unresolved references; status"
+        }
+      ],
+      "static_risks": [
+        "Dimensional validity does not establish method validity or correct physical model.",
+        "Hard-coded illustrative inputs, unvalidated safety-factor domains, rounding loss, weak provenance and overwrite behaviour are documented."
+      ],
+      "mandatory_blockers": [
+        "Any calculation, Pint/unit execution, engineering report generation, margin assessment or sign-off is BLOCKED.",
+        "Missing method basis, source provenance, units or unresolved assumptions is REVIEW_REQUIRED."
+      ],
+      "result_state_policy": {
+        "initial_state": "NOT_RUN",
+        "missing_authorization": "BLOCKED",
+        "ambiguous_or_unsupported": "REVIEW_REQUIRED",
+        "invalid_input": "INVALID_INPUT",
+        "success_state": "SOFTWARE_TEST_PASS",
+        "engineering_result": "NOT_RUN",
+        "upstream_invoked": false,
+        "engineering_evidence": false,
+        "unsupported_state": "UNSUPPORTED",
+        "unsupported_disposition": "REVIEW_REQUIRED"
+      },
+      "execution_guard": {
+        "upstream_invocation_allowed": false,
+        "engineering_tool_invocation_allowed": false,
+        "kritva_design_data_allowed": false,
+        "engineering_output_generation_allowed": false,
+        "synthetic_fixtures_only": true,
+        "write_scope": "contract metadata and synthetic software-test evidence only"
+      }
+    }
+  ]
+}
