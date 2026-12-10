@@ -94,7 +94,9 @@
         "success_state": "SOFTWARE_TEST_PASS",
         "engineering_result": "NOT_RUN",
         "upstream_invoked": false,
-        "engineering_evidence": false
+        "engineering_evidence": false,
+        "unsupported_state": "UNSUPPORTED",
+        "unsupported_disposition": "REVIEW_REQUIRED"
       },
       "execution_guard": {
         "upstream_invocation_allowed": false,
@@ -169,7 +171,9 @@
         "success_state": "SOFTWARE_TEST_PASS",
         "engineering_result": "NOT_RUN",
         "upstream_invoked": false,
-        "engineering_evidence": false
+        "engineering_evidence": false,
+        "unsupported_state": "UNSUPPORTED",
+        "unsupported_disposition": "REVIEW_REQUIRED"
       },
       "execution_guard": {
         "upstream_invocation_allowed": false,
@@ -247,7 +251,9 @@
         "success_state": "SOFTWARE_TEST_PASS",
         "engineering_result": "NOT_RUN",
         "upstream_invoked": false,
-        "engineering_evidence": false
+        "engineering_evidence": false,
+        "unsupported_state": "UNSUPPORTED",
+        "unsupported_disposition": "REVIEW_REQUIRED"
       },
       "execution_guard": {
         "upstream_invocation_allowed": false,
@@ -327,7 +333,9 @@
         "success_state": "SOFTWARE_TEST_PASS",
         "engineering_result": "NOT_RUN",
         "upstream_invoked": false,
-        "engineering_evidence": false
+        "engineering_evidence": false,
+        "unsupported_state": "UNSUPPORTED",
+        "unsupported_disposition": "REVIEW_REQUIRED"
       },
       "execution_guard": {
         "upstream_invocation_allowed": false,
@@ -407,7 +415,9 @@
         "success_state": "SOFTWARE_TEST_PASS",
         "engineering_result": "NOT_RUN",
         "upstream_invoked": false,
-        "engineering_evidence": false
+        "engineering_evidence": false,
+        "unsupported_state": "UNSUPPORTED",
+        "unsupported_disposition": "REVIEW_REQUIRED"
       },
       "execution_guard": {
         "upstream_invocation_allowed": false,
@@ -502,7 +512,9 @@
         "success_state": "SOFTWARE_TEST_PASS",
         "engineering_result": "NOT_RUN",
         "upstream_invoked": false,
-        "engineering_evidence": false
+        "engineering_evidence": false,
+        "unsupported_state": "UNSUPPORTED",
+        "unsupported_disposition": "REVIEW_REQUIRED"
       },
       "execution_guard": {
         "upstream_invocation_allowed": false,
@@ -587,7 +599,9 @@
         "success_state": "SOFTWARE_TEST_PASS",
         "engineering_result": "NOT_RUN",
         "upstream_invoked": false,
-        "engineering_evidence": false
+        "engineering_evidence": false,
+        "unsupported_state": "UNSUPPORTED",
+        "unsupported_disposition": "REVIEW_REQUIRED"
       },
       "execution_guard": {
         "upstream_invocation_allowed": false,
@@ -662,7 +676,9 @@
         "success_state": "SOFTWARE_TEST_PASS",
         "engineering_result": "NOT_RUN",
         "upstream_invoked": false,
-        "engineering_evidence": false
+        "engineering_evidence": false,
+        "unsupported_state": "UNSUPPORTED",
+        "unsupported_disposition": "REVIEW_REQUIRED"
       },
       "execution_guard": {
         "upstream_invocation_allowed": false,
@@ -742,7 +758,9 @@
         "success_state": "SOFTWARE_TEST_PASS",
         "engineering_result": "NOT_RUN",
         "upstream_invoked": false,
-        "engineering_evidence": false
+        "engineering_evidence": false,
+        "unsupported_state": "UNSUPPORTED",
+        "unsupported_disposition": "REVIEW_REQUIRED"
       },
       "execution_guard": {
         "upstream_invocation_allowed": false,
