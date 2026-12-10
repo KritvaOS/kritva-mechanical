@@ -40,7 +40,7 @@ Every contract records:
 - candidate input/output artifact classes and required metadata;
 - known static risks and mandatory blockers;
 - `MOCK_ONLY` execution mode and an explicit no-execution guard;
-- initial `NOT_RUN`, missing-authorization `BLOCKED`, ambiguous/unsupported `REVIEW_REQUIRED`, and invalid-input `INVALID_INPUT` handling;
+- initial `NOT_RUN`, missing-authorization `BLOCKED`, detected `UNSUPPORTED` conditions escalated to `REVIEW_REQUIRED`, and invalid-input `INVALID_INPUT` handling;
 - `SOFTWARE_TEST_PASS` as the only permitted future successful software-test state;
 - `engineering_result: NOT_RUN`, `upstream_invoked: false` and `engineering_evidence: false`.
 
