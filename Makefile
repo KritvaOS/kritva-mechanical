@@ -96,7 +96,7 @@ preflight:
 preflight-commits:
 > @git rev-parse --verify --quiet "$(PREFLIGHT_BASE)^{commit}" >/dev/null || { echo "[preflight-commits] $(PREFLIGHT_BASE) not found. Run: git fetch origin"; exit 2; }
 > @ids=$$(mktemp); \
-> grep -o 'ROB-MECH-[0-9]\\{3\\}' planning/TASKS.md | sort -u > "$$ids"; \
+> grep -o 'ROB-MECH-[0-9]\{3\}' planning/TASKS.md | sort -u > "$$ids"; \
 > if [ ! -s "$$ids" ]; then echo "[preflight-commits] no task IDs found in planning/TASKS.md"; rm -f "$$ids"; exit 2; fi; \
 > python3 scripts/security/check_commit_format.py --range "$(PREFLIGHT_BASE)..HEAD" --registry "$$ids"; rc=$$?; \
 > rm -f "$$ids"; exit $$rc
