@@ -59,16 +59,16 @@ The source identifiers in the catalog are Git blob SHA-1 identifiers from the pi
 
 - Nine candidate contracts drafted and linked to the static audit.
 - Catalog schema drafted.
-- No contract schema validation, adapter execution, upstream execution or engineering processing is claimed.
+- Q3 tests have been authored under [tests/](tests/README.md), including schema meta-validation and synthetic negative metadata mutations. They have NOT been executed; no test pass, adapter execution, upstream execution or engineering processing is claimed.
 - All nine contracts remain `NOT_RUN`; engineering-use disposition remains `BLOCKED`; interpretation requiring a human decision remains `REVIEW_REQUIRED`.
 - Q3 is **DRAFTED — NOT YET ACCEPTED** pending structural validation, negative-case design, evidence capture and Owner review.
 
 ## Next software-only steps
 
-1. Validate the catalog against its Draft 2020-12 schema using the approved controlled toolchain.
-2. Add synthetic-only positive and negative metadata fixtures, including guard invariants and state transitions.
-3. Test that all nine entries preserve their source pin, provenance fields and no-execution constants.
-4. Record exact commands, tool versions, output and hashes in a Q3 evidence package.
+1. Run the authored tests against the catalog in the approved controlled toolchain.
+2. Review and resolve any test failures without weakening no-execution or provenance invariants.
+3. Capture exact commands, tool versions, full output and SHA-256 hashes for the catalog, schema, test and fixture files in a Q3 evidence package.
+4. Record package provenance and reviewer/Owner disposition.
 5. Obtain Owner disposition before marking Q3 complete.
 
 No task IDs, milestones, baselines, weights, credit, gates, HOLD flags or generated status are created or changed by this contract set. D-003 and D-052 remain unchanged.
