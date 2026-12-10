@@ -15,7 +15,7 @@
 
 .PHONY: help check lint test-unit test-integration test-regression test docs-check acceptance test-tools
 .PHONY: preflight preflight-commits hooks-install preflight-hook-on preflight-hook-off
-.PHONY: git_sync
+.PHONY: git_sync q3-env-check q3-test
 
 help:
 > @echo "Standard gates (all NOT_IMPLEMENTED today, each fails):"
@@ -23,6 +23,8 @@ help:
 > @echo "  make test-regression  make test  make docs-check  make acceptance"
 > @echo "Implemented helper:"
 > @echo "  make test-tools         unit tests for the vendored commit-format checker and these gates"
+> @echo "  make q3-env-check       verify the pre-provisioned Q3 Python environment"
+> @echo "  make q3-test            activate .venv-qualification and run Q3 contract tests"
 > @echo "  make preflight          run before a push: commit-format check of this branch, then the unit tests"
 > @echo "  make hooks-install      git hooks for this clone: a bad commit message is rejected at commit time"
 > @echo "  make git_sync           switch to main, fast-forward from origin, prune, delete merged local branches"
@@ -55,6 +57,19 @@ acceptance:
 test-tools:
 > python3 -m unittest discover -s tests
 
+# Q3 qualification tests use the Owner-approved, pre-provisioned environment.
+# Deliberately do not create a venv, invoke pip, install packages or access network.
+QUALIFICATION_VENV ?= .venv-qualification
+QUALIFICATION_ACTIVATE := $(QUALIFICATION_VENV)/bin/activate
+
+q3-env-check:
+> @test -f "$(QUALIFICATION_ACTIVATE)" || { echo "[q3] Missing $(QUALIFICATION_ACTIVATE). Provision the approved offline environment first; this target does not install packages."; exit 2; }
+> @. "$(QUALIFICATION_ACTIVATE)" && python -c 'import sys; from importlib.metadata import version; assert sys.version_info[:2] == (3, 13), "Python 3.13.x required; found " + sys.version.split()[0]; assert version("jsonschema") == "4.26.0", "jsonschema==4.26.0 required; found " + version("jsonschema"); print("[q3] Approved environment:", sys.version.split()[0], "jsonschema", version("jsonschema"))'
+
+q3-test:
+> @test -f "$(QUALIFICATION_ACTIVATE)" || { echo "[q3] Missing $(QUALIFICATION_ACTIVATE). Provision the approved offline environment first; this target does not install packages."; exit 2; }
+> @. "$(QUALIFICATION_ACTIVATE)" && python -c 'import sys; from importlib.metadata import version; assert sys.version_info[:2] == (3, 13), "Python 3.13.x required; found " + sys.version.split()[0]; assert version("jsonschema") == "4.26.0", "jsonschema==4.26.0 required; found " + version("jsonschema"); print("[q3] Approved environment:", sys.version.split()[0], "jsonschema", version("jsonschema"))' && python -m unittest discover -s engineering/contracts/tests -v
+
 # Preflight (same idea as kritva-sense): "make preflight" is the one command to run before pushing.
 # It runs the checks CI runs on a pull request, keeps going after a failure, prints a summary,
 # fixes nothing and never fetches or installs anything. Not mirrored: secret-scan (gitleaks, CI),
@@ -81,7 +96,7 @@ preflight:
 preflight-commits:
 > @git rev-parse --verify --quiet "$(PREFLIGHT_BASE)^{commit}" >/dev/null || { echo "[preflight-commits] $(PREFLIGHT_BASE) not found. Run: git fetch origin"; exit 2; }
 > @ids=$$(mktemp); \
-> grep -o 'ROB-MECH-[0-9]\{3\}' planning/TASKS.md | sort -u > "$$ids"; \
+> grep -o 'ROB-MECH-[0-9]\\{3\\}' planning/TASKS.md | sort -u > "$$ids"; \
 > if [ ! -s "$$ids" ]; then echo "[preflight-commits] no task IDs found in planning/TASKS.md"; rm -f "$$ids"; exit 2; fi; \
 > python3 scripts/security/check_commit_format.py --range "$(PREFLIGHT_BASE)..HEAD" --registry "$$ids"; rc=$$?; \
 > rm -f "$$ids"; exit $$rc
