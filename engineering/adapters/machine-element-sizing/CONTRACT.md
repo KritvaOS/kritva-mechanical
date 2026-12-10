@@ -95,3 +95,17 @@ The software-only implementation artifacts now exist: `validator.py`, `tests/tes
 - obtain owner review of the contract.
 
 No repository CI, local gate or test pass is claimed by creating these documents. The current state is a proposed interface contract only.
+
+## 8. Approved schema-validation toolchain
+
+The Owner approved `jsonschema==4.26.0` with JSON Schema Draft 2020-12 for
+D-223 software-only qualification on 2026-12-09. The controlled environment must
+pre-provision this exact version; the test harness must not install packages or
+access the network. The repository test suite checks the package version and
+uses `Draft202012Validator.check_schema` for both schemas, then validates the
+synthetic fixtures and protected mock-result fields. See
+[the approved toolchain record](../../qualification/TOOLCHAIN.md).
+
+A successful schema/unit test is software contract evidence only. It does not
+validate standards applicability, engineering methods, material data, load
+cases, design adequacy, safety, or physical performance.
