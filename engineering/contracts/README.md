@@ -61,7 +61,7 @@ The source identifiers in the catalog are Git blob SHA-1 identifiers from the pi
 - Catalog schema drafted.
 - No contract schema validation, adapter execution, upstream execution or engineering processing is claimed.
 - All nine contracts remain `NOT_RUN`; engineering-use disposition remains `BLOCKED`; interpretation requiring a human decision remains `REVIEW_REQUIRED`.
-- Q3 is **DRAFTED — NOT YET ACCEPTED** pending structural validation, negative-case design, evidence capture and Owner review.
+- Q3 remains **DRAFTED — NOT YET ACCEPTED**. Kritva-owned tests and synthetic metadata fixture descriptors are now proposed under `tests/` and `fixtures/`; execution, evidence capture and Owner review remain pending.
 
 ## Next software-only steps
 
@@ -72,3 +72,13 @@ The source identifiers in the catalog are Git blob SHA-1 identifiers from the pi
 5. Obtain Owner disposition before marking Q3 complete.
 
 No task IDs, milestones, baselines, weights, credit, gates, HOLD flags or generated status are created or changed by this contract set. D-003 and D-052 remain unchanged.
+
+## Kritva-owned test suite
+
+The test suite and its synthetic-only fixtures are in [tests/](tests/README.md)
+and [fixtures/](fixtures/). The suite validates the Draft 2020-12 schema,
+canonical catalog, nine-contract coverage, provenance shape, fail-closed
+states/guards and schema-rejected negative mutations. It must be run only in
+the approved, pre-provisioned qualification environment. No test execution is
+claimed by this change; Q3 remains open pending operator evidence and Owner
+disposition.
