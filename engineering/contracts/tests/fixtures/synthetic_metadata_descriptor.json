@@ -1,0 +1,8 @@
+{
+  "fixture_id": "Q3-SYNTH-METADATA-001",
+  "synthetic": true,
+  "schema_version": "0.1.0",
+  "fixture_class": "METADATA_ONLY",
+  "field_names": ["source_reference", "review_state", "declared_unknowns"],
+  "prohibited_payloads": ["geometry", "dimensions", "loads", "materials", "tolerances", "drawings", "mechanism_coordinates"]
+}
