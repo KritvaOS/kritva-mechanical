@@ -24,7 +24,7 @@ jobs:
 
       - name: Build the task ID registry from the task register
         run: |
-          grep -o 'ROB-MECH-[0-9]\\{3\\}' planning/TASKS.md | sort -u > "$RUNNER_TEMP/task_ids.txt"
+          grep -Eo 'ROB-MECH-[0-9]{3}' planning/TASKS.md | sort -u > "$RUNNER_TEMP/task_ids.txt"
           test -s "$RUNNER_TEMP/task_ids.txt" || { echo "No task IDs found in planning/TASKS.md" >&2; exit 2; }
 
       - name: Work out the commit range
