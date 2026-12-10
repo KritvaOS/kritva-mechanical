@@ -365,6 +365,16 @@ The matrix is a coverage specification, not an executed test report. Every row s
 
 Copy templates into a unique run directory rather than editing them in place. Replace placeholders only with verified software-test metadata and synthetic fixture references. Retain exact commands, runtime versions, exit codes, logs and hashes. A successful test must be recorded as `SOFTWARE_TEST_PASS`, never engineering `PASS`.
 
+The Owner approved `jsonschema==4.26.0` with Draft 2020-12 for the
+machine-element-sizing schema checks. The controlled environment must have this
+exact version pre-provisioned; the test harness does not install packages or
+access the network. The tests are in
+[`engineering/adapters/machine-element-sizing/tests/test_schemas.py`](adapters/machine-element-sizing/tests/test_schemas.py),
+and the toolchain record is
+[`engineering/qualification/TOOLCHAIN.md`](qualification/TOOLCHAIN.md).
+This approval is limited to software schema/fixture validation and does not
+authorize upstream skill execution or engineering qualification.
+
 ## 11. Design review, safety and acceptance boundaries
 
 Three decisions remain separate:
