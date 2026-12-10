@@ -1,0 +1,418 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:kritva:schemas:cross-skill-static-contract-catalog:0.1.0",
+  "title": "Kritva cross-skill static contract catalog",
+  "description": "Validates candidate static interface definitions for software-only synthetic contract work. It does not authorize upstream execution or engineering input/output.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "$schema",
+    "catalog_id",
+    "catalog_version",
+    "status",
+    "scope",
+    "upstream_provenance",
+    "common_contract_rules",
+    "contracts"
+  ],
+  "properties": {
+    "$schema": {
+      "const": "https://json-schema.org/draft/2020-12/schema"
+    },
+    "catalog_id": {
+      "const": "KMECH-CROSS-SKILL-STATIC-CONTRACTS"
+    },
+    "catalog_version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "status": {
+      "const": "PROPOSED"
+    },
+    "scope": {
+      "type": "string",
+      "minLength": 30
+    },
+    "upstream_provenance": {
+      "$ref": "#/$defs/provenance"
+    },
+    "common_contract_rules": {
+      "$ref": "#/$defs/commonRules"
+    },
+    "contracts": {
+      "type": "array",
+      "minItems": 9,
+      "maxItems": 9,
+      "items": {
+        "$ref": "#/$defs/contract"
+      }
+    }
+  },
+  "$defs": {
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "repository",
+        "commit",
+        "tree",
+        "hash_semantics"
+      ],
+      "properties": {
+        "repository": {
+          "const": "BaratiLab/mechanical-engineering-skills"
+        },
+        "commit": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{40}$"
+        },
+        "tree": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{40}$"
+        },
+        "hash_semantics": {
+          "type": "string",
+          "minLength": 20
+        }
+      }
+    },
+    "commonRules": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "execution_mode",
+        "initial_state",
+        "blocked_state",
+        "review_state",
+        "invalid_state",
+        "unsupported_state",
+        "success_state",
+        "engineering_result",
+        "upstream_invoked",
+        "engineering_evidence",
+        "input_policy",
+        "output_policy"
+      ],
+      "properties": {
+        "execution_mode": {
+          "const": "MOCK_ONLY"
+        },
+        "initial_state": {
+          "const": "NOT_RUN"
+        },
+        "blocked_state": {
+          "const": "BLOCKED"
+        },
+        "review_state": {
+          "const": "REVIEW_REQUIRED"
+        },
+        "invalid_state": {
+          "const": "INVALID_INPUT"
+        },
+        "unsupported_state": {
+          "const": "UNSUPPORTED"
+        },
+        "success_state": {
+          "const": "SOFTWARE_TEST_PASS"
+        },
+        "engineering_result": {
+          "const": "NOT_RUN"
+        },
+        "upstream_invoked": {
+          "const": false
+        },
+        "engineering_evidence": {
+          "const": false
+        },
+        "input_policy": {
+          "type": "string",
+          "minLength": 20
+        },
+        "output_policy": {
+          "type": "string",
+          "minLength": 20
+        }
+      }
+    },
+    "sourceFile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "git_blob_sha",
+        "review_state"
+      ],
+      "properties": {
+        "path": {
+          "type": "string",
+          "pattern": "^skills/[a-z0-9-]+/.+"
+        },
+        "git_blob_sha": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{40}$"
+        },
+        "review_state": {
+          "enum": [
+            "INSPECTED",
+            "INSPECTED_NOT_RUN",
+            "INSPECTED_NOT_PROCESSED"
+          ]
+        }
+      }
+    },
+    "artifact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "artifact_class",
+        "representation",
+        "required_metadata",
+        "constraints"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]*$"
+        },
+        "artifact_class": {
+          "type": "string",
+          "pattern": "^[A-Z][A-Z0-9_]*$"
+        },
+        "representation": {
+          "type": "string",
+          "minLength": 10
+        },
+        "required_metadata": {
+          "type": "string",
+          "minLength": 10
+        },
+        "constraints": {
+          "type": "string",
+          "minLength": 10
+        }
+      }
+    },
+    "output": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "artifact_class",
+        "meaning",
+        "prohibited_interpretations"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]*$"
+        },
+        "artifact_class": {
+          "const": "SOFTWARE_CONTRACT_REPORT"
+        },
+        "meaning": {
+          "type": "string",
+          "minLength": 10
+        },
+        "prohibited_interpretations": {
+          "type": "string",
+          "minLength": 10
+        }
+      }
+    },
+    "states": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "initial_state",
+        "missing_authorization",
+        "ambiguous_or_unsupported",
+        "invalid_input",
+        "success_state",
+        "engineering_result",
+        "upstream_invoked",
+        "engineering_evidence"
+      ],
+      "properties": {
+        "initial_state": {
+          "const": "NOT_RUN"
+        },
+        "missing_authorization": {
+          "const": "BLOCKED"
+        },
+        "ambiguous_or_unsupported": {
+          "const": "REVIEW_REQUIRED"
+        },
+        "invalid_input": {
+          "const": "INVALID_INPUT"
+        },
+        "success_state": {
+          "const": "SOFTWARE_TEST_PASS"
+        },
+        "engineering_result": {
+          "const": "NOT_RUN"
+        },
+        "upstream_invoked": {
+          "const": false
+        },
+        "engineering_evidence": {
+          "const": false
+        }
+      }
+    },
+    "guard": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "upstream_invocation_allowed",
+        "engineering_tool_invocation_allowed",
+        "kritva_design_data_allowed",
+        "engineering_output_generation_allowed",
+        "synthetic_fixtures_only",
+        "write_scope"
+      ],
+      "properties": {
+        "upstream_invocation_allowed": {
+          "const": false
+        },
+        "engineering_tool_invocation_allowed": {
+          "const": false
+        },
+        "kritva_design_data_allowed": {
+          "const": false
+        },
+        "engineering_output_generation_allowed": {
+          "const": false
+        },
+        "synthetic_fixtures_only": {
+          "const": true
+        },
+        "write_scope": {
+          "type": "string",
+          "minLength": 10
+        }
+      }
+    },
+    "contract": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "contract_id",
+        "contract_version",
+        "skill_id",
+        "source_audit",
+        "static_disposition",
+        "execution_mode",
+        "candidate_inputs",
+        "candidate_outputs",
+        "static_risks",
+        "mandatory_blockers",
+        "result_state_policy",
+        "execution_guard"
+      ],
+      "properties": {
+        "contract_id": {
+          "type": "string",
+          "pattern": "^KMECH-CSC-[0-9]{3}$"
+        },
+        "contract_version": {
+          "type": "string",
+          "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+        },
+        "skill_id": {
+          "enum": [
+            "parametric-part-cad",
+            "quick-fea",
+            "linkage-synthesis",
+            "tolerance-stackup",
+            "dfm-review",
+            "design-review-package",
+            "material-selection",
+            "drawing-gdt-review",
+            "engineering-calc-report"
+          ]
+        },
+        "source_audit": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "document",
+            "section",
+            "upstream_commit",
+            "upstream_tree",
+            "source_files"
+          ],
+          "properties": {
+            "document": {
+              "const": "engineering/UPSTREAM_SKILL_STATIC_AUDIT.md"
+            },
+            "section": {
+              "type": "string",
+              "pattern": "^3\\.[0-9]+$"
+            },
+            "upstream_commit": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{40}$"
+            },
+            "upstream_tree": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{40}$"
+            },
+            "source_files": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "$ref": "#/$defs/sourceFile"
+              }
+            }
+          }
+        },
+        "static_disposition": {
+          "enum": [
+            "NOT_APPROVED_FOR_EXECUTION",
+            "STATIC_REVIEW_ONLY"
+          ]
+        },
+        "execution_mode": {
+          "const": "MOCK_ONLY"
+        },
+        "candidate_inputs": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/artifact"
+          }
+        },
+        "candidate_outputs": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/output"
+          }
+        },
+        "static_risks": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 20
+          }
+        },
+        "mandatory_blockers": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 20
+          }
+        },
+        "result_state_policy": {
+          "$ref": "#/$defs/states"
+        },
+        "execution_guard": {
+          "$ref": "#/$defs/guard"
+        }
+      }
+    }
+  }
+}
