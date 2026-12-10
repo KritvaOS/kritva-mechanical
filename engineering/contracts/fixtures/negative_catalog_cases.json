@@ -1,0 +1,15 @@
+{
+  "fixture_set_id": "KMECH-Q3-NEGATIVE-CATALOG-CASES",
+  "fixture_set_version": "0.1.0",
+  "synthetic_only": true,
+  "cases": [
+    {"case_id":"Q3-NEG-001","operation":"replace","path":["common_contract_rules","execution_mode"],"value":"UPSTREAM_EXECUTION","expected":"SCHEMA_REJECT"},
+    {"case_id":"Q3-NEG-002","operation":"replace","path":["common_contract_rules","upstream_invoked"],"value":true,"expected":"SCHEMA_REJECT"},
+    {"case_id":"Q3-NEG-003","operation":"replace","path":["contracts",0,"execution_guard","kritva_design_data_allowed"],"value":true,"expected":"SCHEMA_REJECT"},
+    {"case_id":"Q3-NEG-004","operation":"replace","path":["contracts",0,"source_audit","source_files",0,"git_blob_sha"],"value":"not-a-git-blob-id","expected":"SCHEMA_REJECT"},
+    {"case_id":"Q3-NEG-005","operation":"replace","path":["contracts",0,"result_state_policy","unsupported_disposition"],"value":"SOFTWARE_TEST_PASS","expected":"SCHEMA_REJECT"},
+    {"case_id":"Q3-NEG-006","operation":"replace","path":["contracts",0,"skill_id"],"value":"unreviewed-skill","expected":"SCHEMA_REJECT"},
+    {"case_id":"Q3-NEG-007","operation":"remove","path":["upstream_provenance","commit"],"expected":"SCHEMA_REJECT"},
+    {"case_id":"Q3-NEG-008","operation":"add","path":["contracts",0,"engineering_output_generated"],"value":true,"expected":"SCHEMA_REJECT"}
+  ]
+}

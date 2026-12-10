@@ -1,0 +1,16 @@
+{
+  "fixture_set_id": "KMECH-Q3-POSITIVE-METADATA-CASES",
+  "fixture_set_version": "0.1.0",
+  "synthetic_only": true,
+  "cases": [
+    {"fixture_id":"Q3-SYN-001","skill_id":"parametric-part-cad","synthetic_label":"synthetic-cad-metadata-case","schema_version":"0.1.0","metadata_only":true},
+    {"fixture_id":"Q3-SYN-002","skill_id":"quick-fea","synthetic_label":"synthetic-fea-selector-metadata-case","schema_version":"0.1.0","metadata_only":true},
+    {"fixture_id":"Q3-SYN-003","skill_id":"linkage-synthesis","synthetic_label":"synthetic-graph-metadata-case","schema_version":"0.1.0","metadata_only":true},
+    {"fixture_id":"Q3-SYN-004","skill_id":"tolerance-stackup","synthetic_label":"synthetic-tolerance-field-metadata-case","schema_version":"0.1.0","metadata_only":true},
+    {"fixture_id":"Q3-SYN-005","skill_id":"dfm-review","synthetic_label":"synthetic-dfm-rule-metadata-case","schema_version":"0.1.0","metadata_only":true},
+    {"fixture_id":"Q3-SYN-006","skill_id":"design-review-package","synthetic_label":"synthetic-review-record-metadata-case","schema_version":"0.1.0","metadata_only":true},
+    {"fixture_id":"Q3-SYN-007","skill_id":"material-selection","synthetic_label":"synthetic-property-key-metadata-case","schema_version":"0.1.0","metadata_only":true},
+    {"fixture_id":"Q3-SYN-008","skill_id":"drawing-gdt-review","synthetic_label":"synthetic-drawing-field-metadata-case","schema_version":"0.1.0","metadata_only":true},
+    {"fixture_id":"Q3-SYN-009","skill_id":"engineering-calc-report","synthetic_label":"synthetic-report-field-metadata-case","schema_version":"0.1.0","metadata_only":true}
+  ]
+}

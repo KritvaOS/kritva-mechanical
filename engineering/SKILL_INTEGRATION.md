@@ -285,7 +285,7 @@ Explicitly prohibited under the current scope: invoking upstream skill scripts, 
 | Q0 | Establish baseline and source inventory | Pinned upstream commit/tree; audited skill list and file hashes; dependency/licence/security inventory; explicit scope record | Provenance record is reproducible and all ten static audit sections are linked | No upstream code execution or installation |
 | Q1 | Common contract vocabulary | Versioned status/result vocabulary, provenance model, source-reference schema, assumption model, error model, immutable run-manifest schema | Schema examples validate; missing/unknown states fail closed; schemas identify their own version and compatibility | Do not create a program status schema or update generated status |
 | Q2 | Machine-element-sizing mock completion | Complete request/result contract; synthetic fixtures; fail-closed validator; validator unit tests; JSON Schema 2020-12 meta-validation evidence | **Completed 2026-12-10:** 15/15 Kritva-owned tests passed; exact command and versions recorded; Owner disposition ACCEPTED and Q2 execution CLOSED. See [Q2 run record](qualification/evidence/Q2_MACHINE_ELEMENT_SIZING_TEST_RUN.md). Package provenance and source/fixture hashes are recorded as evidence limitations accepted by the Owner. | Never invoke upstream sizing code; no Kritva sizing or recommendations |
-| Q3 | Cross-skill static contracts | Candidate input/output contracts for CAD, FEA, linkage, tolerance, DFM, design review/FMEA, material, drawing/GD&T and calculation-report workflows | **Drafted 2026-12-10:** nine candidate metadata-level contracts and a Draft 2020-12 catalog schema are in [engineering/contracts/](contracts/README.md). Every entry carries the upstream pin/source Git blob IDs, NOT_RUN/BLOCKED/REVIEW_REQUIRED/INVALID_INPUT handling and no-execution invariants. Schema validation, negative-case execution, evidence capture and Owner disposition remain pending. | Define interfaces only; do not run upstream tools or process design artefacts |
+| Q3 | Cross-skill static contracts | Candidate input/output contracts for CAD, FEA, linkage, tolerance, DFM, design review/FMEA, material, drawing/GD&T and calculation-report workflows | **Drafted; test implementation added 2026-12-10:** nine candidate metadata-level contracts and a Draft 2020-12 catalog schema are in [engineering/contracts/](contracts/README.md). Kritva-owned schema/semantic tests and synthetic positive/negative metadata descriptors are in `engineering/contracts/tests/` and `engineering/contracts/fixtures/`. The tests have not been executed; validation evidence capture and Owner disposition remain pending. | Define interfaces only; do not run upstream tools or process design artefacts |
 | Q4 | Evidence packaging and report consistency | Synthetic manifest builder, source/output hashing, report reconciliation and evidence index | Repeated synthetic run is deterministic; all displayed values trace to canonical structured values and immutable inputs | No real engineering report or evidence |
 | Q5 | Integration and negative testing | CI checks for schemas, validators, manifest rules, path safety, dependency boundary and regression | CI demonstrates fail-closed behaviour when authorization, inputs, schemas, provenance or dependencies are absent | All test fixtures synthetic; no external engineering packages/tools |
 | Q6 | Owner review and disposition | Qualification summary, deviations, unresolved risks, proposed next decision | Owner explicitly accepts/rejects software-only qualification results | Owner approval does not lift D-003 or authorize engineering execution |
@@ -469,3 +469,13 @@ Owner decisions must be recorded in the authoritative program decision record wh
 ---
 
 **Document status:** PROPOSED. Documentation only. D-003 and all existing program gates remain unchanged.
+
+### Q3 test implementation boundary
+
+The Q3 test suite imports only Python standard-library modules and
+`jsonschema`; it reads the Kritva-owned catalog, schema and synthetic
+metadata descriptors. It does not import upstream skill packages or invoke
+CAD, FEA, linkage, tolerance, DFM, material, drawing, OCR, solver or other
+engineering tools. It must run offline with dependencies pre-provisioned.
+A test pass can establish software metadata/contract invariants only; it
+cannot establish engineering correctness or authorize any engineering work.
