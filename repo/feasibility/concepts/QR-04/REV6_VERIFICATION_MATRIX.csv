@@ -1,0 +1,11 @@
+id,area,verification_requirement,evidence_expected,status,reviewer,source_revision,result,comments
+V-01,CAD envelope,Confirm dimensions from native model with common datum/pose,mm,Not run,,,,
+V-02,Joint frames,"Review all axis vectors, origin, zero and travel limits",frame table,Not run,,,,
+V-03,Actuator compatibility,"Check selected actuator continuous/peak torque, speed, voltage and thermal ratings",datasheet/test,Not run,,,,
+V-04,Structural load path,"Verify bending, buckling, fasteners and deflection on defined load cases",calculation/FEA,Not run,,,,
+V-05,Power budget,Calculate simultaneous peak/continuous current and rail loading,A/W/V,Not run,,,,
+V-06,Harness routing,"Check bend/twist, flex life, strain relief, abrasion and service loops",drawing/test,Not run,,,,
+V-07,PCB DRC/ERC,Run KiCad electrical and design-rule checks on approved version,KiCad report,Not run,,,,
+V-08,Thermal,Check driver/electronics heat rejection and ambient/duty envelopes,°C/W,Not run,,,,
+V-09,Safety disable,Independent safety-owner review of E-stop/STO and restart behaviour,review/test,Not run,,,,
+V-10,Independent review,Mechanical + electrical review against source-controlled inputs,sign-off,Not run,,,,

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1000" viewBox="0 0 1800 1000">
+<rect width="1800" height="1000" fill="#f5f8fb"/>
+<text x="70" y="64" font-family="Arial" font-size="34" font-weight="bold" fill="#13243a">Kritva Robot Electrical System Architecture — Rev6</text>
+<text x="70" y="105" font-family="Arial" font-size="18" fill="#526477">24V / 12V / 5V are artwork-level rail directions; ratings and source parts remain TBD pending owner-controlled datasheets.</text>
+<rect x="70" y="220" width="245" height="150" rx="16" fill="#e4edf6" stroke="#49627c" stroke-width="3"/>
+<text x="88" y="268" font-family="Arial" font-size="22" font-weight="bold" fill="#162a42">BATTERY PACK</text>
+<text x="88" y="308" font-family="Arial" font-size="15" fill="#526477">chemistry / S count / capacity TBD</text>
+<rect x="380" y="220" width="245" height="150" rx="16" fill="#e4edf6" stroke="#49627c" stroke-width="3"/>
+<text x="398" y="268" font-family="Arial" font-size="22" font-weight="bold" fill="#162a42">BMS + MAIN</text>
+<text x="398" y="308" font-family="Arial" font-size="15" fill="#526477">continuous / peak / fault data TBD</text>
+<rect x="690" y="220" width="245" height="150" rx="16" fill="#e4edf6" stroke="#49627c" stroke-width="3"/>
+<text x="708" y="268" font-family="Arial" font-size="22" font-weight="bold" fill="#162a42">MAIN DISCONNECT</text>
+<text x="708" y="308" font-family="Arial" font-size="15" fill="#526477">fuse / contactor / service TBD</text>
+<rect x="1000" y="220" width="260" height="150" rx="16" fill="#e4edf6" stroke="#49627c" stroke-width="3"/>
+<text x="1018" y="268" font-family="Arial" font-size="22" font-weight="bold" fill="#162a42">EXTERNAL POWER</text>
+<text x="1018" y="308" font-family="Arial" font-size="15" fill="#526477">fused driver branches; motor power off PCB</text>
+<rect x="1350" y="220" width="360" height="150" rx="16" fill="#e4edf6" stroke="#49627c" stroke-width="3"/>
+<text x="1368" y="268" font-family="Arial" font-size="22" font-weight="bold" fill="#162a42">MOTOR DRIVERS</text>
+<text x="1368" y="308" font-family="Arial" font-size="15" fill="#526477">selected driver model + STO/enable TBD</text>
+<path d="M315 295 L380 295" stroke="#cc8622" stroke-width="5" fill="none"/><path d="M370 285 L380 295 L370 305" stroke="#cc8622" stroke-width="5" fill="none"/>
+<path d="M625 295 L690 295" stroke="#cc8622" stroke-width="5" fill="none"/><path d="M680 285 L690 295 L680 305" stroke="#cc8622" stroke-width="5" fill="none"/>
+<path d="M935 295 L1000 295" stroke="#cc8622" stroke-width="5" fill="none"/><path d="M990 285 L1000 295 L990 305" stroke="#cc8622" stroke-width="5" fill="none"/>
+<path d="M1260 295 L1350 295" stroke="#cc8622" stroke-width="5" fill="none"/><path d="M1340 285 L1350 295 L1340 305" stroke="#cc8622" stroke-width="5" fill="none"/>
+<rect x="1350" y="440" width="360" height="120" rx="16" fill="#e5f1e8" stroke="#4f7a5a" stroke-width="3"/><text x="1370" y="485" font-family="Arial" font-size="22" font-weight="bold" fill="#1d442d">ACTUATOR CHANNELS</text><text x="1370" y="520" font-family="Arial" font-size="15" fill="#42634c">per-joint motor and feedback harnesses</text><path d="M1530 370 L1530 440" stroke="#4f7a5a" stroke-width="5"/>
+<rect x="70" y="560" width="330" height="145" rx="16" fill="#fff1da" stroke="#c48d31" stroke-width="3"/><text x="92" y="602" font-family="Arial" font-size="22" font-weight="bold" fill="#725016">EXTERNAL DC/DC</text><text x="92" y="638" font-family="Arial" font-size="15" fill="#725016">regulated 12V / 5V sources</text><text x="92" y="670" font-family="Arial" font-size="14" fill="#725016">ratings, sequencing and protection TBD</text>
+<path d="M180 370 L180 470 L235 470 L235 560" stroke="#c48d31" stroke-width="4" fill="none"/>
+<rect x="500" y="560" width="400" height="145" rx="16" fill="#e8eafa" stroke="#6670b6" stroke-width="3"/><text x="525" y="602" font-family="Arial" font-size="22" font-weight="bold" fill="#30396e">KMECH CIB-16</text><text x="525" y="638" font-family="Arial" font-size="15" fill="#47518d">passive 16-channel driver signal carrier</text><text x="525" y="670" font-family="Arial" font-size="14" fill="#47518d">no motor-bus current; CMD± / EN / FAULT / 5V / GND</text>
+<path d="M400 635 L500 635" stroke="#6670b6" stroke-width="4"/>
+<rect x="1000" y="560" width="300" height="145" rx="16" fill="#e4edf6" stroke="#49627c" stroke-width="3"/><text x="1020" y="602" font-family="Arial" font-size="22" font-weight="bold" fill="#162a42">EDGE / MOTION</text><text x="1020" y="638" font-family="Arial" font-size="15" fill="#526477">controller protocol + pinout TBD</text><text x="1020" y="670" font-family="Arial" font-size="14" fill="#526477">not implemented on CIB-16</text>
+<path d="M900 635 L1000 635" stroke="#6670b6" stroke-width="4"/>
+<path d="M1300 635 L1380 635 L1380 560" stroke="#6670b6" stroke-width="4" fill="none"/>
+<rect x="70" y="800" width="1640" height="115" rx="16" fill="#fde9e5" stroke="#b95c4d" stroke-width="3"/><text x="98" y="846" font-family="Arial" font-size="22" font-weight="bold" fill="#7b3027">SAFETY BOUNDARY</text><text x="98" y="884" font-family="Arial" font-size="17" fill="#7b3027">The CIB E-stop header is a passive monitoring hand-off only. A separate, risk-assessed hardware E-stop/STO path must act on driver power/enable; this SVG and PCB do not implement or certify it.</text>
+</svg>
