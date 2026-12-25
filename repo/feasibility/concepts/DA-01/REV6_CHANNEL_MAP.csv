@@ -1,0 +1,17 @@
+concept,cib_channel,function,status,driver_power_route,control_interface,logic_supply,source_revision
+DA-01,CH01,L_SHOULDER,BASELINE,external fused power distribution; not on CIB PCB,CMD_P/CMD_N + DRV_EN + DRV_FAULT (protocol/levels TBD),+5V_LOGIC/GND only; current rating TBD,OWNER_DATASHEET_REQUIRED
+DA-01,CH02,L_ELBOW,BASELINE,external fused power distribution; not on CIB PCB,CMD_P/CMD_N + DRV_EN + DRV_FAULT (protocol/levels TBD),+5V_LOGIC/GND only; current rating TBD,OWNER_DATASHEET_REQUIRED
+DA-01,CH03,L_WRIST,BASELINE,external fused power distribution; not on CIB PCB,CMD_P/CMD_N + DRV_EN + DRV_FAULT (protocol/levels TBD),+5V_LOGIC/GND only; current rating TBD,OWNER_DATASHEET_REQUIRED
+DA-01,CH04,R_SHOULDER,BASELINE,external fused power distribution; not on CIB PCB,CMD_P/CMD_N + DRV_EN + DRV_FAULT (protocol/levels TBD),+5V_LOGIC/GND only; current rating TBD,OWNER_DATASHEET_REQUIRED
+DA-01,CH05,R_ELBOW,BASELINE,external fused power distribution; not on CIB PCB,CMD_P/CMD_N + DRV_EN + DRV_FAULT (protocol/levels TBD),+5V_LOGIC/GND only; current rating TBD,OWNER_DATASHEET_REQUIRED
+DA-01,CH06,R_WRIST,BASELINE,external fused power distribution; not on CIB PCB,CMD_P/CMD_N + DRV_EN + DRV_FAULT (protocol/levels TBD),+5V_LOGIC/GND only; current rating TBD,OWNER_DATASHEET_REQUIRED
+DA-01,CH07,L_GRIPPER_OPTIONAL,OPTIONAL_NOT_BASELINE,external fused power distribution; not on CIB PCB,CMD_P/CMD_N + DRV_EN + DRV_FAULT (protocol/levels TBD),+5V_LOGIC/GND only; current rating TBD,OWNER_DATASHEET_REQUIRED
+DA-01,CH08,R_GRIPPER_OPTIONAL,OPTIONAL_NOT_BASELINE,external fused power distribution; not on CIB PCB,CMD_P/CMD_N + DRV_EN + DRV_FAULT (protocol/levels TBD),+5V_LOGIC/GND only; current rating TBD,OWNER_DATASHEET_REQUIRED
+DA-01,CH09,UNASSIGNED_SPARE,SPARE,external fused power distribution; not on CIB PCB,CMD_P/CMD_N + DRV_EN + DRV_FAULT (protocol/levels TBD),+5V_LOGIC/GND only; current rating TBD,OWNER_DATASHEET_REQUIRED
+DA-01,CH10,UNASSIGNED_SPARE,SPARE,external fused power distribution; not on CIB PCB,CMD_P/CMD_N + DRV_EN + DRV_FAULT (protocol/levels TBD),+5V_LOGIC/GND only; current rating TBD,OWNER_DATASHEET_REQUIRED
+DA-01,CH11,UNASSIGNED_SPARE,SPARE,external fused power distribution; not on CIB PCB,CMD_P/CMD_N + DRV_EN + DRV_FAULT (protocol/levels TBD),+5V_LOGIC/GND only; current rating TBD,OWNER_DATASHEET_REQUIRED
+DA-01,CH12,UNASSIGNED_SPARE,SPARE,external fused power distribution; not on CIB PCB,CMD_P/CMD_N + DRV_EN + DRV_FAULT (protocol/levels TBD),+5V_LOGIC/GND only; current rating TBD,OWNER_DATASHEET_REQUIRED
+DA-01,CH13,UNASSIGNED_SPARE,SPARE,external fused power distribution; not on CIB PCB,CMD_P/CMD_N + DRV_EN + DRV_FAULT (protocol/levels TBD),+5V_LOGIC/GND only; current rating TBD,OWNER_DATASHEET_REQUIRED
+DA-01,CH14,UNASSIGNED_SPARE,SPARE,external fused power distribution; not on CIB PCB,CMD_P/CMD_N + DRV_EN + DRV_FAULT (protocol/levels TBD),+5V_LOGIC/GND only; current rating TBD,OWNER_DATASHEET_REQUIRED
+DA-01,CH15,UNASSIGNED_SPARE,SPARE,external fused power distribution; not on CIB PCB,CMD_P/CMD_N + DRV_EN + DRV_FAULT (protocol/levels TBD),+5V_LOGIC/GND only; current rating TBD,OWNER_DATASHEET_REQUIRED
+DA-01,CH16,UNASSIGNED_SPARE,SPARE,external fused power distribution; not on CIB PCB,CMD_P/CMD_N + DRV_EN + DRV_FAULT (protocol/levels TBD),+5V_LOGIC/GND only; current rating TBD,OWNER_DATASHEET_REQUIRED

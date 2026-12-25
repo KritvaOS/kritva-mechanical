@@ -1,0 +1,7 @@
+interface_id,parent,child,geometry_reference,datum_definition,fastener_or_joint,loads,clearance,service_access,status,open_input
+DA-04-IF-01,MOBILE_CHASSIS,WHEEL_MODULES,500×600 mm base target; four wheels,TBD_OWNER,TBD_OWNER,TBD_LOAD_CASE,TBD_SWEEP_REVIEW,TBD_SERVICE_REVIEW,PROPOSED,wheel bearing/axle and driven pair definition TBD
+DA-04-IF-02,MOBILE_CHASSIS,TORSO_BASE,fixed torso mount,TBD_OWNER,TBD_OWNER,TBD_LOAD_CASE,TBD_SWEEP_REVIEW,TBD_SERVICE_REVIEW,PROPOSED,bolt pattern/stiffness/centre of gravity TBD
+DA-04-IF-03,TORSO,SHOULDER_MODULES,400 mm torso width target,TBD_OWNER,TBD_OWNER,TBD_LOAD_CASE,TBD_SWEEP_REVIEW,TBD_SERVICE_REVIEW,PROPOSED,shoulder spacing and datum TBD
+DA-04-IF-04,ARM_SEGMENT_1,ELBOW_MODULE,200 mm centre-line assumed,TBD_OWNER,TBD_OWNER,TBD_LOAD_CASE,TBD_SWEEP_REVIEW,TBD_SERVICE_REVIEW,PROPOSED,section/material/fasteners TBD
+DA-04-IF-05,ARM_SEGMENT_2,WRIST_MODULE,200 mm centre-line assumed,TBD_OWNER,TBD_OWNER,TBD_LOAD_CASE,TBD_SWEEP_REVIEW,TBD_SERVICE_REVIEW,PROPOSED,section/material/fasteners TBD
+DA-04-IF-06,TORSO_TO_BASE,MOVING_HARNESS,moving cable path,TBD_OWNER,TBD_OWNER,TBD_LOAD_CASE,TBD_SWEEP_REVIEW,TBD_SERVICE_REVIEW,PROPOSED,"allowed motion, fatigue and strain relief TBD"

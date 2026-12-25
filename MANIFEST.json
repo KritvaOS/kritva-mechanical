@@ -1,0 +1,433 @@
+{
+  "package": "Amar Rev6 Parametric CAD, PCB and Electrical Design Package",
+  "created": "2026-12-25",
+  "repo_file_count": 85,
+  "repo_bytes": 29788521,
+  "files": [
+    {
+      "path": "engineering/electrical/KMECH-CIB-16/CIB16_BOM.csv",
+      "bytes": 895,
+      "sha256": "46ccaa02a194fb0ccc1f3b802e13fa48fa54a38f9c2bdd719cf0a482ef07d8be"
+    },
+    {
+      "path": "engineering/electrical/KMECH-CIB-16/CIB16_PINOUT.csv",
+      "bytes": 11868,
+      "sha256": "35f30db6afdec9a730c5b76c07287e43ed96e82d9ce96507e7091247ffdc85d7"
+    },
+    {
+      "path": "engineering/electrical/KMECH-CIB-16/ELECTRICAL_DESIGN_BASIS.md",
+      "bytes": 7595,
+      "sha256": "b7e01e4a55fd30ecc89e2a368ce29ef34cf23aa0ec6bc0c2bafc87ffb4511c98"
+    },
+    {
+      "path": "engineering/electrical/KMECH-CIB-16/ELECTRICAL_LOAD_SCHEDULE_TEMPLATE.csv",
+      "bytes": 2508,
+      "sha256": "44b66ab3a986e204dfc20841a84868c7a36a76a38c4adbb86e9fadcc76171e64"
+    },
+    {
+      "path": "engineering/electrical/KMECH-CIB-16/KMECH-CIB-16.kicad_pcb",
+      "bytes": 66222,
+      "sha256": "a210cd34224d3dff7c0ed4222fc5a332dbac54b6cd2da0c43d7d64bf2f255ada"
+    },
+    {
+      "path": "engineering/electrical/KMECH-CIB-16/KMECH-CIB-16.kicad_pro",
+      "bytes": 1042,
+      "sha256": "123ff9a0d355fc200337d88dabac06ff00f7b7aa085936dd094eb6809c39c37c"
+    },
+    {
+      "path": "engineering/electrical/KMECH-CIB-16/KMECH-CIB-16.net",
+      "bytes": 15954,
+      "sha256": "724a0dcc3d1f47be359c9d4e98862187d03a4d622fb2254b458ba896f15485a4"
+    },
+    {
+      "path": "engineering/electrical/KMECH-CIB-16/KMECH-CIB-16_ELECTRICAL_SPEC.md",
+      "bytes": 5971,
+      "sha256": "23a33bd422a283933e2e00d683cc4d4f78c5693d3f48eb16314a1e61fba14766"
+    },
+    {
+      "path": "engineering/electrical/KMECH-CIB-16/KMECH-CIB-16_PCB_LAYOUT_PREVIEW.png",
+      "bytes": 83164,
+      "sha256": "eb84b8ad9016b111b0de096f4b50dc316a2044293fe906ba484abef9dac295c1"
+    },
+    {
+      "path": "engineering/electrical/KMECH-CIB-16/KMECH-CIB-16_PCB_LAYOUT_PREVIEW.svg",
+      "bytes": 16075,
+      "sha256": "3ec8fcf052754094a1f3a2abf26e7728fcefb00423ed3fc74fff44704765dd78"
+    },
+    {
+      "path": "engineering/electrical/KMECH-CIB-16/KMECH-CIB-16_SCHEMATIC_BLOCK.png",
+      "bytes": 247105,
+      "sha256": "38375273739d65b9d3c93cfbfc396dc7a3583f8d8f4ad1a0191f62d8ff20d1f9"
+    },
+    {
+      "path": "engineering/electrical/KMECH-CIB-16/KMECH-CIB-16_SCHEMATIC_BLOCK.svg",
+      "bytes": 11806,
+      "sha256": "a4a53dcc6c24cb9b6df15a7f9940b490894e75c50dd0cb129a5089de7660fc4f"
+    },
+    {
+      "path": "engineering/electrical/KMECH-CIB-16/Kritva_Interfaces.pretty/HDR_1x02_P2.54.kicad_mod",
+      "bytes": 391,
+      "sha256": "a798dfd673b5edff4e477388b15112f27c18a67f91d94fd9cfb396bcd290643a"
+    },
+    {
+      "path": "engineering/electrical/KMECH-CIB-16/Kritva_Interfaces.pretty/HDR_2x24_P2.54.kicad_mod",
+      "bytes": 4902,
+      "sha256": "267a5de62b61151d00dbe52dffec64a7dbdb0f1a39d9fecc05fd6c28dae413ce"
+    },
+    {
+      "path": "engineering/electrical/KMECH-CIB-16/Kritva_Interfaces.pretty/HDR_2x3_P2.54.kicad_mod",
+      "bytes": 789,
+      "sha256": "b4a15a6ae8b20f057d994dcbfdf6182e0c3df935329434d4dd009e3b77a25bfc"
+    },
+    {
+      "path": "engineering/electrical/KMECH-CIB-16/Kritva_Interfaces.pretty/MOUNT_HOLE_3.2.kicad_mod",
+      "bytes": 337,
+      "sha256": "3123da0f972d658413aee0abb94d633b5f3da8013074dc086361b0c3243d322d"
+    },
+    {
+      "path": "engineering/electrical/KMECH-CIB-16/README.md",
+      "bytes": 939,
+      "sha256": "5c89c69d0f283732b731eae117103b64cde7e75cb1b2961e916b1345d967ec11"
+    },
+    {
+      "path": "engineering/electrical/KMECH-CIB-16/SYSTEM_ELECTRICAL_ARCHITECTURE.md",
+      "bytes": 2427,
+      "sha256": "325affc426dbd309287049c679c478701c943bfbcce7e26866365697761a32e6"
+    },
+    {
+      "path": "engineering/electrical/KMECH-CIB-16/SYSTEM_POWER_TREE.csv",
+      "bytes": 1867,
+      "sha256": "84c26d6bab9f0fb29317fcdde92a33ff3f95732429c6a65498564ca0aaf17387"
+    },
+    {
+      "path": "engineering/electrical/KMECH-CIB-16/SYSTEM_WIRING_ARCHITECTURE.png",
+      "bytes": 93980,
+      "sha256": "e0d2f80005e9b810e4df0309113f404ffb2c46d2dd1092b0aae88235cea118a5"
+    },
+    {
+      "path": "engineering/electrical/KMECH-CIB-16/SYSTEM_WIRING_ARCHITECTURE.svg",
+      "bytes": 5358,
+      "sha256": "783581fb007d565391dda0147e289486cdde0255db0fcbb719f8cf632f2ae85e"
+    },
+    {
+      "path": "engineering/electrical/KMECH-CIB-16/fp-lib-table",
+      "bytes": 172,
+      "sha256": "d1488faaacb33fbf4ddf9f60bd630a34dd5562837f26a10fd40c573f3e4565c8"
+    },
+    {
+      "path": "engineering/electrical/KMECH-CIB-16/tools/power_budget.py",
+      "bytes": 6107,
+      "sha256": "942ca2af22189c39888a8a61f17b063f79651bdd40fb156643a020d71ae022d5"
+    },
+    {
+      "path": "feasibility/concepts/DA-01/REV6_CHANNEL_MAP.csv",
+      "bytes": 3373,
+      "sha256": "49711bd3f3f6f3f478df0e06c439217c97663bce951f1aecf69d24a0cba99b86"
+    },
+    {
+      "path": "feasibility/concepts/DA-01/REV6_DESIGN/DA-01_REV6_ASSEMBLY.step",
+      "bytes": 638076,
+      "sha256": "184ae1e58ad4cc67de4d96fa3bce75bd49b607a7340bc7ee1ddc5d9798e25a60"
+    },
+    {
+      "path": "feasibility/concepts/DA-01/REV6_DESIGN/DA-01_REV6_ASSEMBLY.stl",
+      "bytes": 3787084,
+      "sha256": "a40943328b8febec4d44830d648a03ae0e590f3d0ce4c04594041cf5704f7b48"
+    },
+    {
+      "path": "feasibility/concepts/DA-01/REV6_DESIGN/DA-01_REV6_ASSEMBLY_PREVIEW.png",
+      "bytes": 239593,
+      "sha256": "0604a454ce568de05f4be6fe096c5d0eb455408be6d34531bbdb9adc9a1e58db"
+    },
+    {
+      "path": "feasibility/concepts/DA-01/REV6_DESIGN/MODEL_CONFIG.json",
+      "bytes": 14999,
+      "sha256": "9790e9851ccd1f6f9a2052726487422884a262e84c31d25f314e95d37a5c4ef0"
+    },
+    {
+      "path": "feasibility/concepts/DA-01/REV6_DESIGN/PART_REGISTER.csv",
+      "bytes": 7676,
+      "sha256": "93f4b59ddb94bfccb5150fcc5e0575a2f2b6813705761d79df880fbe4512c0b7"
+    },
+    {
+      "path": "feasibility/concepts/DA-01/REV6_DESIGN/model.py",
+      "bytes": 6838,
+      "sha256": "807984af1ac4b4e240736f42e745153b56759aa214379c7ec21f2186a5844913"
+    },
+    {
+      "path": "feasibility/concepts/DA-01/REV6_DESIGN_README.md",
+      "bytes": 953,
+      "sha256": "dc01ed82e3c18ed8c78444a7a980bb2f33fb3445d9d206372486445a020fc920"
+    },
+    {
+      "path": "feasibility/concepts/DA-01/REV6_DESIGN_SPEC.md",
+      "bytes": 6715,
+      "sha256": "018dfe773a8d9d5d2c9b5e9399d43b6c079ea221ec8a4fd1c8da2b44c91262bd"
+    },
+    {
+      "path": "feasibility/concepts/DA-01/REV6_ELECTRICAL_DESIGN.md",
+      "bytes": 2148,
+      "sha256": "e1b451d96fae4a1fb5711c091e4faf22abd1c285734d2746d97831d95c4d40b7"
+    },
+    {
+      "path": "feasibility/concepts/DA-01/REV6_HARNESS_CONNECTOR_REGISTER.csv",
+      "bytes": 3433,
+      "sha256": "6a032b2b29d14b8e7117c43fd1907556a945bdb214c90a84546e44163a1e51e3"
+    },
+    {
+      "path": "feasibility/concepts/DA-01/REV6_JOINT_FRAME_REGISTER.csv",
+      "bytes": 2058,
+      "sha256": "fe81c48f622cae08ddeb763e819597d4adbe5e18d99e8b9eefe68d46c185e2d2"
+    },
+    {
+      "path": "feasibility/concepts/DA-01/REV6_MECHANICAL_INTERFACE_REGISTER.csv",
+      "bytes": 1164,
+      "sha256": "cbabe515140cca7ff47c10c149bd1d4fdc13078c1ec1003ece00f446e5400f6b"
+    },
+    {
+      "path": "feasibility/concepts/DA-01/REV6_VERIFICATION_MATRIX.csv",
+      "bytes": 1216,
+      "sha256": "f5960334221b854b59a73b9c864d135e4df030c9f2755ddc0ac8a00968b286dc"
+    },
+    {
+      "path": "feasibility/concepts/DA-04/REV6_CHANNEL_MAP.csv",
+      "bytes": 3416,
+      "sha256": "87eff8839a786d2955eab91dc314ceb336660601679bfadbb42ef8c834ed6a22"
+    },
+    {
+      "path": "feasibility/concepts/DA-04/REV6_DESIGN/DA-04_REV6_ASSEMBLY.step",
+      "bytes": 938489,
+      "sha256": "b201ca0abbeb52a5553de6960b3e822c60e42e04ab3c220ec8656871889a7485"
+    },
+    {
+      "path": "feasibility/concepts/DA-04/REV6_DESIGN/DA-04_REV6_ASSEMBLY.stl",
+      "bytes": 5118284,
+      "sha256": "7cdff4d00c63ff5bb1884a9b41e420ab8196519c4dbb900a36b78934c3032764"
+    },
+    {
+      "path": "feasibility/concepts/DA-04/REV6_DESIGN/DA-04_REV6_ASSEMBLY_PREVIEW.png",
+      "bytes": 261777,
+      "sha256": "58986bc99f38a9c681a38ca365be57597d821e13697eb933f8b12b4a2fe67f4f"
+    },
+    {
+      "path": "feasibility/concepts/DA-04/REV6_DESIGN/MODEL_CONFIG.json",
+      "bytes": 21376,
+      "sha256": "232e60a02cdbeb0e5b828256512d2714f55984284578f3d84340c45c9b71b3ab"
+    },
+    {
+      "path": "feasibility/concepts/DA-04/REV6_DESIGN/PART_REGISTER.csv",
+      "bytes": 11314,
+      "sha256": "d972484b0da03f669edf3ae460d727664b1d57a5c652358e5ad6ead41b8cd9bb"
+    },
+    {
+      "path": "feasibility/concepts/DA-04/REV6_DESIGN/model.py",
+      "bytes": 7924,
+      "sha256": "29304bb8a16302f4214a986f556a200d6a028d9f2bca94adf3966f65e51c9a64"
+    },
+    {
+      "path": "feasibility/concepts/DA-04/REV6_DESIGN_README.md",
+      "bytes": 955,
+      "sha256": "6c04d99565cfcae3dbc46295702ceff717c8c51b7d92775417f13a6394694722"
+    },
+    {
+      "path": "feasibility/concepts/DA-04/REV6_DESIGN_SPEC.md",
+      "bytes": 6772,
+      "sha256": "6f91fdc1c7abf97cacd43a862b7eb359cc19c20f66309380f869f88fcde7168e"
+    },
+    {
+      "path": "feasibility/concepts/DA-04/REV6_ELECTRICAL_DESIGN.md",
+      "bytes": 2149,
+      "sha256": "ba279520b4724e24d1bba3b8f515684579175531df19581ae78de580e4c64df1"
+    },
+    {
+      "path": "feasibility/concepts/DA-04/REV6_HARNESS_CONNECTOR_REGISTER.csv",
+      "bytes": 5080,
+      "sha256": "40792469bd738231361e168525a801aad9194e0a30827306917b45fc52f24755"
+    },
+    {
+      "path": "feasibility/concepts/DA-04/REV6_JOINT_FRAME_REGISTER.csv",
+      "bytes": 3325,
+      "sha256": "3b3a85ddbac4f139daae1b94c4b5f53d41d65bfb34caff5c3209478e5df35646"
+    },
+    {
+      "path": "feasibility/concepts/DA-04/REV6_MECHANICAL_INTERFACE_REGISTER.csv",
+      "bytes": 1232,
+      "sha256": "9ebae02e52e6dbf3ffff3047b3d1e4bfda731249b1c2d6eec023382daf30b8a9"
+    },
+    {
+      "path": "feasibility/concepts/DA-04/REV6_VERIFICATION_MATRIX.csv",
+      "bytes": 1216,
+      "sha256": "f5960334221b854b59a73b9c864d135e4df030c9f2755ddc0ac8a00968b286dc"
+    },
+    {
+      "path": "feasibility/concepts/QR-02/REV6_CHANNEL_MAP.csv",
+      "bytes": 3283,
+      "sha256": "e3cc60df382d55df6d82068425e11571b61547117fdce8ded2a87f68c3aa4697"
+    },
+    {
+      "path": "feasibility/concepts/QR-02/REV6_DESIGN/MODEL_CONFIG.json",
+      "bytes": 25412,
+      "sha256": "eda079e9a83de8c35e34a50609487b94222c16d33a6af634d55d1ce123c7237b"
+    },
+    {
+      "path": "feasibility/concepts/QR-02/REV6_DESIGN/PART_REGISTER.csv",
+      "bytes": 13686,
+      "sha256": "61c35955672eb0ff3f48888a63e2aa5991cc83ad19e78f146a94bdcdbc6593ef"
+    },
+    {
+      "path": "feasibility/concepts/QR-02/REV6_DESIGN/QR-02_REV6_ASSEMBLY.step",
+      "bytes": 1129278,
+      "sha256": "6767e9a328a517c0cf491665730bba2c0ea6e98ed28a8fa0194919142bead810"
+    },
+    {
+      "path": "feasibility/concepts/QR-02/REV6_DESIGN/QR-02_REV6_ASSEMBLY.stl",
+      "bytes": 7568084,
+      "sha256": "55cc8bf6bcc30c7f598945f8985138ae2d91b0bcfaafc49a943d62699d6ab651"
+    },
+    {
+      "path": "feasibility/concepts/QR-02/REV6_DESIGN/QR-02_REV6_ASSEMBLY_PREVIEW.png",
+      "bytes": 303883,
+      "sha256": "5abba8b74740627280fe1820a0db5344909e5ac7acad18fa4ecf616833e15711"
+    },
+    {
+      "path": "feasibility/concepts/QR-02/REV6_DESIGN/model.py",
+      "bytes": 6163,
+      "sha256": "02543fc07237ca5abb97bd54486176442f5bfe9f456e02547a7b59bea0ad1e8b"
+    },
+    {
+      "path": "feasibility/concepts/QR-02/REV6_DESIGN_README.md",
+      "bytes": 953,
+      "sha256": "7893787525a665b8e9d1d589290425df6fd6f2b2ef90471b4f4508ec3ed0c156"
+    },
+    {
+      "path": "feasibility/concepts/QR-02/REV6_DESIGN_SPEC.md",
+      "bytes": 6544,
+      "sha256": "0b82d292b0cf869e70ccf287745687e618147e56c1cb468c8ba57819fc9f82c7"
+    },
+    {
+      "path": "feasibility/concepts/QR-02/REV6_ELECTRICAL_DESIGN.md",
+      "bytes": 2149,
+      "sha256": "44f5bd82d03cc2d23c8c911d0976335f5a135f2c2452816b719293acefc4a1ab"
+    },
+    {
+      "path": "feasibility/concepts/QR-02/REV6_HARNESS_CONNECTOR_REGISTER.csv",
+      "bytes": 4973,
+      "sha256": "13ab8a8397b73882cb854f3bb5000e9a44bf24aaafd7c566bb2d1bd72a4bb367"
+    },
+    {
+      "path": "feasibility/concepts/QR-02/REV6_JOINT_FRAME_REGISTER.csv",
+      "bytes": 3389,
+      "sha256": "49e3015903a4c6988a0de7c58b2e981fd75c6308d184a6de6f941a46cc790d19"
+    },
+    {
+      "path": "feasibility/concepts/QR-02/REV6_MECHANICAL_INTERFACE_REGISTER.csv",
+      "bytes": 1006,
+      "sha256": "a0f6dd643b2d9591318edab33d9aee4c81fd9e2f65250c3aabae7a28190ec491"
+    },
+    {
+      "path": "feasibility/concepts/QR-02/REV6_VERIFICATION_MATRIX.csv",
+      "bytes": 1216,
+      "sha256": "f5960334221b854b59a73b9c864d135e4df030c9f2755ddc0ac8a00968b286dc"
+    },
+    {
+      "path": "feasibility/concepts/QR-04/REV6_CHANNEL_MAP.csv",
+      "bytes": 3283,
+      "sha256": "1ce909756d93d257f1913c99e178360fb5aadc9910a98d9d3b6c916070e69521"
+    },
+    {
+      "path": "feasibility/concepts/QR-04/REV6_DESIGN/MODEL_CONFIG.json",
+      "bytes": 24721,
+      "sha256": "8c58cd60fd10327101be994f5c85a62eddb7586d1e88b7466673b8849be2573a"
+    },
+    {
+      "path": "feasibility/concepts/QR-04/REV6_DESIGN/PART_REGISTER.csv",
+      "bytes": 13407,
+      "sha256": "9237f281c0fbdaafdbe5c839f1bf40f75a81bafd1017e1541f169cc8e832e9ce"
+    },
+    {
+      "path": "feasibility/concepts/QR-04/REV6_DESIGN/QR-04_REV6_ASSEMBLY.step",
+      "bytes": 1078497,
+      "sha256": "cf710655fd5b7ca07c5312d2ab9c11263cc5c3f2a9e53036b1bfd7eedbb0cc54"
+    },
+    {
+      "path": "feasibility/concepts/QR-04/REV6_DESIGN/QR-04_REV6_ASSEMBLY.stl",
+      "bytes": 7566284,
+      "sha256": "96b33904053b78d88121e8adbc04d62d773bbce575107dd3e24ed1c6a2016455"
+    },
+    {
+      "path": "feasibility/concepts/QR-04/REV6_DESIGN/QR-04_REV6_ASSEMBLY_PREVIEW.png",
+      "bytes": 312016,
+      "sha256": "4f48ae0f78b9a1f68075a06445e40ceacc2a3cabe705f261af008d434b47226e"
+    },
+    {
+      "path": "feasibility/concepts/QR-04/REV6_DESIGN/model.py",
+      "bytes": 8117,
+      "sha256": "1b45281f4f60d9f0b1424dd9f2395c17cf936c28e8a9acb4b530192690a472a3"
+    },
+    {
+      "path": "feasibility/concepts/QR-04/REV6_DESIGN_README.md",
+      "bytes": 953,
+      "sha256": "12a68ca4dbc9f82cde44760c0a5c10ad0070f36186caded803d8cf9a755f7234"
+    },
+    {
+      "path": "feasibility/concepts/QR-04/REV6_DESIGN_SPEC.md",
+      "bytes": 6637,
+      "sha256": "91b33db9401d38d6998bcc32a6e1bd2cf026d981ddef58972b992c380a28fa50"
+    },
+    {
+      "path": "feasibility/concepts/QR-04/REV6_ELECTRICAL_DESIGN.md",
+      "bytes": 2149,
+      "sha256": "e14ac5c900312a448c0dec36b780b5c7b8e6222b40a678b1c947864171db4420"
+    },
+    {
+      "path": "feasibility/concepts/QR-04/REV6_HARNESS_CONNECTOR_REGISTER.csv",
+      "bytes": 4973,
+      "sha256": "1371bf23653e171f40515e289195e8aeb519cf36f03095cdb53022405461b1a4"
+    },
+    {
+      "path": "feasibility/concepts/QR-04/REV6_JOINT_FRAME_REGISTER.csv",
+      "bytes": 3389,
+      "sha256": "53901359f0a80281b44ca0623a91461006c872aedfec7af45584d3648e2e7fc1"
+    },
+    {
+      "path": "feasibility/concepts/QR-04/REV6_MECHANICAL_INTERFACE_REGISTER.csv",
+      "bytes": 1004,
+      "sha256": "334d962b1761dc1c57e69dd060573bb18152afc2418419bc464d3e0c4b058899"
+    },
+    {
+      "path": "feasibility/concepts/QR-04/REV6_VERIFICATION_MATRIX.csv",
+      "bytes": 1216,
+      "sha256": "f5960334221b854b59a73b9c864d135e4df030c9f2755ddc0ac8a00968b286dc"
+    },
+    {
+      "path": "tools/rev6/README.md",
+      "bytes": 626,
+      "sha256": "4093aed98a00bb625ca7f6af7bd2f5b9181509a8c9e5fda4026f3b7cdcd911f0"
+    },
+    {
+      "path": "tools/rev6/build_all_cad.py",
+      "bytes": 1454,
+      "sha256": "c08ebd98a973a0a63d15d94bf8cead1eb536ab95d00a0eace88a1e43c6e3f773"
+    },
+    {
+      "path": "tools/rev6/requirements.txt",
+      "bytes": 44,
+      "sha256": "e363d7d81fcc87b413a0896b19be2ec9cc555fda1f17cd23ebb4c7c071073479"
+    },
+    {
+      "path": "verification/REV6/CAD_EXPORT_VALIDATION.csv",
+      "bytes": 333,
+      "sha256": "e3d06f9074c4e880f5720c4d0fe233f430272cb6391d2d69834127405e18ecea"
+    },
+    {
+      "path": "verification/REV6/DESIGN_PACKAGE_VALIDATION.json",
+      "bytes": 1351,
+      "sha256": "00d10757d55e82066b03d467860d51a0ee066eeaf1964818db206c4e6de3590d"
+    },
+    {
+      "path": "verification/REV6/VALIDATION_STATUS.md",
+      "bytes": 1939,
+      "sha256": "85ca452a32c7e99b27501d4b89f5b8730e081c2da98234c95238cd526709226f"
+    }
+  ]
+}
