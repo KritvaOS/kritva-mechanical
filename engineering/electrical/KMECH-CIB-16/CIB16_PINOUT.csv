@@ -1,0 +1,97 @@
+controller_connector,driver_connector,channel,pin,signal,direction,level_or_rating,notes
+J1 pins 1-6,J3,CH01,1,CMD_P,controller_to_driver,TBD,Command pair; protocol/levels/impedance/termination not selected.
+J1 pins 1-6,J3,CH01,2,CMD_N,controller_to_driver,TBD,Command pair; protocol/levels/impedance/termination not selected.
+J1 pins 1-6,J3,CH01,3,DRV_EN,controller_to_driver,TBD,Logic enable only; not a safety-rated STO path.
+J1 pins 1-6,J3,CH01,4,DRV_FAULT,driver_to_controller,TBD,"Polarity, pull-up and fault semantics must match selected driver."
+J1 pins 1-6,J3,CH01,5,+5V_LOGIC,logic_supply_to_driver,5V nominal; current TBD,From external regulated logic supply; trace/connector current requires calculation.
+J1 pins 1-6,J3,CH01,6,GND,logic_reference,0V logic reference,Not a motor current return.
+J1 pins 7-12,J4,CH02,1,CMD_P,controller_to_driver,TBD,Command pair; protocol/levels/impedance/termination not selected.
+J1 pins 7-12,J4,CH02,2,CMD_N,controller_to_driver,TBD,Command pair; protocol/levels/impedance/termination not selected.
+J1 pins 7-12,J4,CH02,3,DRV_EN,controller_to_driver,TBD,Logic enable only; not a safety-rated STO path.
+J1 pins 7-12,J4,CH02,4,DRV_FAULT,driver_to_controller,TBD,"Polarity, pull-up and fault semantics must match selected driver."
+J1 pins 7-12,J4,CH02,5,+5V_LOGIC,logic_supply_to_driver,5V nominal; current TBD,From external regulated logic supply; trace/connector current requires calculation.
+J1 pins 7-12,J4,CH02,6,GND,logic_reference,0V logic reference,Not a motor current return.
+J1 pins 13-18,J5,CH03,1,CMD_P,controller_to_driver,TBD,Command pair; protocol/levels/impedance/termination not selected.
+J1 pins 13-18,J5,CH03,2,CMD_N,controller_to_driver,TBD,Command pair; protocol/levels/impedance/termination not selected.
+J1 pins 13-18,J5,CH03,3,DRV_EN,controller_to_driver,TBD,Logic enable only; not a safety-rated STO path.
+J1 pins 13-18,J5,CH03,4,DRV_FAULT,driver_to_controller,TBD,"Polarity, pull-up and fault semantics must match selected driver."
+J1 pins 13-18,J5,CH03,5,+5V_LOGIC,logic_supply_to_driver,5V nominal; current TBD,From external regulated logic supply; trace/connector current requires calculation.
+J1 pins 13-18,J5,CH03,6,GND,logic_reference,0V logic reference,Not a motor current return.
+J1 pins 19-24,J6,CH04,1,CMD_P,controller_to_driver,TBD,Command pair; protocol/levels/impedance/termination not selected.
+J1 pins 19-24,J6,CH04,2,CMD_N,controller_to_driver,TBD,Command pair; protocol/levels/impedance/termination not selected.
+J1 pins 19-24,J6,CH04,3,DRV_EN,controller_to_driver,TBD,Logic enable only; not a safety-rated STO path.
+J1 pins 19-24,J6,CH04,4,DRV_FAULT,driver_to_controller,TBD,"Polarity, pull-up and fault semantics must match selected driver."
+J1 pins 19-24,J6,CH04,5,+5V_LOGIC,logic_supply_to_driver,5V nominal; current TBD,From external regulated logic supply; trace/connector current requires calculation.
+J1 pins 19-24,J6,CH04,6,GND,logic_reference,0V logic reference,Not a motor current return.
+J1 pins 25-30,J7,CH05,1,CMD_P,controller_to_driver,TBD,Command pair; protocol/levels/impedance/termination not selected.
+J1 pins 25-30,J7,CH05,2,CMD_N,controller_to_driver,TBD,Command pair; protocol/levels/impedance/termination not selected.
+J1 pins 25-30,J7,CH05,3,DRV_EN,controller_to_driver,TBD,Logic enable only; not a safety-rated STO path.
+J1 pins 25-30,J7,CH05,4,DRV_FAULT,driver_to_controller,TBD,"Polarity, pull-up and fault semantics must match selected driver."
+J1 pins 25-30,J7,CH05,5,+5V_LOGIC,logic_supply_to_driver,5V nominal; current TBD,From external regulated logic supply; trace/connector current requires calculation.
+J1 pins 25-30,J7,CH05,6,GND,logic_reference,0V logic reference,Not a motor current return.
+J1 pins 31-36,J8,CH06,1,CMD_P,controller_to_driver,TBD,Command pair; protocol/levels/impedance/termination not selected.
+J1 pins 31-36,J8,CH06,2,CMD_N,controller_to_driver,TBD,Command pair; protocol/levels/impedance/termination not selected.
+J1 pins 31-36,J8,CH06,3,DRV_EN,controller_to_driver,TBD,Logic enable only; not a safety-rated STO path.
+J1 pins 31-36,J8,CH06,4,DRV_FAULT,driver_to_controller,TBD,"Polarity, pull-up and fault semantics must match selected driver."
+J1 pins 31-36,J8,CH06,5,+5V_LOGIC,logic_supply_to_driver,5V nominal; current TBD,From external regulated logic supply; trace/connector current requires calculation.
+J1 pins 31-36,J8,CH06,6,GND,logic_reference,0V logic reference,Not a motor current return.
+J1 pins 37-42,J9,CH07,1,CMD_P,controller_to_driver,TBD,Command pair; protocol/levels/impedance/termination not selected.
+J1 pins 37-42,J9,CH07,2,CMD_N,controller_to_driver,TBD,Command pair; protocol/levels/impedance/termination not selected.
+J1 pins 37-42,J9,CH07,3,DRV_EN,controller_to_driver,TBD,Logic enable only; not a safety-rated STO path.
+J1 pins 37-42,J9,CH07,4,DRV_FAULT,driver_to_controller,TBD,"Polarity, pull-up and fault semantics must match selected driver."
+J1 pins 37-42,J9,CH07,5,+5V_LOGIC,logic_supply_to_driver,5V nominal; current TBD,From external regulated logic supply; trace/connector current requires calculation.
+J1 pins 37-42,J9,CH07,6,GND,logic_reference,0V logic reference,Not a motor current return.
+J1 pins 43-48,J10,CH08,1,CMD_P,controller_to_driver,TBD,Command pair; protocol/levels/impedance/termination not selected.
+J1 pins 43-48,J10,CH08,2,CMD_N,controller_to_driver,TBD,Command pair; protocol/levels/impedance/termination not selected.
+J1 pins 43-48,J10,CH08,3,DRV_EN,controller_to_driver,TBD,Logic enable only; not a safety-rated STO path.
+J1 pins 43-48,J10,CH08,4,DRV_FAULT,driver_to_controller,TBD,"Polarity, pull-up and fault semantics must match selected driver."
+J1 pins 43-48,J10,CH08,5,+5V_LOGIC,logic_supply_to_driver,5V nominal; current TBD,From external regulated logic supply; trace/connector current requires calculation.
+J1 pins 43-48,J10,CH08,6,GND,logic_reference,0V logic reference,Not a motor current return.
+J2 pins 1-6,J11,CH09,1,CMD_P,controller_to_driver,TBD,Command pair; protocol/levels/impedance/termination not selected.
+J2 pins 1-6,J11,CH09,2,CMD_N,controller_to_driver,TBD,Command pair; protocol/levels/impedance/termination not selected.
+J2 pins 1-6,J11,CH09,3,DRV_EN,controller_to_driver,TBD,Logic enable only; not a safety-rated STO path.
+J2 pins 1-6,J11,CH09,4,DRV_FAULT,driver_to_controller,TBD,"Polarity, pull-up and fault semantics must match selected driver."
+J2 pins 1-6,J11,CH09,5,+5V_LOGIC,logic_supply_to_driver,5V nominal; current TBD,From external regulated logic supply; trace/connector current requires calculation.
+J2 pins 1-6,J11,CH09,6,GND,logic_reference,0V logic reference,Not a motor current return.
+J2 pins 7-12,J12,CH10,1,CMD_P,controller_to_driver,TBD,Command pair; protocol/levels/impedance/termination not selected.
+J2 pins 7-12,J12,CH10,2,CMD_N,controller_to_driver,TBD,Command pair; protocol/levels/impedance/termination not selected.
+J2 pins 7-12,J12,CH10,3,DRV_EN,controller_to_driver,TBD,Logic enable only; not a safety-rated STO path.
+J2 pins 7-12,J12,CH10,4,DRV_FAULT,driver_to_controller,TBD,"Polarity, pull-up and fault semantics must match selected driver."
+J2 pins 7-12,J12,CH10,5,+5V_LOGIC,logic_supply_to_driver,5V nominal; current TBD,From external regulated logic supply; trace/connector current requires calculation.
+J2 pins 7-12,J12,CH10,6,GND,logic_reference,0V logic reference,Not a motor current return.
+J2 pins 13-18,J13,CH11,1,CMD_P,controller_to_driver,TBD,Command pair; protocol/levels/impedance/termination not selected.
+J2 pins 13-18,J13,CH11,2,CMD_N,controller_to_driver,TBD,Command pair; protocol/levels/impedance/termination not selected.
+J2 pins 13-18,J13,CH11,3,DRV_EN,controller_to_driver,TBD,Logic enable only; not a safety-rated STO path.
+J2 pins 13-18,J13,CH11,4,DRV_FAULT,driver_to_controller,TBD,"Polarity, pull-up and fault semantics must match selected driver."
+J2 pins 13-18,J13,CH11,5,+5V_LOGIC,logic_supply_to_driver,5V nominal; current TBD,From external regulated logic supply; trace/connector current requires calculation.
+J2 pins 13-18,J13,CH11,6,GND,logic_reference,0V logic reference,Not a motor current return.
+J2 pins 19-24,J14,CH12,1,CMD_P,controller_to_driver,TBD,Command pair; protocol/levels/impedance/termination not selected.
+J2 pins 19-24,J14,CH12,2,CMD_N,controller_to_driver,TBD,Command pair; protocol/levels/impedance/termination not selected.
+J2 pins 19-24,J14,CH12,3,DRV_EN,controller_to_driver,TBD,Logic enable only; not a safety-rated STO path.
+J2 pins 19-24,J14,CH12,4,DRV_FAULT,driver_to_controller,TBD,"Polarity, pull-up and fault semantics must match selected driver."
+J2 pins 19-24,J14,CH12,5,+5V_LOGIC,logic_supply_to_driver,5V nominal; current TBD,From external regulated logic supply; trace/connector current requires calculation.
+J2 pins 19-24,J14,CH12,6,GND,logic_reference,0V logic reference,Not a motor current return.
+J2 pins 25-30,J15,CH13,1,CMD_P,controller_to_driver,TBD,Command pair; protocol/levels/impedance/termination not selected.
+J2 pins 25-30,J15,CH13,2,CMD_N,controller_to_driver,TBD,Command pair; protocol/levels/impedance/termination not selected.
+J2 pins 25-30,J15,CH13,3,DRV_EN,controller_to_driver,TBD,Logic enable only; not a safety-rated STO path.
+J2 pins 25-30,J15,CH13,4,DRV_FAULT,driver_to_controller,TBD,"Polarity, pull-up and fault semantics must match selected driver."
+J2 pins 25-30,J15,CH13,5,+5V_LOGIC,logic_supply_to_driver,5V nominal; current TBD,From external regulated logic supply; trace/connector current requires calculation.
+J2 pins 25-30,J15,CH13,6,GND,logic_reference,0V logic reference,Not a motor current return.
+J2 pins 31-36,J16,CH14,1,CMD_P,controller_to_driver,TBD,Command pair; protocol/levels/impedance/termination not selected.
+J2 pins 31-36,J16,CH14,2,CMD_N,controller_to_driver,TBD,Command pair; protocol/levels/impedance/termination not selected.
+J2 pins 31-36,J16,CH14,3,DRV_EN,controller_to_driver,TBD,Logic enable only; not a safety-rated STO path.
+J2 pins 31-36,J16,CH14,4,DRV_FAULT,driver_to_controller,TBD,"Polarity, pull-up and fault semantics must match selected driver."
+J2 pins 31-36,J16,CH14,5,+5V_LOGIC,logic_supply_to_driver,5V nominal; current TBD,From external regulated logic supply; trace/connector current requires calculation.
+J2 pins 31-36,J16,CH14,6,GND,logic_reference,0V logic reference,Not a motor current return.
+J2 pins 37-42,J17,CH15,1,CMD_P,controller_to_driver,TBD,Command pair; protocol/levels/impedance/termination not selected.
+J2 pins 37-42,J17,CH15,2,CMD_N,controller_to_driver,TBD,Command pair; protocol/levels/impedance/termination not selected.
+J2 pins 37-42,J17,CH15,3,DRV_EN,controller_to_driver,TBD,Logic enable only; not a safety-rated STO path.
+J2 pins 37-42,J17,CH15,4,DRV_FAULT,driver_to_controller,TBD,"Polarity, pull-up and fault semantics must match selected driver."
+J2 pins 37-42,J17,CH15,5,+5V_LOGIC,logic_supply_to_driver,5V nominal; current TBD,From external regulated logic supply; trace/connector current requires calculation.
+J2 pins 37-42,J17,CH15,6,GND,logic_reference,0V logic reference,Not a motor current return.
+J2 pins 43-48,J18,CH16,1,CMD_P,controller_to_driver,TBD,Command pair; protocol/levels/impedance/termination not selected.
+J2 pins 43-48,J18,CH16,2,CMD_N,controller_to_driver,TBD,Command pair; protocol/levels/impedance/termination not selected.
+J2 pins 43-48,J18,CH16,3,DRV_EN,controller_to_driver,TBD,Logic enable only; not a safety-rated STO path.
+J2 pins 43-48,J18,CH16,4,DRV_FAULT,driver_to_controller,TBD,"Polarity, pull-up and fault semantics must match selected driver."
+J2 pins 43-48,J18,CH16,5,+5V_LOGIC,logic_supply_to_driver,5V nominal; current TBD,From external regulated logic supply; trace/connector current requires calculation.
+J2 pins 43-48,J18,CH16,6,GND,logic_reference,0V logic reference,Not a motor current return.

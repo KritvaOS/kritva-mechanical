@@ -1,0 +1,6 @@
+item,designators,quantity,value_or_footprint,electrical_role,approved_mpn,status,notes
+BOM-001,"J1,J2",2,HDR_2x24_P2.54,Controller channel input headers 1–8 and 9–16,TBD_OWNER,PROPOSED,Through-hole header; pitch/height and mating cable must be confirmed.
+BOM-002,J3–J18,16,HDR_2x3_P2.54,"Driver signal output: CMD_P, CMD_N, DRV_EN, DRV_FAULT, +5V_LOGIC, GND",TBD_DRIVER_INTERFACE,PROPOSED,One per driver channel; not motor current.
+BOM-003,J19–J21,3,HDR_1x02_P2.54,Logic power input and passive E-stop monitor in/out,TBD_OWNER,PROPOSED,Polarity/keying and source/load limits must be documented.
+BOM-004,H1–H4,4,MOUNT_HOLE_3.2,Board mounting holes,N/A,MECHANICAL_FEATURE,3.2 mm NPTH board-only features; mounting hardware not specified.
+BOM-005,TP1–TP3,3,TestPoint_Pad_D1.5mm,"5V, GND and ESTOP_MON test points",TBD,PROPOSED,Probe access and test current limits require review.
