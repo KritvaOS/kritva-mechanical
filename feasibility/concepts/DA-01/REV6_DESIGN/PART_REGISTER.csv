@@ -1,0 +1,45 @@
+part_id,type,geometry,material,manufacturing,note
+DA01-001_BASE_PLATE,base plate,concept solid,TBD_OWNER,NOT_DEFINED,CONCEPT_TARGET plan envelope; thickness is assumed for visual layout only.
+DA01-002_CENTRAL_ENCLOSURE,central enclosure,concept solid,TBD_OWNER,NOT_DEFINED,Concept electronics volume; internal board and thermal package not defined.
+DA01-003_TOP_COVER,cover,concept solid,TBD_OWNER,NOT_DEFINED,Concept cover surface; fasteners and access not defined.
+DA01-004_ELECTRONICS_RESERVATION,reservation only,concept solid,TBD_OWNER,NOT_DEFINED,Illustrative volume; not a board outline or mounting interface.
+DA01-L-J1_SHOULDER_KEEP_OUT_ENVELOPE,joint keep-out / envelope,concept solid,TBD_OWNER,NOT_DEFINED,"Overall joint envelope only; exact actuator product not selected. Reference volume for packaging review, not a physical component."
+DA01-L-J1_SHOULDER_MOTOR_GEARCASE,motor/gearbox case envelope,concept solid,TBD_OWNER,NOT_DEFINED,"Scaled visual shell; product housing, thermal limits and mounting are TBD."
+DA01-L-J1_SHOULDER_BEARING_CARTRIDGE,bearing cartridge envelope,concept solid,TBD_OWNER,NOT_DEFINED,"Annular placeholder; bearing type, fit, preload and rating not selected."
+DA01-L-J1_SHOULDER_OUTPUT_FLANGE,output flange envelope,concept solid,TBD_OWNER,NOT_DEFINED,"Four-hole visual pattern only; bolt circle, thread, edge distance and fastener are TBD."
+DA01-L-J1_SHOULDER_OUTPUT_SHAFT,output shaft envelope,concept solid,TBD_OWNER,NOT_DEFINED,"Scaled shaft placeholder; spline/key, fit, material and allowable torque TBD."
+DA01-L-A1_UPPER_ARM,link / simplified round envelope,concept solid,TBD_OWNER,NOT_DEFINED,Cross-section is a placeholder; no material or strength claim.
+DA01-L-J2_ELBOW_KEEP_OUT_ENVELOPE,joint keep-out / envelope,concept solid,TBD_OWNER,NOT_DEFINED,"Overall joint envelope only; exact actuator product not selected. Reference volume for packaging review, not a physical component."
+DA01-L-J2_ELBOW_MOTOR_GEARCASE,motor/gearbox case envelope,concept solid,TBD_OWNER,NOT_DEFINED,"Scaled visual shell; product housing, thermal limits and mounting are TBD."
+DA01-L-J2_ELBOW_BEARING_CARTRIDGE,bearing cartridge envelope,concept solid,TBD_OWNER,NOT_DEFINED,"Annular placeholder; bearing type, fit, preload and rating not selected."
+DA01-L-J2_ELBOW_OUTPUT_FLANGE,output flange envelope,concept solid,TBD_OWNER,NOT_DEFINED,"Four-hole visual pattern only; bolt circle, thread, edge distance and fastener are TBD."
+DA01-L-J2_ELBOW_OUTPUT_SHAFT,output shaft envelope,concept solid,TBD_OWNER,NOT_DEFINED,"Scaled shaft placeholder; spline/key, fit, material and allowable torque TBD."
+DA01-L-A2_FOREARM,link / simplified round envelope,concept solid,TBD_OWNER,NOT_DEFINED,Cross-section is a placeholder; no material or strength claim.
+DA01-L-J3_WRIST_KEEP_OUT_ENVELOPE,joint keep-out / envelope,concept solid,TBD_OWNER,NOT_DEFINED,"Overall joint envelope only; exact actuator product not selected. Reference volume for packaging review, not a physical component."
+DA01-L-J3_WRIST_MOTOR_GEARCASE,motor/gearbox case envelope,concept solid,TBD_OWNER,NOT_DEFINED,"Scaled visual shell; product housing, thermal limits and mounting are TBD."
+DA01-L-J3_WRIST_BEARING_CARTRIDGE,bearing cartridge envelope,concept solid,TBD_OWNER,NOT_DEFINED,"Annular placeholder; bearing type, fit, preload and rating not selected."
+DA01-L-J3_WRIST_OUTPUT_FLANGE,output flange envelope,concept solid,TBD_OWNER,NOT_DEFINED,"Four-hole visual pattern only; bolt circle, thread, edge distance and fastener are TBD."
+DA01-L-J3_WRIST_OUTPUT_SHAFT,output shaft envelope,concept solid,TBD_OWNER,NOT_DEFINED,"Scaled shaft placeholder; spline/key, fit, material and allowable torque TBD."
+DA01-L-TOOL_FLANGE,tool flange,concept solid,TBD_OWNER,NOT_DEFINED,Placeholder; gripper interface unresolved.
+DA01-L-OPTIONAL_GRIPPER,optional end-effector,concept solid,TBD_OWNER,NOT_DEFINED,Optional illustrative volume; reach datum at 350 mm from shoulder is the tool tip; gripper body not an approved part.
+DA01-R-J1_SHOULDER_KEEP_OUT_ENVELOPE,joint keep-out / envelope,concept solid,TBD_OWNER,NOT_DEFINED,"Overall joint envelope only; exact actuator product not selected. Reference volume for packaging review, not a physical component."
+DA01-R-J1_SHOULDER_MOTOR_GEARCASE,motor/gearbox case envelope,concept solid,TBD_OWNER,NOT_DEFINED,"Scaled visual shell; product housing, thermal limits and mounting are TBD."
+DA01-R-J1_SHOULDER_BEARING_CARTRIDGE,bearing cartridge envelope,concept solid,TBD_OWNER,NOT_DEFINED,"Annular placeholder; bearing type, fit, preload and rating not selected."
+DA01-R-J1_SHOULDER_OUTPUT_FLANGE,output flange envelope,concept solid,TBD_OWNER,NOT_DEFINED,"Four-hole visual pattern only; bolt circle, thread, edge distance and fastener are TBD."
+DA01-R-J1_SHOULDER_OUTPUT_SHAFT,output shaft envelope,concept solid,TBD_OWNER,NOT_DEFINED,"Scaled shaft placeholder; spline/key, fit, material and allowable torque TBD."
+DA01-R-A1_UPPER_ARM,link / simplified round envelope,concept solid,TBD_OWNER,NOT_DEFINED,Cross-section is a placeholder; no material or strength claim.
+DA01-R-J2_ELBOW_KEEP_OUT_ENVELOPE,joint keep-out / envelope,concept solid,TBD_OWNER,NOT_DEFINED,"Overall joint envelope only; exact actuator product not selected. Reference volume for packaging review, not a physical component."
+DA01-R-J2_ELBOW_MOTOR_GEARCASE,motor/gearbox case envelope,concept solid,TBD_OWNER,NOT_DEFINED,"Scaled visual shell; product housing, thermal limits and mounting are TBD."
+DA01-R-J2_ELBOW_BEARING_CARTRIDGE,bearing cartridge envelope,concept solid,TBD_OWNER,NOT_DEFINED,"Annular placeholder; bearing type, fit, preload and rating not selected."
+DA01-R-J2_ELBOW_OUTPUT_FLANGE,output flange envelope,concept solid,TBD_OWNER,NOT_DEFINED,"Four-hole visual pattern only; bolt circle, thread, edge distance and fastener are TBD."
+DA01-R-J2_ELBOW_OUTPUT_SHAFT,output shaft envelope,concept solid,TBD_OWNER,NOT_DEFINED,"Scaled shaft placeholder; spline/key, fit, material and allowable torque TBD."
+DA01-R-A2_FOREARM,link / simplified round envelope,concept solid,TBD_OWNER,NOT_DEFINED,Cross-section is a placeholder; no material or strength claim.
+DA01-R-J3_WRIST_KEEP_OUT_ENVELOPE,joint keep-out / envelope,concept solid,TBD_OWNER,NOT_DEFINED,"Overall joint envelope only; exact actuator product not selected. Reference volume for packaging review, not a physical component."
+DA01-R-J3_WRIST_MOTOR_GEARCASE,motor/gearbox case envelope,concept solid,TBD_OWNER,NOT_DEFINED,"Scaled visual shell; product housing, thermal limits and mounting are TBD."
+DA01-R-J3_WRIST_BEARING_CARTRIDGE,bearing cartridge envelope,concept solid,TBD_OWNER,NOT_DEFINED,"Annular placeholder; bearing type, fit, preload and rating not selected."
+DA01-R-J3_WRIST_OUTPUT_FLANGE,output flange envelope,concept solid,TBD_OWNER,NOT_DEFINED,"Four-hole visual pattern only; bolt circle, thread, edge distance and fastener are TBD."
+DA01-R-J3_WRIST_OUTPUT_SHAFT,output shaft envelope,concept solid,TBD_OWNER,NOT_DEFINED,"Scaled shaft placeholder; spline/key, fit, material and allowable torque TBD."
+DA01-R-TOOL_FLANGE,tool flange,concept solid,TBD_OWNER,NOT_DEFINED,Placeholder; gripper interface unresolved.
+DA01-R-OPTIONAL_GRIPPER,optional end-effector,concept solid,TBD_OWNER,NOT_DEFINED,Optional illustrative volume; reach datum at 350 mm from shoulder is the tool tip; gripper body not an approved part.
+DA01-OPTIONAL-MAST,optional mast,concept solid,TBD_OWNER,NOT_DEFINED,"Optional, artwork-level configuration."
+DA01-OPTIONAL-CAMERA,optional camera,concept solid,TBD_OWNER,NOT_DEFINED,Placeholder sensor envelope; top at 400 mm; no model selected.

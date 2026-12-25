@@ -1,0 +1,1 @@
+(fp_lib_table (lib (name "Kritva_Interfaces") (type "KiCad") (uri "${KIPRJMOD}/Kritva_Interfaces.pretty") (options "") (descr "Kritva CIB-16 local connector footprints")))
