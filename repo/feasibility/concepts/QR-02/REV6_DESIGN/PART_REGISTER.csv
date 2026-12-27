@@ -1,0 +1,79 @@
+part_id,type,geometry,material,manufacturing,note
+QR02-001_BODY,central body,concept solid,TBD_OWNER,NOT_DEFINED,CONCEPT_TARGET body envelope: 350 × 260 × 250 mm. Body origin at centre.
+QR02-002_INTERNAL_TRAY,internal tray,concept solid,TBD_OWNER,NOT_DEFINED,Space reservation only; no PCB mounting / thermal interface released.
+QR02-FL-J1_HAA_KEEP_OUT_ENVELOPE,joint keep-out / envelope,concept solid,TBD_OWNER,NOT_DEFINED,"Overall joint envelope only; exact actuator product not selected. Reference volume for packaging review, not a physical component."
+QR02-FL-J1_HAA_MOTOR_GEARCASE,motor/gearbox case envelope,concept solid,TBD_OWNER,NOT_DEFINED,"Scaled visual shell; product housing, thermal limits and mounting are TBD."
+QR02-FL-J1_HAA_BEARING_CARTRIDGE,bearing cartridge envelope,concept solid,TBD_OWNER,NOT_DEFINED,"Annular placeholder; bearing type, fit, preload and rating not selected."
+QR02-FL-J1_HAA_OUTPUT_FLANGE,output flange envelope,concept solid,TBD_OWNER,NOT_DEFINED,"Four-hole visual pattern only; bolt circle, thread, edge distance and fastener are TBD."
+QR02-FL-J1_HAA_OUTPUT_SHAFT,output shaft envelope,concept solid,TBD_OWNER,NOT_DEFINED,"Scaled shaft placeholder; spline/key, fit, material and allowable torque TBD."
+QR02-FL-J2_HFE_KEEP_OUT_ENVELOPE,joint keep-out / envelope,concept solid,TBD_OWNER,NOT_DEFINED,"Overall joint envelope only; exact actuator product not selected. Reference volume for packaging review, not a physical component."
+QR02-FL-J2_HFE_MOTOR_GEARCASE,motor/gearbox case envelope,concept solid,TBD_OWNER,NOT_DEFINED,"Scaled visual shell; product housing, thermal limits and mounting are TBD."
+QR02-FL-J2_HFE_BEARING_CARTRIDGE,bearing cartridge envelope,concept solid,TBD_OWNER,NOT_DEFINED,"Annular placeholder; bearing type, fit, preload and rating not selected."
+QR02-FL-J2_HFE_OUTPUT_FLANGE,output flange envelope,concept solid,TBD_OWNER,NOT_DEFINED,"Four-hole visual pattern only; bolt circle, thread, edge distance and fastener are TBD."
+QR02-FL-J2_HFE_OUTPUT_SHAFT,output shaft envelope,concept solid,TBD_OWNER,NOT_DEFINED,"Scaled shaft placeholder; spline/key, fit, material and allowable torque TBD."
+QR02-FL-L1_THIGH,link / simplified round envelope,concept solid,TBD_OWNER,NOT_DEFINED,Cross-section is a placeholder; no material or strength claim.
+QR02-FL-J3_KFE_KEEP_OUT_ENVELOPE,joint keep-out / envelope,concept solid,TBD_OWNER,NOT_DEFINED,"Overall joint envelope only; exact actuator product not selected. Reference volume for packaging review, not a physical component."
+QR02-FL-J3_KFE_MOTOR_GEARCASE,motor/gearbox case envelope,concept solid,TBD_OWNER,NOT_DEFINED,"Scaled visual shell; product housing, thermal limits and mounting are TBD."
+QR02-FL-J3_KFE_BEARING_CARTRIDGE,bearing cartridge envelope,concept solid,TBD_OWNER,NOT_DEFINED,"Annular placeholder; bearing type, fit, preload and rating not selected."
+QR02-FL-J3_KFE_OUTPUT_FLANGE,output flange envelope,concept solid,TBD_OWNER,NOT_DEFINED,"Four-hole visual pattern only; bolt circle, thread, edge distance and fastener are TBD."
+QR02-FL-J3_KFE_OUTPUT_SHAFT,output shaft envelope,concept solid,TBD_OWNER,NOT_DEFINED,"Scaled shaft placeholder; spline/key, fit, material and allowable torque TBD."
+QR02-FL-L2_SHANK,link / simplified round envelope,concept solid,TBD_OWNER,NOT_DEFINED,Cross-section is a placeholder; no material or strength claim.
+QR02-FL-FOOT_PAD,replaceable foot pad,concept solid,TBD_OWNER,NOT_DEFINED,Foot-pad outer footprint is 70 × 60 mm; stance envelope target 520 × 480 mm measured to pad edges.
+QR02-FL-HIP_COVER,joint cover,concept solid,TBD_OWNER,NOT_DEFINED,Simplified cosmetic/service envelope.
+QR02-FR-J1_HAA_KEEP_OUT_ENVELOPE,joint keep-out / envelope,concept solid,TBD_OWNER,NOT_DEFINED,"Overall joint envelope only; exact actuator product not selected. Reference volume for packaging review, not a physical component."
+QR02-FR-J1_HAA_MOTOR_GEARCASE,motor/gearbox case envelope,concept solid,TBD_OWNER,NOT_DEFINED,"Scaled visual shell; product housing, thermal limits and mounting are TBD."
+QR02-FR-J1_HAA_BEARING_CARTRIDGE,bearing cartridge envelope,concept solid,TBD_OWNER,NOT_DEFINED,"Annular placeholder; bearing type, fit, preload and rating not selected."
+QR02-FR-J1_HAA_OUTPUT_FLANGE,output flange envelope,concept solid,TBD_OWNER,NOT_DEFINED,"Four-hole visual pattern only; bolt circle, thread, edge distance and fastener are TBD."
+QR02-FR-J1_HAA_OUTPUT_SHAFT,output shaft envelope,concept solid,TBD_OWNER,NOT_DEFINED,"Scaled shaft placeholder; spline/key, fit, material and allowable torque TBD."
+QR02-FR-J2_HFE_KEEP_OUT_ENVELOPE,joint keep-out / envelope,concept solid,TBD_OWNER,NOT_DEFINED,"Overall joint envelope only; exact actuator product not selected. Reference volume for packaging review, not a physical component."
+QR02-FR-J2_HFE_MOTOR_GEARCASE,motor/gearbox case envelope,concept solid,TBD_OWNER,NOT_DEFINED,"Scaled visual shell; product housing, thermal limits and mounting are TBD."
+QR02-FR-J2_HFE_BEARING_CARTRIDGE,bearing cartridge envelope,concept solid,TBD_OWNER,NOT_DEFINED,"Annular placeholder; bearing type, fit, preload and rating not selected."
+QR02-FR-J2_HFE_OUTPUT_FLANGE,output flange envelope,concept solid,TBD_OWNER,NOT_DEFINED,"Four-hole visual pattern only; bolt circle, thread, edge distance and fastener are TBD."
+QR02-FR-J2_HFE_OUTPUT_SHAFT,output shaft envelope,concept solid,TBD_OWNER,NOT_DEFINED,"Scaled shaft placeholder; spline/key, fit, material and allowable torque TBD."
+QR02-FR-L1_THIGH,link / simplified round envelope,concept solid,TBD_OWNER,NOT_DEFINED,Cross-section is a placeholder; no material or strength claim.
+QR02-FR-J3_KFE_KEEP_OUT_ENVELOPE,joint keep-out / envelope,concept solid,TBD_OWNER,NOT_DEFINED,"Overall joint envelope only; exact actuator product not selected. Reference volume for packaging review, not a physical component."
+QR02-FR-J3_KFE_MOTOR_GEARCASE,motor/gearbox case envelope,concept solid,TBD_OWNER,NOT_DEFINED,"Scaled visual shell; product housing, thermal limits and mounting are TBD."
+QR02-FR-J3_KFE_BEARING_CARTRIDGE,bearing cartridge envelope,concept solid,TBD_OWNER,NOT_DEFINED,"Annular placeholder; bearing type, fit, preload and rating not selected."
+QR02-FR-J3_KFE_OUTPUT_FLANGE,output flange envelope,concept solid,TBD_OWNER,NOT_DEFINED,"Four-hole visual pattern only; bolt circle, thread, edge distance and fastener are TBD."
+QR02-FR-J3_KFE_OUTPUT_SHAFT,output shaft envelope,concept solid,TBD_OWNER,NOT_DEFINED,"Scaled shaft placeholder; spline/key, fit, material and allowable torque TBD."
+QR02-FR-L2_SHANK,link / simplified round envelope,concept solid,TBD_OWNER,NOT_DEFINED,Cross-section is a placeholder; no material or strength claim.
+QR02-FR-FOOT_PAD,replaceable foot pad,concept solid,TBD_OWNER,NOT_DEFINED,Foot-pad outer footprint is 70 × 60 mm; stance envelope target 520 × 480 mm measured to pad edges.
+QR02-FR-HIP_COVER,joint cover,concept solid,TBD_OWNER,NOT_DEFINED,Simplified cosmetic/service envelope.
+QR02-RL-J1_HAA_KEEP_OUT_ENVELOPE,joint keep-out / envelope,concept solid,TBD_OWNER,NOT_DEFINED,"Overall joint envelope only; exact actuator product not selected. Reference volume for packaging review, not a physical component."
+QR02-RL-J1_HAA_MOTOR_GEARCASE,motor/gearbox case envelope,concept solid,TBD_OWNER,NOT_DEFINED,"Scaled visual shell; product housing, thermal limits and mounting are TBD."
+QR02-RL-J1_HAA_BEARING_CARTRIDGE,bearing cartridge envelope,concept solid,TBD_OWNER,NOT_DEFINED,"Annular placeholder; bearing type, fit, preload and rating not selected."
+QR02-RL-J1_HAA_OUTPUT_FLANGE,output flange envelope,concept solid,TBD_OWNER,NOT_DEFINED,"Four-hole visual pattern only; bolt circle, thread, edge distance and fastener are TBD."
+QR02-RL-J1_HAA_OUTPUT_SHAFT,output shaft envelope,concept solid,TBD_OWNER,NOT_DEFINED,"Scaled shaft placeholder; spline/key, fit, material and allowable torque TBD."
+QR02-RL-J2_HFE_KEEP_OUT_ENVELOPE,joint keep-out / envelope,concept solid,TBD_OWNER,NOT_DEFINED,"Overall joint envelope only; exact actuator product not selected. Reference volume for packaging review, not a physical component."
+QR02-RL-J2_HFE_MOTOR_GEARCASE,motor/gearbox case envelope,concept solid,TBD_OWNER,NOT_DEFINED,"Scaled visual shell; product housing, thermal limits and mounting are TBD."
+QR02-RL-J2_HFE_BEARING_CARTRIDGE,bearing cartridge envelope,concept solid,TBD_OWNER,NOT_DEFINED,"Annular placeholder; bearing type, fit, preload and rating not selected."
+QR02-RL-J2_HFE_OUTPUT_FLANGE,output flange envelope,concept solid,TBD_OWNER,NOT_DEFINED,"Four-hole visual pattern only; bolt circle, thread, edge distance and fastener are TBD."
+QR02-RL-J2_HFE_OUTPUT_SHAFT,output shaft envelope,concept solid,TBD_OWNER,NOT_DEFINED,"Scaled shaft placeholder; spline/key, fit, material and allowable torque TBD."
+QR02-RL-L1_THIGH,link / simplified round envelope,concept solid,TBD_OWNER,NOT_DEFINED,Cross-section is a placeholder; no material or strength claim.
+QR02-RL-J3_KFE_KEEP_OUT_ENVELOPE,joint keep-out / envelope,concept solid,TBD_OWNER,NOT_DEFINED,"Overall joint envelope only; exact actuator product not selected. Reference volume for packaging review, not a physical component."
+QR02-RL-J3_KFE_MOTOR_GEARCASE,motor/gearbox case envelope,concept solid,TBD_OWNER,NOT_DEFINED,"Scaled visual shell; product housing, thermal limits and mounting are TBD."
+QR02-RL-J3_KFE_BEARING_CARTRIDGE,bearing cartridge envelope,concept solid,TBD_OWNER,NOT_DEFINED,"Annular placeholder; bearing type, fit, preload and rating not selected."
+QR02-RL-J3_KFE_OUTPUT_FLANGE,output flange envelope,concept solid,TBD_OWNER,NOT_DEFINED,"Four-hole visual pattern only; bolt circle, thread, edge distance and fastener are TBD."
+QR02-RL-J3_KFE_OUTPUT_SHAFT,output shaft envelope,concept solid,TBD_OWNER,NOT_DEFINED,"Scaled shaft placeholder; spline/key, fit, material and allowable torque TBD."
+QR02-RL-L2_SHANK,link / simplified round envelope,concept solid,TBD_OWNER,NOT_DEFINED,Cross-section is a placeholder; no material or strength claim.
+QR02-RL-FOOT_PAD,replaceable foot pad,concept solid,TBD_OWNER,NOT_DEFINED,Foot-pad outer footprint is 70 × 60 mm; stance envelope target 520 × 480 mm measured to pad edges.
+QR02-RL-HIP_COVER,joint cover,concept solid,TBD_OWNER,NOT_DEFINED,Simplified cosmetic/service envelope.
+QR02-RR-J1_HAA_KEEP_OUT_ENVELOPE,joint keep-out / envelope,concept solid,TBD_OWNER,NOT_DEFINED,"Overall joint envelope only; exact actuator product not selected. Reference volume for packaging review, not a physical component."
+QR02-RR-J1_HAA_MOTOR_GEARCASE,motor/gearbox case envelope,concept solid,TBD_OWNER,NOT_DEFINED,"Scaled visual shell; product housing, thermal limits and mounting are TBD."
+QR02-RR-J1_HAA_BEARING_CARTRIDGE,bearing cartridge envelope,concept solid,TBD_OWNER,NOT_DEFINED,"Annular placeholder; bearing type, fit, preload and rating not selected."
+QR02-RR-J1_HAA_OUTPUT_FLANGE,output flange envelope,concept solid,TBD_OWNER,NOT_DEFINED,"Four-hole visual pattern only; bolt circle, thread, edge distance and fastener are TBD."
+QR02-RR-J1_HAA_OUTPUT_SHAFT,output shaft envelope,concept solid,TBD_OWNER,NOT_DEFINED,"Scaled shaft placeholder; spline/key, fit, material and allowable torque TBD."
+QR02-RR-J2_HFE_KEEP_OUT_ENVELOPE,joint keep-out / envelope,concept solid,TBD_OWNER,NOT_DEFINED,"Overall joint envelope only; exact actuator product not selected. Reference volume for packaging review, not a physical component."
+QR02-RR-J2_HFE_MOTOR_GEARCASE,motor/gearbox case envelope,concept solid,TBD_OWNER,NOT_DEFINED,"Scaled visual shell; product housing, thermal limits and mounting are TBD."
+QR02-RR-J2_HFE_BEARING_CARTRIDGE,bearing cartridge envelope,concept solid,TBD_OWNER,NOT_DEFINED,"Annular placeholder; bearing type, fit, preload and rating not selected."
+QR02-RR-J2_HFE_OUTPUT_FLANGE,output flange envelope,concept solid,TBD_OWNER,NOT_DEFINED,"Four-hole visual pattern only; bolt circle, thread, edge distance and fastener are TBD."
+QR02-RR-J2_HFE_OUTPUT_SHAFT,output shaft envelope,concept solid,TBD_OWNER,NOT_DEFINED,"Scaled shaft placeholder; spline/key, fit, material and allowable torque TBD."
+QR02-RR-L1_THIGH,link / simplified round envelope,concept solid,TBD_OWNER,NOT_DEFINED,Cross-section is a placeholder; no material or strength claim.
+QR02-RR-J3_KFE_KEEP_OUT_ENVELOPE,joint keep-out / envelope,concept solid,TBD_OWNER,NOT_DEFINED,"Overall joint envelope only; exact actuator product not selected. Reference volume for packaging review, not a physical component."
+QR02-RR-J3_KFE_MOTOR_GEARCASE,motor/gearbox case envelope,concept solid,TBD_OWNER,NOT_DEFINED,"Scaled visual shell; product housing, thermal limits and mounting are TBD."
+QR02-RR-J3_KFE_BEARING_CARTRIDGE,bearing cartridge envelope,concept solid,TBD_OWNER,NOT_DEFINED,"Annular placeholder; bearing type, fit, preload and rating not selected."
+QR02-RR-J3_KFE_OUTPUT_FLANGE,output flange envelope,concept solid,TBD_OWNER,NOT_DEFINED,"Four-hole visual pattern only; bolt circle, thread, edge distance and fastener are TBD."
+QR02-RR-J3_KFE_OUTPUT_SHAFT,output shaft envelope,concept solid,TBD_OWNER,NOT_DEFINED,"Scaled shaft placeholder; spline/key, fit, material and allowable torque TBD."
+QR02-RR-L2_SHANK,link / simplified round envelope,concept solid,TBD_OWNER,NOT_DEFINED,Cross-section is a placeholder; no material or strength claim.
+QR02-RR-FOOT_PAD,replaceable foot pad,concept solid,TBD_OWNER,NOT_DEFINED,Foot-pad outer footprint is 70 × 60 mm; stance envelope target 520 × 480 mm measured to pad edges.
+QR02-RR-HIP_COVER,joint cover,concept solid,TBD_OWNER,NOT_DEFINED,Simplified cosmetic/service envelope.

@@ -1,0 +1,53 @@
+{
+  "board": {
+    "design_settings": {
+      "defaults": {
+        "board_outline_line_width": 0.05,
+        "copper_line_width": 0.25,
+        "silk_line_width": 0.12,
+        "silk_text_size_h": 1.0,
+        "silk_text_size_v": 1.0,
+        "silk_text_thickness": 0.15
+      },
+      "rules": {
+        "max_error": 0.005,
+        "min_clearance": 0.2,
+        "min_copper_edge_clearance": 0.25,
+        "min_track_width": 0.2
+      }
+    },
+    "track_widths": [
+      0.25,
+      0.6
+    ]
+  },
+  "boards": [],
+  "cvpcb": {},
+  "erc": {},
+  "libraries": {
+    "pinned_footprint_libs": [],
+    "pinned_symbol_libs": []
+  },
+  "meta": {
+    "filename": "KMECH-CIB-16.kicad_pro",
+    "version": 1
+  },
+  "net_settings": {
+    "classes": [
+      {
+        "name": "Default",
+        "clearance": 0.2,
+        "track_width": 0.25,
+        "via_dia": 0.6,
+        "via_drill": 0.3,
+        "nets": []
+      }
+    ]
+  },
+  "pcbnew": {},
+  "schematic": {},
+  "text_variables": {
+    "DESIGN": "Kritva CIB-16",
+    "REV": "Rev6 preliminary"
+  }
+}

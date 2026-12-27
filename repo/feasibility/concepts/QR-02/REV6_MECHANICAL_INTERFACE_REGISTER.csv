@@ -1,0 +1,6 @@
+interface_id,parent,child,geometry_reference,datum_definition,fastener_or_joint,loads,clearance,service_access,status,open_input
+QR-02-IF-01,BODY,HIP_ABDUCTION_MODULE,350×260×250 mm body target,TBD_OWNER,TBD_OWNER,TBD_LOAD_CASE,TBD_SWEEP_REVIEW,TBD_SERVICE_REVIEW,PROPOSED,four hip datums TBD
+QR-02-IF-02,HIP_ABDUCTION,HIP_FLEXION,stacked joint envelopes,TBD_OWNER,TBD_OWNER,TBD_LOAD_CASE,TBD_SWEEP_REVIEW,TBD_SERVICE_REVIEW,PROPOSED,coaxial/offset stack and bearing arrangement TBD
+QR-02-IF-03,THIGH,KNEE_MODULE,neutral link centre-line,TBD_OWNER,TBD_OWNER,TBD_LOAD_CASE,TBD_SWEEP_REVIEW,TBD_SERVICE_REVIEW,PROPOSED,link section/fasteners TBD
+QR-02-IF-04,SHANK,FOOT_PAD,70×60 mm pad footprint,TBD_OWNER,TBD_OWNER,TBD_LOAD_CASE,TBD_SWEEP_REVIEW,TBD_SERVICE_REVIEW,PROPOSED,sole interface/contact material TBD
+QR-02-IF-05,FOOT_PAD_SET,STANCE_PLANE,520×480 mm outer target,TBD_OWNER,TBD_OWNER,TBD_LOAD_CASE,TBD_SWEEP_REVIEW,TBD_SERVICE_REVIEW,PROPOSED,foot contact coordinate/stance validation TBD

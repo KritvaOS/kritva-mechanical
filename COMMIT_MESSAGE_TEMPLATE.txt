@@ -1,0 +1,5 @@
+feat(mechanical): add Rev6 concept CAD and electrical design package
+
+Task: <OWNER_REGISTERED_TASK_ID>
+
+Replace the Task footer only after the owner registers the matching CAD/electrical task in planning/TASKS.md and the authoritative programme records. Do not use a fabricated or unregistered ID.

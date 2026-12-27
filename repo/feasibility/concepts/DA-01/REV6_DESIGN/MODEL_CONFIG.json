@@ -1,0 +1,383 @@
+{
+  "concept": "DA-01",
+  "units": "mm",
+  "coordinate_convention": "right-handed; X forward, Y left, Z up (D-192 documentation convention)",
+  "pose": "static neutral concept pose; no kinematic mates or collision proof",
+  "model_maturity": "REV6 preliminary design model; not for manufacture",
+  "meta": {
+    "label": "Fixed tabletop dual-arm",
+    "channels": 6,
+    "optional_channels": 2,
+    "reported_envelope_mm": "911 \u00d7 250 \u00d7 387 (rendered view; axis/datum not independently established)",
+    "assumptions": "300 \u00d7 250 base, 350 mm reach per arm and 400 mm height are artwork targets. Assumed 150 + 150 mm link centres plus 50 mm wrist/tool reach produce 350 mm from shoulder datum to tool tip. With 210 mm shoulder spacing the outboard full-span envelope is about 910 mm, not the printed 700 mm overall-width target; owner must reconcile this conflict."
+  },
+  "parts": [
+    {
+      "part_id": "DA01-001_BASE_PLATE",
+      "type": "base plate",
+      "geometry": "concept solid",
+      "material": "TBD_OWNER",
+      "manufacturing": "NOT_DEFINED",
+      "note": "CONCEPT_TARGET plan envelope; thickness is assumed for visual layout only."
+    },
+    {
+      "part_id": "DA01-002_CENTRAL_ENCLOSURE",
+      "type": "central enclosure",
+      "geometry": "concept solid",
+      "material": "TBD_OWNER",
+      "manufacturing": "NOT_DEFINED",
+      "note": "Concept electronics volume; internal board and thermal package not defined."
+    },
+    {
+      "part_id": "DA01-003_TOP_COVER",
+      "type": "cover",
+      "geometry": "concept solid",
+      "material": "TBD_OWNER",
+      "manufacturing": "NOT_DEFINED",
+      "note": "Concept cover surface; fasteners and access not defined."
+    },
+    {
+      "part_id": "DA01-004_ELECTRONICS_RESERVATION",
+      "type": "reservation only",
+      "geometry": "concept solid",
+      "material": "TBD_OWNER",
+      "manufacturing": "NOT_DEFINED",
+      "note": "Illustrative volume; not a board outline or mounting interface."
+    },
+    {
+      "part_id": "DA01-L-J1_SHOULDER_KEEP_OUT_ENVELOPE",
+      "type": "joint keep-out / envelope",
+      "geometry": "concept solid",
+      "material": "TBD_OWNER",
+      "manufacturing": "NOT_DEFINED",
+      "note": "Overall joint envelope only; exact actuator product not selected. Reference volume for packaging review, not a physical component."
+    },
+    {
+      "part_id": "DA01-L-J1_SHOULDER_MOTOR_GEARCASE",
+      "type": "motor/gearbox case envelope",
+      "geometry": "concept solid",
+      "material": "TBD_OWNER",
+      "manufacturing": "NOT_DEFINED",
+      "note": "Scaled visual shell; product housing, thermal limits and mounting are TBD."
+    },
+    {
+      "part_id": "DA01-L-J1_SHOULDER_BEARING_CARTRIDGE",
+      "type": "bearing cartridge envelope",
+      "geometry": "concept solid",
+      "material": "TBD_OWNER",
+      "manufacturing": "NOT_DEFINED",
+      "note": "Annular placeholder; bearing type, fit, preload and rating not selected."
+    },
+    {
+      "part_id": "DA01-L-J1_SHOULDER_OUTPUT_FLANGE",
+      "type": "output flange envelope",
+      "geometry": "concept solid",
+      "material": "TBD_OWNER",
+      "manufacturing": "NOT_DEFINED",
+      "note": "Four-hole visual pattern only; bolt circle, thread, edge distance and fastener are TBD."
+    },
+    {
+      "part_id": "DA01-L-J1_SHOULDER_OUTPUT_SHAFT",
+      "type": "output shaft envelope",
+      "geometry": "concept solid",
+      "material": "TBD_OWNER",
+      "manufacturing": "NOT_DEFINED",
+      "note": "Scaled shaft placeholder; spline/key, fit, material and allowable torque TBD."
+    },
+    {
+      "part_id": "DA01-L-A1_UPPER_ARM",
+      "type": "link / simplified round envelope",
+      "geometry": "concept solid",
+      "material": "TBD_OWNER",
+      "manufacturing": "NOT_DEFINED",
+      "note": "Cross-section is a placeholder; no material or strength claim."
+    },
+    {
+      "part_id": "DA01-L-J2_ELBOW_KEEP_OUT_ENVELOPE",
+      "type": "joint keep-out / envelope",
+      "geometry": "concept solid",
+      "material": "TBD_OWNER",
+      "manufacturing": "NOT_DEFINED",
+      "note": "Overall joint envelope only; exact actuator product not selected. Reference volume for packaging review, not a physical component."
+    },
+    {
+      "part_id": "DA01-L-J2_ELBOW_MOTOR_GEARCASE",
+      "type": "motor/gearbox case envelope",
+      "geometry": "concept solid",
+      "material": "TBD_OWNER",
+      "manufacturing": "NOT_DEFINED",
+      "note": "Scaled visual shell; product housing, thermal limits and mounting are TBD."
+    },
+    {
+      "part_id": "DA01-L-J2_ELBOW_BEARING_CARTRIDGE",
+      "type": "bearing cartridge envelope",
+      "geometry": "concept solid",
+      "material": "TBD_OWNER",
+      "manufacturing": "NOT_DEFINED",
+      "note": "Annular placeholder; bearing type, fit, preload and rating not selected."
+    },
+    {
+      "part_id": "DA01-L-J2_ELBOW_OUTPUT_FLANGE",
+      "type": "output flange envelope",
+      "geometry": "concept solid",
+      "material": "TBD_OWNER",
+      "manufacturing": "NOT_DEFINED",
+      "note": "Four-hole visual pattern only; bolt circle, thread, edge distance and fastener are TBD."
+    },
+    {
+      "part_id": "DA01-L-J2_ELBOW_OUTPUT_SHAFT",
+      "type": "output shaft envelope",
+      "geometry": "concept solid",
+      "material": "TBD_OWNER",
+      "manufacturing": "NOT_DEFINED",
+      "note": "Scaled shaft placeholder; spline/key, fit, material and allowable torque TBD."
+    },
+    {
+      "part_id": "DA01-L-A2_FOREARM",
+      "type": "link / simplified round envelope",
+      "geometry": "concept solid",
+      "material": "TBD_OWNER",
+      "manufacturing": "NOT_DEFINED",
+      "note": "Cross-section is a placeholder; no material or strength claim."
+    },
+    {
+      "part_id": "DA01-L-J3_WRIST_KEEP_OUT_ENVELOPE",
+      "type": "joint keep-out / envelope",
+      "geometry": "concept solid",
+      "material": "TBD_OWNER",
+      "manufacturing": "NOT_DEFINED",
+      "note": "Overall joint envelope only; exact actuator product not selected. Reference volume for packaging review, not a physical component."
+    },
+    {
+      "part_id": "DA01-L-J3_WRIST_MOTOR_GEARCASE",
+      "type": "motor/gearbox case envelope",
+      "geometry": "concept solid",
+      "material": "TBD_OWNER",
+      "manufacturing": "NOT_DEFINED",
+      "note": "Scaled visual shell; product housing, thermal limits and mounting are TBD."
+    },
+    {
+      "part_id": "DA01-L-J3_WRIST_BEARING_CARTRIDGE",
+      "type": "bearing cartridge envelope",
+      "geometry": "concept solid",
+      "material": "TBD_OWNER",
+      "manufacturing": "NOT_DEFINED",
+      "note": "Annular placeholder; bearing type, fit, preload and rating not selected."
+    },
+    {
+      "part_id": "DA01-L-J3_WRIST_OUTPUT_FLANGE",
+      "type": "output flange envelope",
+      "geometry": "concept solid",
+      "material": "TBD_OWNER",
+      "manufacturing": "NOT_DEFINED",
+      "note": "Four-hole visual pattern only; bolt circle, thread, edge distance and fastener are TBD."
+    },
+    {
+      "part_id": "DA01-L-J3_WRIST_OUTPUT_SHAFT",
+      "type": "output shaft envelope",
+      "geometry": "concept solid",
+      "material": "TBD_OWNER",
+      "manufacturing": "NOT_DEFINED",
+      "note": "Scaled shaft placeholder; spline/key, fit, material and allowable torque TBD."
+    },
+    {
+      "part_id": "DA01-L-TOOL_FLANGE",
+      "type": "tool flange",
+      "geometry": "concept solid",
+      "material": "TBD_OWNER",
+      "manufacturing": "NOT_DEFINED",
+      "note": "Placeholder; gripper interface unresolved."
+    },
+    {
+      "part_id": "DA01-L-OPTIONAL_GRIPPER",
+      "type": "optional end-effector",
+      "geometry": "concept solid",
+      "material": "TBD_OWNER",
+      "manufacturing": "NOT_DEFINED",
+      "note": "Optional illustrative volume; reach datum at 350 mm from shoulder is the tool tip; gripper body not an approved part."
+    },
+    {
+      "part_id": "DA01-R-J1_SHOULDER_KEEP_OUT_ENVELOPE",
+      "type": "joint keep-out / envelope",
+      "geometry": "concept solid",
+      "material": "TBD_OWNER",
+      "manufacturing": "NOT_DEFINED",
+      "note": "Overall joint envelope only; exact actuator product not selected. Reference volume for packaging review, not a physical component."
+    },
+    {
+      "part_id": "DA01-R-J1_SHOULDER_MOTOR_GEARCASE",
+      "type": "motor/gearbox case envelope",
+      "geometry": "concept solid",
+      "material": "TBD_OWNER",
+      "manufacturing": "NOT_DEFINED",
+      "note": "Scaled visual shell; product housing, thermal limits and mounting are TBD."
+    },
+    {
+      "part_id": "DA01-R-J1_SHOULDER_BEARING_CARTRIDGE",
+      "type": "bearing cartridge envelope",
+      "geometry": "concept solid",
+      "material": "TBD_OWNER",
+      "manufacturing": "NOT_DEFINED",
+      "note": "Annular placeholder; bearing type, fit, preload and rating not selected."
+    },
+    {
+      "part_id": "DA01-R-J1_SHOULDER_OUTPUT_FLANGE",
+      "type": "output flange envelope",
+      "geometry": "concept solid",
+      "material": "TBD_OWNER",
+      "manufacturing": "NOT_DEFINED",
+      "note": "Four-hole visual pattern only; bolt circle, thread, edge distance and fastener are TBD."
+    },
+    {
+      "part_id": "DA01-R-J1_SHOULDER_OUTPUT_SHAFT",
+      "type": "output shaft envelope",
+      "geometry": "concept solid",
+      "material": "TBD_OWNER",
+      "manufacturing": "NOT_DEFINED",
+      "note": "Scaled shaft placeholder; spline/key, fit, material and allowable torque TBD."
+    },
+    {
+      "part_id": "DA01-R-A1_UPPER_ARM",
+      "type": "link / simplified round envelope",
+      "geometry": "concept solid",
+      "material": "TBD_OWNER",
+      "manufacturing": "NOT_DEFINED",
+      "note": "Cross-section is a placeholder; no material or strength claim."
+    },
+    {
+      "part_id": "DA01-R-J2_ELBOW_KEEP_OUT_ENVELOPE",
+      "type": "joint keep-out / envelope",
+      "geometry": "concept solid",
+      "material": "TBD_OWNER",
+      "manufacturing": "NOT_DEFINED",
+      "note": "Overall joint envelope only; exact actuator product not selected. Reference volume for packaging review, not a physical component."
+    },
+    {
+      "part_id": "DA01-R-J2_ELBOW_MOTOR_GEARCASE",
+      "type": "motor/gearbox case envelope",
+      "geometry": "concept solid",
+      "material": "TBD_OWNER",
+      "manufacturing": "NOT_DEFINED",
+      "note": "Scaled visual shell; product housing, thermal limits and mounting are TBD."
+    },
+    {
+      "part_id": "DA01-R-J2_ELBOW_BEARING_CARTRIDGE",
+      "type": "bearing cartridge envelope",
+      "geometry": "concept solid",
+      "material": "TBD_OWNER",
+      "manufacturing": "NOT_DEFINED",
+      "note": "Annular placeholder; bearing type, fit, preload and rating not selected."
+    },
+    {
+      "part_id": "DA01-R-J2_ELBOW_OUTPUT_FLANGE",
+      "type": "output flange envelope",
+      "geometry": "concept solid",
+      "material": "TBD_OWNER",
+      "manufacturing": "NOT_DEFINED",
+      "note": "Four-hole visual pattern only; bolt circle, thread, edge distance and fastener are TBD."
+    },
+    {
+      "part_id": "DA01-R-J2_ELBOW_OUTPUT_SHAFT",
+      "type": "output shaft envelope",
+      "geometry": "concept solid",
+      "material": "TBD_OWNER",
+      "manufacturing": "NOT_DEFINED",
+      "note": "Scaled shaft placeholder; spline/key, fit, material and allowable torque TBD."
+    },
+    {
+      "part_id": "DA01-R-A2_FOREARM",
+      "type": "link / simplified round envelope",
+      "geometry": "concept solid",
+      "material": "TBD_OWNER",
+      "manufacturing": "NOT_DEFINED",
+      "note": "Cross-section is a placeholder; no material or strength claim."
+    },
+    {
+      "part_id": "DA01-R-J3_WRIST_KEEP_OUT_ENVELOPE",
+      "type": "joint keep-out / envelope",
+      "geometry": "concept solid",
+      "material": "TBD_OWNER",
+      "manufacturing": "NOT_DEFINED",
+      "note": "Overall joint envelope only; exact actuator product not selected. Reference volume for packaging review, not a physical component."
+    },
+    {
+      "part_id": "DA01-R-J3_WRIST_MOTOR_GEARCASE",
+      "type": "motor/gearbox case envelope",
+      "geometry": "concept solid",
+      "material": "TBD_OWNER",
+      "manufacturing": "NOT_DEFINED",
+      "note": "Scaled visual shell; product housing, thermal limits and mounting are TBD."
+    },
+    {
+      "part_id": "DA01-R-J3_WRIST_BEARING_CARTRIDGE",
+      "type": "bearing cartridge envelope",
+      "geometry": "concept solid",
+      "material": "TBD_OWNER",
+      "manufacturing": "NOT_DEFINED",
+      "note": "Annular placeholder; bearing type, fit, preload and rating not selected."
+    },
+    {
+      "part_id": "DA01-R-J3_WRIST_OUTPUT_FLANGE",
+      "type": "output flange envelope",
+      "geometry": "concept solid",
+      "material": "TBD_OWNER",
+      "manufacturing": "NOT_DEFINED",
+      "note": "Four-hole visual pattern only; bolt circle, thread, edge distance and fastener are TBD."
+    },
+    {
+      "part_id": "DA01-R-J3_WRIST_OUTPUT_SHAFT",
+      "type": "output shaft envelope",
+      "geometry": "concept solid",
+      "material": "TBD_OWNER",
+      "manufacturing": "NOT_DEFINED",
+      "note": "Scaled shaft placeholder; spline/key, fit, material and allowable torque TBD."
+    },
+    {
+      "part_id": "DA01-R-TOOL_FLANGE",
+      "type": "tool flange",
+      "geometry": "concept solid",
+      "material": "TBD_OWNER",
+      "manufacturing": "NOT_DEFINED",
+      "note": "Placeholder; gripper interface unresolved."
+    },
+    {
+      "part_id": "DA01-R-OPTIONAL_GRIPPER",
+      "type": "optional end-effector",
+      "geometry": "concept solid",
+      "material": "TBD_OWNER",
+      "manufacturing": "NOT_DEFINED",
+      "note": "Optional illustrative volume; reach datum at 350 mm from shoulder is the tool tip; gripper body not an approved part."
+    },
+    {
+      "part_id": "DA01-OPTIONAL-MAST",
+      "type": "optional mast",
+      "geometry": "concept solid",
+      "material": "TBD_OWNER",
+      "manufacturing": "NOT_DEFINED",
+      "note": "Optional, artwork-level configuration."
+    },
+    {
+      "part_id": "DA01-OPTIONAL-CAMERA",
+      "type": "optional camera",
+      "geometry": "concept solid",
+      "material": "TBD_OWNER",
+      "manufacturing": "NOT_DEFINED",
+      "note": "Placeholder sensor envelope; top at 400 mm; no model selected."
+    }
+  ],
+  "generated_step_envelope_mm": {
+    "X_forward": 300.0,
+    "Y_left": 910.0,
+    "Z_up": 400.0
+  },
+  "envelope_source": "Measured by importing the exported STEP assembly in CadQuery; static union bounding box, not a drawing dimension or verified target.",
+  "scope_exclusions": [
+    "No moving mates or kinematic solver",
+    "No selected actuator/gearbox/bearing/shaft product geometry",
+    "No material assignment or validated mass properties",
+    "No manufacturing tolerances, fasteners or detailed mounting patterns",
+    "No collision/swept-volume or cable-sweep proof",
+    "No structural FEA, fatigue, thermal, EMC or physical test evidence"
+  ],
+  "part_count": 44
+}

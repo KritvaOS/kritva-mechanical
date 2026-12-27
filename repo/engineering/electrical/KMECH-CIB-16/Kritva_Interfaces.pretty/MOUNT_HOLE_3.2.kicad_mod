@@ -1,0 +1,1 @@
+(footprint "MOUNT_HOLE_3.2" (version 20240108) (generator "pcbnew") (layer "F.Cu") (attr board_only exclude_from_pos_files exclude_from_bom) (fp_circle (center 0 0) (end 2.1 0) (stroke (width 0.12) (type default)) (fill none) (layer "F.SilkS")) (pad "1" np_thru_hole circle (at 0 0) (size 3.2 3.2) (drill 3.2) (layers "*.Cu" "*.Mask")))

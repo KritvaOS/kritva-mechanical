@@ -1,0 +1,11 @@
+block_id,from,to,nominal_rail,max_continuous_current_A,peak_current_A,source_revision,protection,status,design_note
+PWR-01,Battery pack,BMS,24V concept direction,,,,battery/BMS owner design,TBD,"Chemistry, series count, min/max voltage, capacity and discharge ratings unknown."
+PWR-02,BMS,Main disconnect,24V concept direction,,,,main fuse + disconnect rating TBD,TBD,Disconnect/fuse coordination requires pack fault and load data.
+PWR-03,Main disconnect,External fused distribution,24V concept direction,,,,per-branch fusing TBD,TBD,Motor-driver power must not pass through CIB-16 PCB.
+PWR-04,External fused distribution,Motor driver modules,24V concept direction,,,,per-driver fuse; exact rating TBD,TBD,Each branch sized from selected driver and actuator datasheets.
+PWR-05,Motor driver modules,Actuator channels,driver-specific,,,,driver protections,TBD,Voltage/current/regen/thermal limits are driver-specific.
+PWR-06,24V source or external converter,12V auxiliary rail,12V concept direction,,,,converter and output protection TBD,TBD,The 12V rail appears in concept artwork; loads and regulator source are absent.
+PWR-07,24V source or external converter,5V logic rail,5V concept direction,,,,converter and branch protection TBD,TBD,CIB-16 accepts an external 5V logic supply; no converter is fitted.
+PWR-08,5V logic rail,CIB-16 + driver logic,5V nominal,,,,source current-limit TBD,TBD,CIB-16 only carries the low-voltage command/logic reference and return.
+PWR-09,12V auxiliary rail,Sensors / auxiliaries,12V concept direction,,,,branch fuse/current limit TBD,TBD,Do not connect until sensor voltage and inrush requirements are confirmed.
+PWR-10,External safety system,Driver STO / power stage enable,TBD,,,,safety-system owner,TBD,E-stop/STO architecture must be designed and validated separately; CIB-16 monitor connector is not a safety circuit.
