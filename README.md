@@ -14,9 +14,9 @@
 | Security Owner | Dinesh (program Security Owner, kritva-program D-032); hardware safety gates apply, see section 13 |
 | Architecture | Not yet defined |
 | Milestones | [planning/MILESTONE.md](planning/MILESTONE.md) (PROPOSED, working planning baseline) |
-| Tasks | [planning/TASKS.md](planning/TASKS.md) (PROPOSED, `ROB-MECH` prefix unregistered) |
+| Tasks | [planning/TASKS.md](planning/TASKS.md) (PROPOSED; `ROB-MECH` prefix registered as planning only by kritva-program D-249) |
 | Acceptance Criteria | [planning/ACCEPTANCE_CRITERIA.md](planning/ACCEPTANCE_CRITERIA.md) (PROPOSED, version 0.1.0) |
-| Status Reporting | Generator drafted, no report committed yet (see section 10); workstream not registered in kritva-program |
+| Status Reporting | Generator drafted, no report committed yet (see section 10); workstream `ROB_MECH` registered in kritva-program (D-249), status source not registered |
 | License | [LICENSE](LICENSE) (Apache License 2.0) |
 
 **Current state in one line:** this repository contains planning documents only. No CAD, drawing, BOM, calculation, fixture, firmware or physical hardware exists here, and nothing in it authorises procurement, fabrication, assembly or physical testing.
@@ -50,7 +50,7 @@ kritva-mechanical  <--- interface contracts --->  kritva-actuator (parent)
                                                     '- kritva-actuator-embedded     (electronics, firmware)
 ```
 
-This repository consumes actuator geometry, mass, load and operating-limit data from the actuator repositories and produces the robot-side mounting and structure that carries them. It reports implementation facts to [kritva-program](https://github.com/KritvaOS/kritva-program), which decides what counts as accepted progress. In kritva-program the relevant workstream is `MECHANICAL` (currently with no repository registered and `hold: true`); the five actuator workstreams `ACT_INT`, `ACT_EMB`, `ACT_S`, `ACT_M` and `ACT_L` roll up to it or to related workstreams.
+This repository consumes actuator geometry, mass, load and operating-limit data from the actuator repositories and produces the robot-side mounting and structure that carries them. It reports implementation facts to [kritva-program](https://github.com/KritvaOS/kritva-program), which decides what counts as accepted progress. In kritva-program this repository is registered as the execution workstream `ROB_MECH` (code `MECH`, task prefix `ROB-MECH`), which rolls up to `MECHANICAL` (decision D-249, 2026-12-29; planning only, not baselined). The five actuator workstreams `ACT_INT`, `ACT_EMB`, `ACT_S`, `ACT_M` and `ACT_L` roll up to `MECHANICAL` or to related workstreams.
 
 Naming used in this repository, kept apart on purpose:
 
@@ -61,7 +61,7 @@ Naming used in this repository, kept apart on purpose:
 | ROB-A0, ROB-A1 and so on | this repository (PROPOSED) | Robot hardware baselines: a named, frozen robot configuration. |
 | ROB-M0 to ROB-M5 | this repository (PROPOSED) | Robot mechanical milestones, accepted as working planning baselines and adjustable as work proceeds. |
 
-The `ROB-` namespace is PROPOSED. It needs registration with kritva-program before any task using it can earn program credit.
+The task prefix `ROB-MECH` is registered with kritva-program (D-249). Registration earns no credit: that needs an approved baseline entry. The milestone and hardware-baseline names above stay local and PROPOSED, because D-249 does not name them.
 
 ## 3. Architecture
 
@@ -77,7 +77,7 @@ Not yet defined. No robot-level architecture document exists. The first architec
 | [planning/ACCEPTANCE_CRITERIA.md](planning/ACCEPTANCE_CRITERIA.md) | AUTHORITATIVE for acceptance criteria (role); status: PROPOSED | What measurable evidence makes a task or milestone acceptable |
 | [verification/SANITY_PLAN.md](verification/SANITY_PLAN.md) | AUTHORITATIVE for fast checks (role); status: PROPOSED, nothing implemented | Which fast checks run on every pull request |
 | [verification/REGRESSION_PLAN.md](verification/REGRESSION_PLAN.md) | AUTHORITATIVE for regression checks (role); status: PROPOSED, nothing implemented | Which checks protect accepted designs from regressions |
-| [planning/REGISTRATION_PROPOSAL.md](planning/REGISTRATION_PROPOSAL.md) | PROPOSAL; status: PROPOSED, owner decision pending | How this repository would be registered in kritva-program |
+| [planning/REGISTRATION_PROPOSAL.md](planning/REGISTRATION_PROPOSAL.md) | RECORD; status: REGISTERED, planning only (kritva-program D-249) | How this repository was proposed for and registered in kritva-program |
 | [planning/REVIEW_CHECKLIST.md](planning/REVIEW_CHECKLIST.md) | AUTHORITATIVE for review (role); status: PROPOSED | What a reviewer checks before approving |
 | [planning/GIT_COMMIT_STEP.md](planning/GIT_COMMIT_STEP.md) | AUTHORITATIVE for branch and commit sequence once adopted; status: PROPOSED | The branch, commit and pull request sequence |
 | [planning/CHANGELOG.md](planning/CHANGELOG.md) | EVIDENCE, append only; status: PROPOSED | How the plan itself has changed and why |
@@ -160,7 +160,7 @@ Working practice today: edit Markdown on a branch, run the README check above an
 
 | Dependency | Direction | Kind | Contract | State |
 |---|---|---|---|---|
-| `kritva-program` | upstream | governance | Status schema 2.0, task IDs, baseline, gates, commit standard | ESTABLISHED for the program; this repository is not yet registered, so UNVERIFIED here |
+| `kritva-program` | upstream | governance | Status schema 2.0, task IDs, baseline, gates, commit standard | ESTABLISHED for the program; this repository is registered (D-249), but its status source is not, so its progress is UNVERIFIED |
 | `kritva-actuator` | upstream | design | Actuator mounting interface, dimensions, loads, mass properties, operating limits | PLANNED (no robot-side interface document exists) |
 | `kritva-actuator-s`, `-m`, `-l` | upstream | design | Variant geometry, sizing results and mounting datums | PLANNED; sizing inputs in those repositories are reported by an external audit as still preliminary (not verified here) |
 | `kritva-actuator-embedded` | upstream | design | Controller and board envelope, connectors, wiring routes | PLANNED |
@@ -179,7 +179,7 @@ Accepting a milestone for planning does not mean its tasks are done, its evidenc
 
 ## 9. Tasks and Acceptance Criteria
 
-Tasks live in a single canonical register, [planning/TASKS.md](planning/TASKS.md), with one stable ID each (`ROB-MECH-001` to `ROB-MECH-052` are drafted). The proposed ID family is `ROB-MECH-NNN`, which needs approval and registration in kritva-program before it earns credit. Existing actuator task IDs (`ACT-INT`, `ACT-EMB`, `ACT-S`, `ACT-M`, `ACT-L`) are preserved and are not renumbered or reused here.
+Tasks live in a single canonical register, [planning/TASKS.md](planning/TASKS.md), with one stable ID each (`ROB-MECH-001` to `ROB-MECH-054` are drafted; 053 and 054 are PLANNING_ONLY and not started). The ID family `ROB-MECH-NNN` is registered in kritva-program (D-249). A task earns credit only through an approved baseline entry, and none exists. Existing actuator task IDs (`ACT-INT`, `ACT-EMB`, `ACT-S`, `ACT-M`, `ACT-L`) are preserved and are not renumbered or reused here.
 
 Acceptance criteria live in [planning/ACCEPTANCE_CRITERIA.md](planning/ACCEPTANCE_CRITERIA.md), written to the program template. Work is not accepted because a file exists, a commit was made, a pull request merged or a local test passed. A task is done only when it meets the program definition of done: stable ID, testable criteria, merged through the required review, required checks passed on the exact closing commit, reviews recorded against that commit, documentation updated and evidence pointing at immutable references.
 
@@ -192,7 +192,7 @@ Four things are kept apart and never merged into one flag or percentage:
 - **Acceptance:** decided by the program's acceptance authority, not by this repository's report.
 - **Release readiness:** the result of the applicable gates.
 
-Mechanism: `status/status.json` (schema 2.0) is generated by `scripts/status/gen_status.py` from the task register at a Git commit, validated against the vendored program schema, and checked by the unit tests in CI once the file is committed. It would then be registered as a source in kritva-program and consolidated there. Today the generator exists but no report is committed, the workstream ID `ROB_MECH` in the generator is only proposed, the repository is not registered, and the `MECHANICAL` workstream in kritva-program has no repository. Until registered, this repository's progress is UNVERIFIED in the program view, which is the accurate state.
+Mechanism: `status/status.json` (schema 2.0) is generated by `scripts/status/gen_status.py` from the task register at a Git commit, validated against the vendored program schema, and checked by the unit tests in CI once the file is committed. It would then be registered as a source in kritva-program and consolidated there. Today the generator exists but no report is committed. The repository and its workstream ID `ROB_MECH` are registered (D-249), but no status source is. Until one is registered, this repository's progress is UNVERIFIED in the program view, which is the accurate state.
 
 This repository sends facts only. It never claims program approval or credit, never edits the program baseline or task weights, and does not add hardware-version or phase fields to the status file unless the approved schema allows them. Progress percentages and task counts are not written in this README; see the program's generated status view.
 
@@ -251,8 +251,8 @@ Open-gate summary (a summary of what this repository must respect, not the gate 
 
 | Gate | Controls | Authority and status | Evidence needed to close | Prohibited while open |
 |---|---|---|---|---|
-| Mechanical HOLD (D-003) | Mechanical CAD, actuators, BOM, quotes, procurement, fabrication, prototype, design freeze | kritva-program decision, Accepted. Lifted by D-052 only for `ACT_S`, `ACT_M`, `ACT_L`, `ACT_EMB`, `ACT_INT`; the `MECHANICAL` workstream still carries `hold: true` | An owner decision reopening robot mechanical work | CAD, BOM, quotes, procurement, fabrication, assembly and prototype work for the robot scope |
-| P6 LAB & ROBOT entry | Entry to the lab and robot phase | kritva-program gate register; requires an explicit decision reopening mechanical work | The reopening decision and the P6 criteria, still pending | Treating any planning acceptance as entry to P6 |
+| Mechanical HOLD (D-003) | Mechanical CAD, actuators, BOM, quotes, procurement, fabrication, prototype, design freeze | kritva-program decision, Accepted. Lifted by D-052 for the actuator workstreams, by D-244 for the Rev6 digital scope, and by D-249 (2026-12-29) for digital and analytical engineering under `MECHANICAL` (`hold: false`). Every other restriction stays in force | A separate written approval and qualified review for each remaining activity | Quotes, procurement, spending, manufacturing drawings or release, fabrication, PCB manufacture, prototype, assembly, installation, hardware connection, energization, physical or loaded testing, deployment and design freeze. Digital work still needs a registered task that is not BLOCKED and that the owner has cleared to start |
+| P6 LAB & ROBOT entry | Entry to the lab and robot phase | kritva-program gate register; V2-M6 stays on HOLD and D-249 does not meet its reopening condition | The reopening decision and the P6 criteria, still pending | Treating any planning acceptance as entry to P6 |
 | Actuator release gates (A, B, C) | Actuator design release, bench validation, safety and release acceptance | Owned by `kritva-actuator`; state not verified here (an external audit reports none passed) | Per the actuator repository's own records | Using actuator results as robot-level evidence |
 
 Lifting a hold or passing one gate does not approve a design, waive another gate or authorise physical operation. Closing a child-repository input does not close a parent gate. Planning-document work in this repository is not CAD, BOM, procurement, fabrication or prototype work, and is treated as permitted under the hold; if the owner reads the hold differently, this section is corrected.
