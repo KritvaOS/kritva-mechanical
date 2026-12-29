@@ -1,0 +1,9 @@
+# host: Linux x86_64; Ubuntu 24.04.5 LTS
+# cwd: <WORK>
+# cmd: <WORK>/venv/bin/python -c import cadquery,OCP,sys;print(sys.version);print('cadquery',cadquery.__version__);print('OCP',getattr(OCP,'__version__','?'))
+# start: 2026-12-28T16:45:45Z
+3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]
+cadquery 2.8.0
+OCP 7.9.3.1
+# end: 2026-12-28T16:45:48Z
+# exit: 0

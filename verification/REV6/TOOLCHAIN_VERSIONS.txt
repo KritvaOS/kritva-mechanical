@@ -1,0 +1,49 @@
+Rev6 validation toolchain
+Assessed commit: bbdd5d5a00cecaea3620e51b7b7da0957f25029d (KritvaOS/kritva-mechanical, PR 95)
+Date of runs: 28 December 2026 (UTC timestamps in each log)
+
+Published version, 29 December 2026: logs 01, 02, 04, 05, 07, 08a and 08 (tool installation and
+build) are not in this folder. They are in the original archive. See REDACTIONS.md.
+
+SYSTEM
+Ubuntu 24.04.5 LTS, Linux x86_64, 4 CPUs, cloud container
+Python 3.13.18 (checks) and 3.13.18 (scripts that need no packages)
+git 2.43.0
+
+PINNED TOOLS
+CadQuery 2.8.0         as pinned. Source: PyPI, isolated environment. Logs 02, 03.
+                       OCP (OpenCascade bindings) 7.9.3.1
+KiCad 10.0.9 stable    as pinned, but BUILT FROM SOURCE (deviation 1). Logs 07, 08a, 08, 09.
+                       Source: https://github.com/KiCad/kicad-source-mirror, tag 10.0.9
+                       Commit dbb37d93a26b6d60541c95be4c5ef2bf992c1ab3
+                       Built with GCC 13.3.0, OpenCascade 7.6.3, wxWidgets 3.2.4
+FreeCAD 26.3.0         as pinned. Source: conda-forge, isolated environment. Logs 05, 06.
+                       Build 26.3.0R20261203, OpenCascade 8.0.2
+
+SUPPORTING PACKAGES
+cadquery==2.8.0 cadquery-ocp==7.9.3.1.1 cadquery-ocp-proxy==7.9.3.1.1 casadi==3.8.2 ezdxf==1.4.5 nlopt==2.11.0 numpy==2.5.5 scipy==1.18.1 shapely==2.2.0 vtk==9.6.2 
+shapely is used only by board_check.py. It was not in the pinned list.
+
+DEVIATIONS
+1. KiCad was built from the official source. The KiCad package archive and the container
+   registries were blocked by this environment's network settings. Only kicad-cli and the board
+   module were built, with -O1. As a control, the build ran DRC on KiCad's own ecc83 demo board
+   and found no shorts or unconnected items (log 30). An official package should confirm the result.
+   Log 08a is the first part of the build. It was stopped on purpose to drop the schematic
+   module, which isn't needed without a schematic, so it has no exit code. Log 08 finished with exit 0.
+2. matplotlib and numpy are listed in requirements.txt without exact versions. They came in as
+   CadQuery dependencies. matplotlib was not used.
+3. The CAD rebuild was not run, because program decision D-003 bars generating Kritva CAD.
+   CadQuery was used only to import and measure the submitted STEP files.
+
+4. KiCad's build libraries came from the Ubuntu 24.04 archive (apt). That install and the source
+   download were run by hand and have no log here.
+5. Log 15 is a second run. The first run counted flange-hole faces instead of holes, so the script
+   was corrected. No design conclusion changed.
+
+EXIT CODES
+Every command, exit code and finish time is in logs/COMMAND_INDEX.txt.
+Exit 5 from kicad-cli DRC means that violations exist. Exit 2 from the power-budget tool means
+that inputs are missing. Both are expected results, not tool failures.
+KiCad prints "schema file ... api.v1.schema.json not found" at start-up because it runs from the
+build folder. The file is for KiCad's remote-control interface and plays no part in DRC.

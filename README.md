@@ -19,7 +19,7 @@
 | Status Reporting | Generator drafted, no report committed yet (see section 10); workstream not registered in kritva-program |
 | License | [LICENSE](LICENSE) (Apache License 2.0) |
 
-**Current state in one line:** this repository contains planning documents only. No CAD, drawing, BOM, calculation, fixture, firmware or physical hardware exists here, and nothing in it authorises procurement, fabrication, assembly or physical testing.
+**Current state in one line:** this repository contains planning documents and a preliminary, unvalidated Rev6 digital design package (four concept assemblies and the KMECH-CIB-16 board, allowed by program decision D-244). No released drawing, product BOM, fixture, firmware or physical hardware exists here, and nothing in it authorises procurement, fabrication, assembly or physical testing.
 
 ## 1. Purpose and Scope
 
@@ -104,7 +104,7 @@ The files named in the first four rows exist today (the planning and verificatio
 | [planning/](planning/) | Milestones, task register, acceptance criteria, review checklist, commit procedure, changelog. Layout follows the ChatGPT planning session; the program standard places `ACCEPTANCE_CRITERIA.md` at the repository root, a deviation the owner chose on 2026-10-28 and recorded in the changelog | MIXED; IMPLEMENTED as drafts (PROPOSED) | Yes |
 | [verification/](verification/) | Sanity plan and regression plan (plans only; no check is implemented). Later test procedures | MIXED; plans IMPLEMENTED as drafts (PROPOSED), checks NOT YET IMPLEMENTED | Yes |
 | [reviews/](reviews/) | Recorded external and independent reviews with finding dispositions | EVIDENCE; IMPLEMENTED (one advisory review recorded) | Append only |
-| [feasibility/](feasibility/) | Paper-only feasibility study: study plan, intern assignments, design guidelines, evaluation criteria, registers, templates, 12 concept READMEs (artwork-based, v0.3.0) and checkpoint review records. No CAD, BOM, quote or procurement | MIXED; IMPLEMENTED as drafts (PROPOSED), assessments NOT YET STARTED | Yes (interns edit only their concept folders) |
+| [feasibility/](feasibility/) | Paper-only feasibility study: study plan, intern assignments, design guidelines, evaluation criteria, registers, templates, 12 concept READMEs (artwork-based, v0.3.0) and checkpoint review records. Rev6 preliminary CAD for DA-01, DA-04, QR-02 and QR-04 only (D-244); no product BOM, quote or procurement | MIXED; IMPLEMENTED as drafts (PROPOSED), assessments NOT YET STARTED | Yes (interns edit only their concept folders) |
 | `requirements/` | Robot-level mechanical requirements and load cases | AUTHORITATIVE once approved; NOT YET IMPLEMENTED | Yes |
 | `architecture/` | Frame, torso, limb and joint architecture, interface control | AUTHORITATIVE once approved; NOT YET IMPLEMENTED | Yes |
 | `cad/` | Native CAD sources and neutral exports | INPUT; NOT YET IMPLEMENTED, on hold (section 13) | Via CAD tool |
@@ -154,7 +154,7 @@ No toolchain beyond Git and Python 3 is defined. The only commands are the Makef
 
 The program's standard make targets are listed above and none is implemented. `scripts/gate.sh` exits with code 3 (`NOT_IMPLEMENTED`); GNU make itself reports any failed recipe as exit status 2 and prints `Error 3`, so run `sh scripts/gate.sh <target>` when the exact code 3 is needed. An unimplemented target is never reported as a pass.
 
-Working practice today: edit Markdown on a branch, run the README check above and `make test-tools`, and open a pull request. Do not commit CAD or binary design files until the hold in section 13 allows it and a storage and revision convention is approved.
+Working practice today: edit Markdown on a branch, run the README check above and `make test-tools`, and open a pull request. Except for the Rev6 scope of D-244, do not commit CAD or binary design files until the hold in section 13 allows it and a storage and revision convention is approved.
 
 ## 7. Dependencies and Interfaces
 

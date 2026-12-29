@@ -1,0 +1,8 @@
+# host: Linux x86_64; Ubuntu 24.04.5 LTS
+# cwd: <WORK>
+# cmd: timeout 250 venv/bin/python -I scripts/connectivity.py <CHECKOUT>/repo QR-02
+# start: 2026-12-28T16:51:01Z
+QR-02 physical solids 66 connected groups (gap <= 0.01 mm): 1
+  group 1 66 solids ['QR02-001_BODY', 'QR02-002_INTERNAL_TRAY', 'QR02-FL-J1_HAA_MOTOR_GEARCASE', '...', 'QR02-RR-FOOT_PAD', 'QR02-RR-HIP_COVER'] | nearest other group: None
+# end: 2026-12-28T16:51:06Z
+# exit: 0

@@ -1,0 +1,9 @@
+# host: Linux x86_64; Ubuntu 24.04.5 LTS
+# cwd: <WORK>
+# cmd: timeout 250 venv/bin/python -I scripts/connectivity.py <CHECKOUT>/repo QR-04
+# start: 2026-12-28T16:51:01Z
+QR-04 physical solids 63 connected groups (gap <= 0.01 mm): 2
+  group 1 62 solids ['QR04-001_BODY', 'QR04-002_INTERNAL_TRAY', 'QR04-FL-J1_HAA_MOTOR_GEARCASE', '...', 'QR04-RR-L2_SHANK', 'QR04-RR-FOOT_PAD'] | nearest other group: (4.5, 'QR04-001_BODY', 'QR04-OPTIONAL_SENSOR_POD')
+  group 2 1 solids ['QR04-OPTIONAL_SENSOR_POD'] | nearest other group: (4.5, 'QR04-OPTIONAL_SENSOR_POD', 'QR04-001_BODY')
+# end: 2026-12-28T16:51:09Z
+# exit: 0

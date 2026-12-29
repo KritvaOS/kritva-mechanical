@@ -1,0 +1,7 @@
+# host: Linux x86_64; Ubuntu 24.04.5 LTS
+# cwd: <TOOLS>
+# cmd: mm/bin/micromamba run -n fc freecadcmd --version
+# start: 2026-12-28T16:47:02Z
+FreeCAD 26.3.0 Revision: 20261203 (Git shallow)
+# end: 2026-12-28T16:47:02Z
+# exit: 0

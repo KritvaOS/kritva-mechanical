@@ -1,0 +1,52 @@
+# host: Linux x86_64; Ubuntu 24.04.5 LTS
+# cwd: <WORK>
+# cmd: python3 -I scripts/drc_compare.py logs/drc/CIB16_zones_refilled.json out/board_geometry.json
+# start: 2026-12-28T17:17:17Z
+kicad 10.0.9 ignored checks ['missing_courtyard', 'track_not_centered_on_via', 'tuning_profile_track_geometries', 'footprint_filters_mismatch', 'footprint_type_mismatch']
+net pairs in contact: KiCad 61 script 61 same pairs True same counts True | contacts KiCad 173 script 173
+net groups built from KiCad errors alone: [58, 2, 2, 2, 2] nets 66
+  largest has GND True +5V_LOGIC True
+  others [['CH01_DRV_EN', 'CH01_DRV_FAULT'], ['CH01_CMD_N', 'CH01_CMD_P'], ['CH09_DRV_EN', 'CH09_DRV_FAULT'], ['CH09_CMD_N', 'CH09_CMD_P']]
+-- hole_clearance 125 error | [('Hole clearance violation (board setup constraints hole clearance # mm; actual # mm)', 125)]
+     Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.0000 mm) [('Track [CH01_DRV_EN] on F.Cu, length 65.0000 mm', {'x': 15.0, 'y': 16.54}), ('PTH pad 4 [CH01_DRV_FAULT] of J3', {'x': 17.54, 'y': 16.54})]
+     Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.0000 mm) [('Track [CH02_CMD_P] on F.Cu, length 65.0000 mm', {'x': 15.0, 'y': 21.62}), ('PTH pad 2 [CH02_CMD_N] of J4', {'x': 17.54, 'y': 21.62})]
+-- lib_footprint_issues 3 warning | [("The current configuration does not include the footprint library 'TestPoint'", 3)]
+     The current configuration does not include the footprint library 'TestPoint' [('Footprint TP1', {'x': 125.0, 'y': 118.0})]
+     The current configuration does not include the footprint library 'TestPoint' [('Footprint TP2', {'x': 135.0, 'y': 118.0})]
+     The current configuration does not include the footprint library 'TestPoint' [('Footprint TP3', {'x': 145.0, 'y': 118.0})]
+-- lib_footprint_mismatch 25 warning | [("Footprint 'HDR_#x#_P#' does not match copy in library 'Kritva_Interfaces'", 21), ("Footprint 'MOUNT_HOLE_#' does not match copy in library 'Kritva_Interfaces'", 4)]
+     Footprint 'HDR_2x24_P2.54' does not match copy in library 'Kritva_Interfaces' [('Footprint J1', {'x': 80.0, 'y': 14.0})]
+     Footprint 'HDR_2x24_P2.54' does not match copy in library 'Kritva_Interfaces' [('Footprint J2', {'x': 115.0, 'y': 14.0})]
+-- shorting_items 125 error | [('Items shorting two nets (nets CH#_DRV_FAULT and CH#_DRV_EN)', 19), ('Items shorting two nets (nets CH#_CMD_N and CH#_CMD_P)', 19), ('Items shorting two nets (nets GND and +#V_LOGIC)', 19)]
+     Items shorting two nets (nets CH01_DRV_FAULT and CH01_DRV_EN) [('PTH pad 4 [CH01_DRV_FAULT] of J3', {'x': 17.54, 'y': 16.54}), ('Track [CH01_DRV_EN] on F.Cu, length 65.0000 mm', {'x': 15.0, 'y': 16.54})]
+     Items shorting two nets (nets CH02_CMD_P and CH02_CMD_N) [('Track [CH02_CMD_P] on F.Cu, length 65.0000 mm', {'x': 15.0, 'y': 21.62}), ('PTH pad 2 [CH02_CMD_N] of J4', {'x': 17.54, 'y': 21.62})]
+-- silk_edge_clearance 1 warning | [('Silkscreen clipped by board edge', 1)]
+     Silkscreen clipped by board edge [('Rectangle on Edge.Cuts', {'x': 0.0, 'y': 0.0}), ("PCB text 'Motor power is external. Do not use this PCB for actuator bus current.' on F.Silkscreen", {'x': 5.0, 'y': 148.0})]
+-- silk_over_copper 56 warning | [('Silkscreen clipped by solder mask', 56)]
+     Silkscreen clipped by solder mask [('Rectangle of J11 on F.Silkscreen', {'x': 178.0, 'y': 12.0}), ('PTH pad 1 [CH10_CMD_P] of J12', {'x': 180.0, 'y': 21.62})]
+     Silkscreen clipped by solder mask [('Rectangle of J11 on F.Silkscreen', {'x': 178.0, 'y': 12.0}), ('PTH pad 2 [CH10_CMD_N] of J12', {'x': 182.54, 'y': 21.62})]
+-- silk_overlap 14 warning | [('Silkscreen clearance', 14)]
+     Silkscreen clearance [('Rectangle of J12 on F.Silkscreen', {'x': 178.0, 'y': 19.62}), ('Rectangle of J11 on F.Silkscreen', {'x': 178.0, 'y': 12.0})]
+     Silkscreen clearance [('Rectangle of J12 on F.Silkscreen', {'x': 178.0, 'y': 19.62}), ('Rectangle of J13 on F.Silkscreen', {'x': 178.0, 'y': 27.24})]
+     Silkscreen clearance [('Rectangle of J13 on F.Silkscreen', {'x': 178.0, 'y': 27.24}), ('Rectangle of J14 on F.Silkscreen', {'x': 178.0, 'y': 34.86})]
+     Silkscreen clearance [('Rectangle of J14 on F.Silkscreen', {'x': 178.0, 'y': 34.86}), ('Rectangle of J15 on F.Silkscreen', {'x': 178.0, 'y': 42.48})]
+     Silkscreen clearance [('Rectangle of J16 on F.Silkscreen', {'x': 178.0, 'y': 50.1}), ('Rectangle of J15 on F.Silkscreen', {'x': 178.0, 'y': 42.48})]
+     Silkscreen clearance [('Rectangle of J17 on F.Silkscreen', {'x': 178.0, 'y': 57.72}), ('Rectangle of J16 on F.Silkscreen', {'x': 178.0, 'y': 50.1})]
+     Silkscreen clearance [('Rectangle of J17 on F.Silkscreen', {'x': 178.0, 'y': 57.72}), ('Rectangle of J18 on F.Silkscreen', {'x': 178.0, 'y': 65.34})]
+     Silkscreen clearance [('Rectangle of J3 on F.Silkscreen', {'x': 13.0, 'y': 12.0}), ('Rectangle of J4 on F.Silkscreen', {'x': 13.0, 'y': 19.62})]
+     Silkscreen clearance [('Rectangle of J4 on F.Silkscreen', {'x': 13.0, 'y': 19.62}), ('Rectangle of J5 on F.Silkscreen', {'x': 13.0, 'y': 27.24})]
+     Silkscreen clearance [('Rectangle of J6 on F.Silkscreen', {'x': 13.0, 'y': 34.86}), ('Rectangle of J7 on F.Silkscreen', {'x': 13.0, 'y': 42.48})]
+     Silkscreen clearance [('Rectangle of J6 on F.Silkscreen', {'x': 13.0, 'y': 34.86}), ('Rectangle of J5 on F.Silkscreen', {'x': 13.0, 'y': 27.24})]
+     Silkscreen clearance [('Rectangle of J8 on F.Silkscreen', {'x': 13.0, 'y': 50.1}), ('Rectangle of J7 on F.Silkscreen', {'x': 13.0, 'y': 42.48})]
+     Silkscreen clearance [('Rectangle of J8 on F.Silkscreen', {'x': 13.0, 'y': 50.1}), ('Rectangle of J9 on F.Silkscreen', {'x': 13.0, 'y': 57.72})]
+     Silkscreen clearance [('Rectangle of J10 on F.Silkscreen', {'x': 13.0, 'y': 65.34}), ('Rectangle of J9 on F.Silkscreen', {'x': 13.0, 'y': 57.72})]
+-- solder_mask_bridge 125 error | [('Front solder mask aperture bridges items with different nets', 96), ('Rear solder mask aperture bridges items with different nets', 29)]
+     Front solder mask aperture bridges items with different nets [('Track [CH01_CMD_P] on F.Cu, length 65.0000 mm', {'x': 15.0, 'y': 14.0}), ('PTH pad 2 [CH01_CMD_N] of J3', {'x': 17.54, 'y': 14.0})]
+     Front solder mask aperture bridges items with different nets [('Track [GND] on F.Cu, length 65.0000 mm', {'x': 117.54, 'y': 49.56}), ('PTH pad 5 [+5V_LOGIC] of J15', {'x': 180.0, 'y': 49.56})]
+-- tracks_crossing 48 error | [('Tracks crossing', 48)]
+     Tracks crossing [('Track [CH02_CMD_P] on F.Cu, length 65.0000 mm', {'x': 15.0, 'y': 21.62}), ('Track [CH02_CMD_N] on F.Cu, length 65.0000 mm', {'x': 17.54, 'y': 21.62})]
+     Tracks crossing [('Track [CH01_CMD_P] on F.Cu, length 65.0000 mm', {'x': 15.0, 'y': 14.0}), ('Track [CH01_CMD_N] on F.Cu, length 65.0000 mm', {'x': 17.54, 'y': 14.0})]
+unconnected 4
+Counter({('GND',): 2, ('+5V_LOGIC',): 1, ('ESTOP_MON',): 1})
+# end: 2026-12-28T17:17:17Z
+# exit: 0

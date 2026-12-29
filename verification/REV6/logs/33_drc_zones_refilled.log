@@ -1,0 +1,10 @@
+# host: Linux x86_64; Ubuntu 24.04.5 LTS
+# cwd: <WORK>
+# cmd: timeout 200 <TOOLS>/kicad-build/kicad/kicad-cli pcb drc --severity-all --all-track-errors --refill-zones --exit-code-violations --format json -o logs/drc/CIB16_zones_refilled.json scratch/board_refill/KMECH-CIB-16.kicad_pcb
+# start: 2026-12-28T17:17:01Z
+17:17:01: Error: schema file '<TOOLS>/kicad-build/schemas/api.v1.schema.json' not found
+Found 522 violations
+Found 4 unconnected items
+Saved DRC Report to logs/drc/CIB16_zones_refilled.json
+# end: 2026-12-28T17:17:02Z
+# exit: 5

@@ -1,5 +1,7 @@
 # DA-01 Rev6 Design Files
 
+> **Preliminary, unvalidated Rev6 baseline.** Not approved for fabrication or any physical activity. Open findings are in `verification/REV6/DEFECT_REGISTER.md`.
+
 This folder contains the parametric assembly and its supporting design records.
 
 ## Quick start

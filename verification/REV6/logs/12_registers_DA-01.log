@@ -1,0 +1,38 @@
+# host: Linux x86_64; Ubuntu 24.04.5 LTS
+# cwd: <WORK>
+# cmd: python3 -I scripts/registers_vs_step.py <CHECKOUT>/repo DA-01 out/DA-01.json
+# start: 2026-12-28T16:51:00Z
+DA-01 joints in register 6 joint modules in STEP 6
+  L_SHOULDER        CH01 origin [0.0, 105.0, 292.0] register axis [0.0, 0.0, 1.0] STEP output shaft [0.0, 0.0, 1.0] -> AGREE; label L/L position left; chain BASE->L_UPPER_ARM
+  L_ELBOW           CH02 origin [0.0, 255.0, 292.0] register axis [1.0, 0.0, 0.0] STEP output shaft [1.0, 0.0, 0.0] -> AGREE; label L/L position left; chain L_UPPER_ARM->L_FOREARM
+  L_WRIST           CH03 origin [0.0, 405.0, 292.0] register axis [1.0, 0.0, 0.0] STEP output shaft [-0.0, 1.0, 0.0] -> DIFFERENT AXIS; label L/L position left; chain L_FOREARM->L_TOOL
+  R_SHOULDER        CH04 origin [0.0, -105.0, 292.0] register axis [0.0, 0.0, 1.0] STEP output shaft [0.0, 0.0, 1.0] -> AGREE; label R/R position right; chain BASE->R_UPPER_ARM
+  R_ELBOW           CH05 origin [0.0, -255.0, 292.0] register axis [-1.0, 0.0, 0.0] STEP output shaft [1.0, 0.0, 0.0] -> OPPOSITE SIGN; label R/R position right; chain R_UPPER_ARM->R_FOREARM
+  R_WRIST           CH06 origin [0.0, -405.0, 292.0] register axis [-1.0, 0.0, 0.0] STEP output shaft [-0.0, 1.0, 0.0] -> DIFFERENT AXIS; label R/R position right; chain R_FOREARM->R_TOOL
+  modules without a register row: []
+  parents never defined as a child (excluding root): ['BASE']
+  channel map cols ['concept', 'cib_channel', 'function', 'status', 'driver_power_route', 'control_interface', 'logic_supply', 'source_revision']
+    ['DA-01', 'CH01', 'L_SHOULDER', 'BASELINE', 'external fused power distribution; not on CIB PCB', 'CMD_P/CMD_N + DRV_EN + DRV_FAULT (protocol/levels TBD)', '+5V_LOGIC/GND only; current rating TBD']
+    ['DA-01', 'CH02', 'L_ELBOW', 'BASELINE', 'external fused power distribution; not on CIB PCB', 'CMD_P/CMD_N + DRV_EN + DRV_FAULT (protocol/levels TBD)', '+5V_LOGIC/GND only; current rating TBD']
+    ['DA-01', 'CH03', 'L_WRIST', 'BASELINE', 'external fused power distribution; not on CIB PCB', 'CMD_P/CMD_N + DRV_EN + DRV_FAULT (protocol/levels TBD)', '+5V_LOGIC/GND only; current rating TBD']
+    ['DA-01', 'CH04', 'R_SHOULDER', 'BASELINE', 'external fused power distribution; not on CIB PCB', 'CMD_P/CMD_N + DRV_EN + DRV_FAULT (protocol/levels TBD)', '+5V_LOGIC/GND only; current rating TBD']
+    ['DA-01', 'CH05', 'R_ELBOW', 'BASELINE', 'external fused power distribution; not on CIB PCB', 'CMD_P/CMD_N + DRV_EN + DRV_FAULT (protocol/levels TBD)', '+5V_LOGIC/GND only; current rating TBD']
+    ['DA-01', 'CH06', 'R_WRIST', 'BASELINE', 'external fused power distribution; not on CIB PCB', 'CMD_P/CMD_N + DRV_EN + DRV_FAULT (protocol/levels TBD)', '+5V_LOGIC/GND only; current rating TBD']
+    ['DA-01', 'CH07', 'L_GRIPPER_OPTIONAL', 'OPTIONAL_NOT_BASELINE', 'external fused power distribution; not on CIB PCB', 'CMD_P/CMD_N + DRV_EN + DRV_FAULT (protocol/levels TBD)', '+5V_LOGIC/GND only; current rating TBD']
+    ['DA-01', 'CH08', 'R_GRIPPER_OPTIONAL', 'OPTIONAL_NOT_BASELINE', 'external fused power distribution; not on CIB PCB', 'CMD_P/CMD_N + DRV_EN + DRV_FAULT (protocol/levels TBD)', '+5V_LOGIC/GND only; current rating TBD']
+    ['DA-01', 'CH09', 'UNASSIGNED_SPARE', 'SPARE', 'external fused power distribution; not on CIB PCB', 'CMD_P/CMD_N + DRV_EN + DRV_FAULT (protocol/levels TBD)', '+5V_LOGIC/GND only; current rating TBD']
+    ['DA-01', 'CH10', 'UNASSIGNED_SPARE', 'SPARE', 'external fused power distribution; not on CIB PCB', 'CMD_P/CMD_N + DRV_EN + DRV_FAULT (protocol/levels TBD)', '+5V_LOGIC/GND only; current rating TBD']
+    ['DA-01', 'CH11', 'UNASSIGNED_SPARE', 'SPARE', 'external fused power distribution; not on CIB PCB', 'CMD_P/CMD_N + DRV_EN + DRV_FAULT (protocol/levels TBD)', '+5V_LOGIC/GND only; current rating TBD']
+    ['DA-01', 'CH12', 'UNASSIGNED_SPARE', 'SPARE', 'external fused power distribution; not on CIB PCB', 'CMD_P/CMD_N + DRV_EN + DRV_FAULT (protocol/levels TBD)', '+5V_LOGIC/GND only; current rating TBD']
+    ['DA-01', 'CH13', 'UNASSIGNED_SPARE', 'SPARE', 'external fused power distribution; not on CIB PCB', 'CMD_P/CMD_N + DRV_EN + DRV_FAULT (protocol/levels TBD)', '+5V_LOGIC/GND only; current rating TBD']
+    ['DA-01', 'CH14', 'UNASSIGNED_SPARE', 'SPARE', 'external fused power distribution; not on CIB PCB', 'CMD_P/CMD_N + DRV_EN + DRV_FAULT (protocol/levels TBD)', '+5V_LOGIC/GND only; current rating TBD']
+    ['DA-01', 'CH15', 'UNASSIGNED_SPARE', 'SPARE', 'external fused power distribution; not on CIB PCB', 'CMD_P/CMD_N + DRV_EN + DRV_FAULT (protocol/levels TBD)', '+5V_LOGIC/GND only; current rating TBD']
+    ['DA-01', 'CH16', 'UNASSIGNED_SPARE', 'SPARE', 'external fused power distribution; not on CIB PCB', 'CMD_P/CMD_N + DRV_EN + DRV_FAULT (protocol/levels TBD)', '+5V_LOGIC/GND only; current rating TBD']
+   IF DA-01-IF-01 BASE_PLATE -> TABLETOP_SUPPORT | 300×250 mm base target | support plane/datum/clamps TBD
+   IF DA-01-IF-02 CENTRAL_ENCLOSURE -> BASE_PLATE | fixed mount | hole pattern/fasteners TBD
+   IF DA-01-IF-03 SHOULDER_MODULE -> CENTRAL_ENCLOSURE | left/right shoulder origins at Y ±105 mm | bearing/fasteners/output datum TBD
+   IF DA-01-IF-04 UPPER_ARM -> ELBOW_MODULE | 150 mm centre-line | section/material/fasteners TBD
+   IF DA-01-IF-05 FOREARM -> WRIST_MODULE | 150 mm centre-line | section/material/fasteners TBD
+   IF DA-01-IF-06 WRIST -> TOOL_FLANGE | 50 mm remaining reach to tool datum | tool bolt pattern TBD
+# end: 2026-12-28T16:51:00Z
+# exit: 0

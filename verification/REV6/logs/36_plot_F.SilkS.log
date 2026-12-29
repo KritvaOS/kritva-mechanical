@@ -1,0 +1,9 @@
+# host: Linux x86_64; Ubuntu 24.04.5 LTS
+# cwd: <WORK>
+# cmd: <TOOLS>/kicad-build/kicad/kicad-cli pcb export svg --mode-single --page-size-mode 0 --exclude-drawing-sheet -l F.SilkS,Edge.Cuts -o out/plot/F.SilkS.svg scratch/board/KMECH-CIB-16.kicad_pcb
+# start: 2026-12-28T17:17:17Z
+17:17:17: Error: schema file '<TOOLS>/kicad-build/schemas/api.v1.schema.json' not found
+Plotted to 'out/plot/F.SilkS.svg'.
+Done.
+# end: 2026-12-28T17:17:17Z
+# exit: 0

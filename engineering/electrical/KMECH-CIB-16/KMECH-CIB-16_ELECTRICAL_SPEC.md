@@ -1,5 +1,7 @@
 # KMECH-CIB-16 — Electrical and PCB Design Specification
 
+> **NOT FOR FABRICATION, POWER-UP OR CONNECTION.** Preliminary, unvalidated Rev6 baseline. The board fails DRC and has open Critical findings; see the Rev6 defect register in `verification/REV6/DEFECT_REGISTER.md`.
+
 **Revision:** Rev6 preliminary  
 **Board intent:** 16-channel passive controller-to-driver low-voltage signal carrier.  
 **Not:** Motor power distribution, safety relay, EtherCAT physical layer, CAN transceiver, PWM buffer, galvanic isolator or certified E-stop circuit.

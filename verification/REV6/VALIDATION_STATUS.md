@@ -1,5 +1,7 @@
 # Rev6 Design Package — Validation Status
 
+> **Historical record.** These are the author's own checks from 25 December 2026, before submission. They were followed by the 28 December 2026 validation, in which KiCad DRC was run and the CIB-16 board failed. For the current status, see `DEFECT_REGISTER.md`. The board remains NOT FOR FABRICATION, POWER-UP OR CONNECTION. The package manifest and apply helper named below were removed when the files moved to their repository paths. See `BASELINE_PROVENANCE.md`.
+
 ## CAD export checks — PASS
 
 All four parametric CadQuery models were executed and their STEP exports re-imported. The imported shapes report valid solids. Bounding-box values and solid/part counts are in `CAD_EXPORT_VALIDATION.csv`.
