@@ -1,0 +1,66 @@
+part_id,type,geometry,material,manufacturing,note
+DA04-001_MOBILE_CHASSIS,mobile chassis,concept solid,TBD_OWNER,NOT_DEFINED,CONCEPT_TARGET base plan 500 × 600 mm; height/placement assumed for visualization.
+DA04-002_UPPER_DECK,chassis deck,concept solid,TBD_OWNER,NOT_DEFINED,Deck interface not dimensionally released.
+DA04-WHEEL-R-R,wheel envelope,concept solid,TBD_OWNER,NOT_DEFINED,"Diameter, width, tread, bearing and load rating are assumptions / TBD."
+DA04-DRIVE-END--1--1,drive end envelope,concept solid,TBD_OWNER,NOT_DEFINED,Four wheels grouped into two side drive channels; exact motor/gearbox data TBD.
+DA04-WHEEL-R-F,wheel envelope,concept solid,TBD_OWNER,NOT_DEFINED,"Diameter, width, tread, bearing and load rating are assumptions / TBD."
+DA04-DRIVE-END--1-1,drive end envelope,concept solid,TBD_OWNER,NOT_DEFINED,Four wheels grouped into two side drive channels; exact motor/gearbox data TBD.
+DA04--1-SIDE_DRIVE_BAY,drive bay,concept solid,TBD_OWNER,NOT_DEFINED,Two drive channels total; braking and feedback interfaces TBD.
+DA04-WHEEL-L-R,wheel envelope,concept solid,TBD_OWNER,NOT_DEFINED,"Diameter, width, tread, bearing and load rating are assumptions / TBD."
+DA04-DRIVE-END-1--1,drive end envelope,concept solid,TBD_OWNER,NOT_DEFINED,Four wheels grouped into two side drive channels; exact motor/gearbox data TBD.
+DA04-WHEEL-L-F,wheel envelope,concept solid,TBD_OWNER,NOT_DEFINED,"Diameter, width, tread, bearing and load rating are assumptions / TBD."
+DA04-DRIVE-END-1-1,drive end envelope,concept solid,TBD_OWNER,NOT_DEFINED,Four wheels grouped into two side drive channels; exact motor/gearbox data TBD.
+DA04-1-SIDE_DRIVE_BAY,drive bay,concept solid,TBD_OWNER,NOT_DEFINED,Two drive channels total; braking and feedback interfaces TBD.
+DA04-003_TORSO,torso assembly,concept solid,TBD_OWNER,NOT_DEFINED,Concept torso width 400 mm; vertical placement is an assumed neutral arrangement.
+DA04-004_TORSO_BASE_PLATE,torso base plate,concept solid,TBD_OWNER,NOT_DEFINED,Interface to mobile chassis is provisional.
+DA04-005_NECK_FIXED,fixed neck,concept solid,TBD_OWNER,NOT_DEFINED,Head pan DOF excluded from current study baseline.
+DA04-006_FIXED_HEAD,fixed head housing,concept solid,TBD_OWNER,NOT_DEFINED,Top at 1180 mm; sensor package optional / unresolved.
+DA04-OPTIONAL_SENSOR_MOUNT,optional sensor mount,concept solid,TBD_OWNER,NOT_DEFINED,Sensor mount provision only; no camera selected; top at 1200 mm.
+DA04-L-J1_SHOULDER_YAW_KEEP_OUT_ENVELOPE,joint keep-out / envelope,concept solid,TBD_OWNER,NOT_DEFINED,"Overall joint envelope only; exact actuator product not selected. Reference volume for packaging review, not a physical component."
+DA04-L-J1_SHOULDER_YAW_MOTOR_GEARCASE,motor/gearbox case envelope,concept solid,TBD_OWNER,NOT_DEFINED,"Scaled visual shell; product housing, thermal limits and mounting are TBD."
+DA04-L-J1_SHOULDER_YAW_BEARING_CARTRIDGE,bearing cartridge envelope,concept solid,TBD_OWNER,NOT_DEFINED,"Annular placeholder; bearing type, fit, preload and rating not selected."
+DA04-L-J1_SHOULDER_YAW_OUTPUT_FLANGE,output flange envelope,concept solid,TBD_OWNER,NOT_DEFINED,"Four-hole visual pattern only; bolt circle, thread, edge distance and fastener are TBD."
+DA04-L-J1_SHOULDER_YAW_OUTPUT_SHAFT,output shaft envelope,concept solid,TBD_OWNER,NOT_DEFINED,"Scaled shaft placeholder; spline/key, fit, material and allowable torque TBD."
+DA04-L-A1_UPPER_ARM,link / simplified round envelope,concept solid,TBD_OWNER,NOT_DEFINED,Cross-section is a placeholder; no material or strength claim.
+DA04-L-J2_SHOULDER_PITCH_KEEP_OUT_ENVELOPE,joint keep-out / envelope,concept solid,TBD_OWNER,NOT_DEFINED,"Overall joint envelope only; exact actuator product not selected. Reference volume for packaging review, not a physical component."
+DA04-L-J2_SHOULDER_PITCH_MOTOR_GEARCASE,motor/gearbox case envelope,concept solid,TBD_OWNER,NOT_DEFINED,"Scaled visual shell; product housing, thermal limits and mounting are TBD."
+DA04-L-J2_SHOULDER_PITCH_BEARING_CARTRIDGE,bearing cartridge envelope,concept solid,TBD_OWNER,NOT_DEFINED,"Annular placeholder; bearing type, fit, preload and rating not selected."
+DA04-L-J2_SHOULDER_PITCH_OUTPUT_FLANGE,output flange envelope,concept solid,TBD_OWNER,NOT_DEFINED,"Four-hole visual pattern only; bolt circle, thread, edge distance and fastener are TBD."
+DA04-L-J2_SHOULDER_PITCH_OUTPUT_SHAFT,output shaft envelope,concept solid,TBD_OWNER,NOT_DEFINED,"Scaled shaft placeholder; spline/key, fit, material and allowable torque TBD."
+DA04-L-A2_FOREARM,link / simplified round envelope,concept solid,TBD_OWNER,NOT_DEFINED,Cross-section is a placeholder; no material or strength claim.
+DA04-L-J3_ELBOW_PITCH_KEEP_OUT_ENVELOPE,joint keep-out / envelope,concept solid,TBD_OWNER,NOT_DEFINED,"Overall joint envelope only; exact actuator product not selected. Reference volume for packaging review, not a physical component."
+DA04-L-J3_ELBOW_PITCH_MOTOR_GEARCASE,motor/gearbox case envelope,concept solid,TBD_OWNER,NOT_DEFINED,"Scaled visual shell; product housing, thermal limits and mounting are TBD."
+DA04-L-J3_ELBOW_PITCH_BEARING_CARTRIDGE,bearing cartridge envelope,concept solid,TBD_OWNER,NOT_DEFINED,"Annular placeholder; bearing type, fit, preload and rating not selected."
+DA04-L-J3_ELBOW_PITCH_OUTPUT_FLANGE,output flange envelope,concept solid,TBD_OWNER,NOT_DEFINED,"Four-hole visual pattern only; bolt circle, thread, edge distance and fastener are TBD."
+DA04-L-J3_ELBOW_PITCH_OUTPUT_SHAFT,output shaft envelope,concept solid,TBD_OWNER,NOT_DEFINED,"Scaled shaft placeholder; spline/key, fit, material and allowable torque TBD."
+DA04-L-A3_WRIST_LINK,wrist link,concept solid,TBD_OWNER,NOT_DEFINED,"Static neutral pose; wrist axis is shown, not kinematically constrained."
+DA04-L-J4_WRIST_PITCH_KEEP_OUT_ENVELOPE,joint keep-out / envelope,concept solid,TBD_OWNER,NOT_DEFINED,"Overall joint envelope only; exact actuator product not selected. Reference volume for packaging review, not a physical component."
+DA04-L-J4_WRIST_PITCH_MOTOR_GEARCASE,motor/gearbox case envelope,concept solid,TBD_OWNER,NOT_DEFINED,"Scaled visual shell; product housing, thermal limits and mounting are TBD."
+DA04-L-J4_WRIST_PITCH_BEARING_CARTRIDGE,bearing cartridge envelope,concept solid,TBD_OWNER,NOT_DEFINED,"Annular placeholder; bearing type, fit, preload and rating not selected."
+DA04-L-J4_WRIST_PITCH_OUTPUT_FLANGE,output flange envelope,concept solid,TBD_OWNER,NOT_DEFINED,"Four-hole visual pattern only; bolt circle, thread, edge distance and fastener are TBD."
+DA04-L-J4_WRIST_PITCH_OUTPUT_SHAFT,output shaft envelope,concept solid,TBD_OWNER,NOT_DEFINED,"Scaled shaft placeholder; spline/key, fit, material and allowable torque TBD."
+DA04-L-TOOL_FLANGE,tool flange,concept solid,TBD_OWNER,NOT_DEFINED,End-effector datum at 450 mm from shoulder; flange envelope is illustrative only.
+DA04-R-J1_SHOULDER_YAW_KEEP_OUT_ENVELOPE,joint keep-out / envelope,concept solid,TBD_OWNER,NOT_DEFINED,"Overall joint envelope only; exact actuator product not selected. Reference volume for packaging review, not a physical component."
+DA04-R-J1_SHOULDER_YAW_MOTOR_GEARCASE,motor/gearbox case envelope,concept solid,TBD_OWNER,NOT_DEFINED,"Scaled visual shell; product housing, thermal limits and mounting are TBD."
+DA04-R-J1_SHOULDER_YAW_BEARING_CARTRIDGE,bearing cartridge envelope,concept solid,TBD_OWNER,NOT_DEFINED,"Annular placeholder; bearing type, fit, preload and rating not selected."
+DA04-R-J1_SHOULDER_YAW_OUTPUT_FLANGE,output flange envelope,concept solid,TBD_OWNER,NOT_DEFINED,"Four-hole visual pattern only; bolt circle, thread, edge distance and fastener are TBD."
+DA04-R-J1_SHOULDER_YAW_OUTPUT_SHAFT,output shaft envelope,concept solid,TBD_OWNER,NOT_DEFINED,"Scaled shaft placeholder; spline/key, fit, material and allowable torque TBD."
+DA04-R-A1_UPPER_ARM,link / simplified round envelope,concept solid,TBD_OWNER,NOT_DEFINED,Cross-section is a placeholder; no material or strength claim.
+DA04-R-J2_SHOULDER_PITCH_KEEP_OUT_ENVELOPE,joint keep-out / envelope,concept solid,TBD_OWNER,NOT_DEFINED,"Overall joint envelope only; exact actuator product not selected. Reference volume for packaging review, not a physical component."
+DA04-R-J2_SHOULDER_PITCH_MOTOR_GEARCASE,motor/gearbox case envelope,concept solid,TBD_OWNER,NOT_DEFINED,"Scaled visual shell; product housing, thermal limits and mounting are TBD."
+DA04-R-J2_SHOULDER_PITCH_BEARING_CARTRIDGE,bearing cartridge envelope,concept solid,TBD_OWNER,NOT_DEFINED,"Annular placeholder; bearing type, fit, preload and rating not selected."
+DA04-R-J2_SHOULDER_PITCH_OUTPUT_FLANGE,output flange envelope,concept solid,TBD_OWNER,NOT_DEFINED,"Four-hole visual pattern only; bolt circle, thread, edge distance and fastener are TBD."
+DA04-R-J2_SHOULDER_PITCH_OUTPUT_SHAFT,output shaft envelope,concept solid,TBD_OWNER,NOT_DEFINED,"Scaled shaft placeholder; spline/key, fit, material and allowable torque TBD."
+DA04-R-A2_FOREARM,link / simplified round envelope,concept solid,TBD_OWNER,NOT_DEFINED,Cross-section is a placeholder; no material or strength claim.
+DA04-R-J3_ELBOW_PITCH_KEEP_OUT_ENVELOPE,joint keep-out / envelope,concept solid,TBD_OWNER,NOT_DEFINED,"Overall joint envelope only; exact actuator product not selected. Reference volume for packaging review, not a physical component."
+DA04-R-J3_ELBOW_PITCH_MOTOR_GEARCASE,motor/gearbox case envelope,concept solid,TBD_OWNER,NOT_DEFINED,"Scaled visual shell; product housing, thermal limits and mounting are TBD."
+DA04-R-J3_ELBOW_PITCH_BEARING_CARTRIDGE,bearing cartridge envelope,concept solid,TBD_OWNER,NOT_DEFINED,"Annular placeholder; bearing type, fit, preload and rating not selected."
+DA04-R-J3_ELBOW_PITCH_OUTPUT_FLANGE,output flange envelope,concept solid,TBD_OWNER,NOT_DEFINED,"Four-hole visual pattern only; bolt circle, thread, edge distance and fastener are TBD."
+DA04-R-J3_ELBOW_PITCH_OUTPUT_SHAFT,output shaft envelope,concept solid,TBD_OWNER,NOT_DEFINED,"Scaled shaft placeholder; spline/key, fit, material and allowable torque TBD."
+DA04-R-A3_WRIST_LINK,wrist link,concept solid,TBD_OWNER,NOT_DEFINED,"Static neutral pose; wrist axis is shown, not kinematically constrained."
+DA04-R-J4_WRIST_PITCH_KEEP_OUT_ENVELOPE,joint keep-out / envelope,concept solid,TBD_OWNER,NOT_DEFINED,"Overall joint envelope only; exact actuator product not selected. Reference volume for packaging review, not a physical component."
+DA04-R-J4_WRIST_PITCH_MOTOR_GEARCASE,motor/gearbox case envelope,concept solid,TBD_OWNER,NOT_DEFINED,"Scaled visual shell; product housing, thermal limits and mounting are TBD."
+DA04-R-J4_WRIST_PITCH_BEARING_CARTRIDGE,bearing cartridge envelope,concept solid,TBD_OWNER,NOT_DEFINED,"Annular placeholder; bearing type, fit, preload and rating not selected."
+DA04-R-J4_WRIST_PITCH_OUTPUT_FLANGE,output flange envelope,concept solid,TBD_OWNER,NOT_DEFINED,"Four-hole visual pattern only; bolt circle, thread, edge distance and fastener are TBD."
+DA04-R-J4_WRIST_PITCH_OUTPUT_SHAFT,output shaft envelope,concept solid,TBD_OWNER,NOT_DEFINED,"Scaled shaft placeholder; spline/key, fit, material and allowable torque TBD."
+DA04-R-TOOL_FLANGE,tool flange,concept solid,TBD_OWNER,NOT_DEFINED,End-effector datum at 450 mm from shoulder; flange envelope is illustrative only.
