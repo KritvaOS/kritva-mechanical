@@ -5,14 +5,37 @@
 | Document ID | KOS-MECH-REGISTRATION-PROPOSAL |
 | Repository | `KritvaOS/kritva-mechanical` |
 | Document Type | Proposal |
-| Status | PROPOSED (task ROB-MECH-001 implemented as a draft; not reviewed, not accepted, not decided) |
+| Status | REGISTERED, planning only (decided by the owner in kritva-program decision D-249, merged 2026-12-29 as `d059f8fdd4e3806ef0c708ee123612746bb25f33`). Task ROB-MECH-001 stays implemented, not reviewed, not accepted |
 | Owner | Dinesh (program owner) |
 | Reviewer / Approver | Dinesh (decision); independent reviewer roles unresolved (PD-007) |
-| Version | 0.1.0 |
-| Last Updated | 2026-10-29 |
-| Authority | PROPOSAL only. It decides nothing. Every program record it mentions changes only through kritva-program and the owner's decision |
+| Version | 0.2.0 |
+| Last Updated | 2026-12-29 |
+| Authority | RECORD of a decided proposal. It decides nothing. The authority is D-249 and the kritva-program records; where this file differs, they win |
 | Related Tasks / Milestones | ROB-MECH-001 (this proposal), ROB-MECH-004, ROB-MECH-005, ROB-MECH-006; alignment batch B3 |
 | Related Documents | [TASKS.md](TASKS.md), [MILESTONE.md](MILESTONE.md), [ACCEPTANCE_CRITERIA.md](ACCEPTANCE_CRITERIA.md), [CHANGELOG.md](CHANGELOG.md), [GIT_COMMIT_STEP.md](GIT_COMMIT_STEP.md), [External review](../reviews/2026-10-28-external-review-chatgpt.md), [README.md](../README.md) |
+
+## Registration outcome (2026-12-29)
+
+The owner approved the registration. It is recorded in kritva-program as [D-249](https://github.com/KritvaOS/kritva-program/blob/main/v2/DECISIONS.md), merged by [pull request #349](https://github.com/KritvaOS/kritva-program/pull/349) as `d059f8fdd4e3806ef0c708ee123612746bb25f33`. The values below were read from kritva-program `main` at that commit.
+
+| Item | Registered value | Program record |
+|---|---|---|
+| Parent workstream | `MECHANICAL`, `repo: null`, `hold: false` | `v2/tracking/workstreams.json` |
+| Child workstream | `ROB_MECH`, `EXECUTION_WORKSTREAM`, `effort_owner: false`, `rolls_up_to: ["MECHANICAL"]`, repository `KritvaOS/kritva-mechanical` | `v2/tracking/workstreams.json` |
+| Repository entry | `kritva-mechanical`, code `MECH`, task prefix `ROB-MECH`, kind `mechanical`, sequence 95, `on_hold: false` | `v2/planning/repo-pipeline.json` |
+| Dependencies | `kritva-core`, `kritva-motion`, `kritva-actuator` | `v2/planning/repo-pipeline.json` |
+| Required approvals | `REPO_CODE_OWNER`, `ARCHITECTURE_REVIEWER`, `SAFETY_REVIEWER` | `v2/planning/repo-pipeline.json` |
+| Task registry | `repo-tasks-md`, path `planning/TASKS.md` | `v2/planning/repo-pipeline.json` |
+| Baseline and milestones | `baselined: false`, `phase_milestones: []`, no `ROB-MECH` task in `baseline.json` | `v2/planning/repo-pipeline.json`, `v2/tracking/baseline.json` |
+| V2-M6 LAB & ROBOT | `HOLD`, unchanged | `v2/planning/milestones.json` |
+
+**What it permits.** Digital and analytical engineering, for a registered task with its own criteria and review.
+
+**What it does not permit.** Quotes, procurement, spending, manufacturing drawings or release, fabrication, PCB manufacture, prototype build, assembly, installation, hardware connection, energization, physical or loaded testing, deployment and design freeze. Each needs its own written approval and qualified review. Registration is PLANNING_ONLY: no baseline entry, weight, credit, milestone completion or release authority.
+
+**Still to do in kritva-program.** `planning/TASKS.md` is not yet pinned in `v2/tracking/planning_inventory.json`. The program pins a merged commit, the path and the file's SHA-256, so the pin is a separate kritva-program pull request after this repository's register change is merged. The group and every task in it are PLANNING_ONLY with `credit_eligible: false`.
+
+Sections 1 to 7 and 10 below are the proposal as written on 2026-10-29, kept as history. They describe the state before D-249 and are not current facts.
 
 ## Purpose
 
@@ -148,7 +171,14 @@ Append a row when the owner decides. Do not edit earlier rows.
 
 | Date | Decision | Result (ACCEPT, CHANGE, DEFER) | Program reference (decision ID and commit) | Decided by |
 |---|---|---|---|---|
-| | No decision recorded yet | | | |
+| 2026-12-29 | D1: child workstream `ROB_MECH` rolling up to `MECHANICAL` | ACCEPT | D-249, `d059f8fdd4e3806ef0c708ee123612746bb25f33` | Dinesh |
+| 2026-12-29 | D2: task prefix `ROB-MECH` and the `ROB-` namespace | ACCEPT for the task prefix. D-249 does not name the wider `ROB-` namespace, so `ROB-M0` to `ROB-M5` and `ROB-A0` stay local names of this repository | D-249, `d059f8fdd4e3806ef0c708ee123612746bb25f33` | Dinesh |
+| 2026-12-29 | D3: registry code and kind | ACCEPT: code `MECH`, kind `mechanical` | D-249 (code); `repo-pipeline.json` (kind), `d059f8fdd4e3806ef0c708ee123612746bb25f33` | Dinesh |
+| 2026-12-29 | D4: repository dependencies | Set to `kritva-core`, `kritva-motion`, `kritva-actuator` | `repo-pipeline.json`, `d059f8fdd4e3806ef0c708ee123612746bb25f33` | Dinesh |
+| 2026-12-29 | D5: required approvals | CHANGE: `ARCHITECTURE_REVIEWER` added to the two proposed roles | `repo-pipeline.json`, `d059f8fdd4e3806ef0c708ee123612746bb25f33` | Dinesh |
+| 2026-12-29 | D6: keep the hold unchanged | CHANGE: the blanket `MECHANICAL` hold is lifted for digital and analytical engineering only; every other D-003 restriction and the V2-M6 HOLD stay | D-249, `d059f8fdd4e3806ef0c708ee123612746bb25f33` | Dinesh |
+| 2026-12-29 | D7: visibility class | Not covered by D-249; still open | None | Pending |
+| 2026-12-29 | D8: combine with PD-004 and PD-014, or decide separately | Decided separately, as PD-037 | D-249, `d059f8fdd4e3806ef0c708ee123612746bb25f33` | Dinesh |
 
 ## 9. Criteria check (self-review, not acceptance)
 
@@ -156,7 +186,7 @@ Append a row when the owner decides. Do not edit earlier rows.
 |---|---|---|
 | AC-001-01: names the workstream ID, `ROB-MECH` prefix and `ROB-` namespace and their relation to `MECHANICAL`, `ACT_INT`, `ACT_EMB`, `ACT_S`, `ACT_M`, `ACT_L` | Sections 2 and 3 | Pending review |
 | AC-001-02: changes no baseline, weight, approval or gate and adds no unrecognised status fields | Section 4 | Pending review |
-| AC-001-03: the owner's decision is recorded with a reference | Section 8; log empty | Not met until the owner decides |
+| AC-001-03: the owner's decision is recorded with a reference | Section 8: D-249 and its merge commit | Recorded 2026-12-29; pending review |
 
 ## 10. Limits
 

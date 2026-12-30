@@ -8,8 +8,8 @@
 | Status | PROPOSED |
 | Owner | Dinesh (program owner) |
 | Reviewer / Approver | Dinesh |
-| Version | 0.1.3 |
-| Last Updated | 2026-10-31 |
+| Version | 0.1.4 |
+| Last Updated | 2026-12-29 |
 | Authority | EVIDENCE for changes to this repository's planning baseline (role, not approval). Append only. |
 | Related Tasks / Milestones | All tasks and milestones |
 | Related Documents | [MILESTONE.md](MILESTONE.md), [TASKS.md](TASKS.md), [ACCEPTANCE_CRITERIA.md](ACCEPTANCE_CRITERIA.md), [REVIEW_CHECKLIST.md](REVIEW_CHECKLIST.md), [GIT_COMMIT_STEP.md](GIT_COMMIT_STEP.md), [SANITY_PLAN.md](../verification/SANITY_PLAN.md), [REGRESSION_PLAN.md](../verification/REGRESSION_PLAN.md), [README.md](../README.md) |
@@ -60,6 +60,10 @@ This is the change record for the plan, not the program's change record. Nothing
 
 | ID | Date | Area | Change | Reason | Baseline impact | Commit | Author and reviewer |
 |---|---|---|---|---|---|---|---|
+| CL-037 | 2026-12-29 | README | Updated the registration, namespace, task-range, status-reporting and open-gate statements for D-249. No scope or ownership statement changed | The README still said the repository was unregistered and the hold was unchanged | None. No baseline, milestone, weight, credit, approval, gate or kritva-program record changed; V2-M6 stays on HOLD | Pending | Drafted by Claude; review pending (Dinesh) |
+| CL-036 | 2026-12-29 | Criteria | Added criteria version 0.1.2: AC-053-01 to AC-053-08 and AC-054-01 to AC-054-08 in new section 3.9, and one specialised-gate row. Updated the prefix dependency and limitation rows for D-249. No existing criterion changed | Every task needs testable criteria before it can be activated | None. No baseline, milestone, weight, credit, approval, gate or kritva-program record changed; V2-M6 stays on HOLD | Pending | Drafted by Claude; review pending (Dinesh) |
+| CL-035 | 2026-12-29 | Task | Added ROB-MECH-053 (Rev6 mechanical corrections) and ROB-MECH-054 (Rev6 KMECH-CIB-16 board corrections) as PLANNING_ONLY, NOT_STARTED: register section 3.9, definitions and activation conditions in section 4.6. Milestone association with ROB-M1 is PROPOSED and `MILESTONE.md` is unchanged. IDs 001 to 052 and their statuses are unchanged | Owner request of 2026-12-29; subjects from section 6 of the merged program reopening proposal and issues #96 to #100 | None. No baseline, milestone, weight, credit, approval, gate or kritva-program record changed; V2-M6 stays on HOLD | Pending | Drafted by Claude; review pending (Dinesh) |
+| CL-034 | 2026-12-29 | Task | Recorded the registration of this repository: workstream `ROB_MECH`, code `MECH`, prefix `ROB-MECH`, planning only. `REGISTRATION_PROPOSAL.md` moved from PROPOSED to REGISTERED (version 0.2.0) with the outcome and decision log filled in and the original proposal kept. ROB-MECH-001 notes cite the decision; it stays IMPLEMENTED, not accepted. IDs CL-031 to CL-033 were each used twice in earlier entries; both sets are kept and numbering continues from CL-034 | kritva-program D-249, pull request #349, merge commit `d059f8fdd4e3806ef0c708ee123612746bb25f33` | None. No baseline, milestone, weight, credit, approval, gate or kritva-program record changed; V2-M6 stays on HOLD | Pending | Drafted by Claude; review pending (Dinesh) |
 | CL-033 | 2026-12-09 | Other | Added Draft 2020-12 schema tests for the machine-element-sizing request/result contracts and recorded the Owner-approved `jsonschema==4.26.0` toolchain; toolchain must be pre-provisioned and tests must not install packages or access the network | Owner approved the proposed schema-validation toolchain for D-223 software-only qualification | None; software validation only; no task, criterion, milestone, baseline, weight, credit, gate, HOLD flag or generated status changed; D-003 and D-052 unchanged | Pending | Drafted by AI; Owner approval recorded in chat; PR review pending |
 | CL-032 | 2026-12-09 | Other | Added reusable synthetic qualification templates, a twelve-group software test matrix, nine fail-closed scenarios, run/evidence records and a qualification summary template; linked them from the integration specification | The merged Q0–Q6 plan needs consistent reusable sample artefacts to make software-only coverage traceable without treating mock data as engineering evidence | None; documentation/templates only; no task, criterion, milestone, baseline, weight, credit, gate, HOLD flag or generated status changed; D-003 and D-052 unchanged | Pending | Drafted by AI; Owner review pending |
 | CL-031 | 2026-12-09 | Other | Added a proposed D-223 software-only qualification sequence for the completed ten-skill upstream static audit, including Q0–Q6 work packages, contract fields, fail-closed outcomes, synthetic test matrix and qualification evidence requirements | E1 static review is complete; E2 remains incomplete and needs a controlled software-only plan. The plan separates software contract qualification from upstream engineering-method qualification and all mechanical design execution | None; no task, criterion, milestone, baseline, weight, credit, gate, HOLD flag or generated status changed; D-003 and D-052 unchanged | Pending | Drafted by AI; Owner review pending |
@@ -105,8 +109,8 @@ This is the change record for the plan, not the program's change record. Nothing
 
 These are not changes; they are decisions the plan is waiting on. Each becomes a changelog entry when it is made.
 
-1. Registration of the mechanical workstream, the `ROB-MECH` prefix and the `ROB-` namespace in kritva-program (proposal drafted in [REGISTRATION_PROPOSAL.md](REGISTRATION_PROPOSAL.md); decision pending).
-2. Whether and when robot mechanical work is reopened (decision D-003 and the `MECHANICAL` workstream hold).
+1. Registration of the mechanical workstream, the `ROB-MECH` prefix and the `ROB-` namespace in kritva-program (proposal drafted in [REGISTRATION_PROPOSAL.md](REGISTRATION_PROPOSAL.md)). Decided 2026-12-29 by D-249 for the workstream and the `ROB-MECH` prefix (CL-034); D-249 does not name the wider `ROB-` namespace.
+2. Whether and when robot mechanical work is reopened (decision D-003 and the `MECHANICAL` workstream hold). Decided 2026-12-29 by D-249 for digital and analytical engineering only. Still open: which BLOCKED tasks (020, 022 to 027) the owner reopens, and the matching wording in `AGENTS.md`, `CONTRIBUTING.md`, `MILESTONE.md`, `docs/CAD_WORKFLOW.md`, the verification plans and the feasibility study, which still describe the hold as it stood before D-249.
 3. Visibility class of this repository.
 4. Filling the independent mechanical reviewer and safety reviewer roles (program decision PD-007).
 5. The ROB-A0 configuration and its numeric targets.
@@ -120,6 +124,8 @@ These are not changes; they are decisions the plan is waiting on. Each becomes a
 13. Whether `RISKS_AND_DEPENDENCIES.md` and the other files in the ChatGPT target structure should be added; they are not part of the nine requested files and are not created. (`AGENTS.md` was added later under ROB-MECH-002.)
 14. Decide the open artwork and definition items: torso width and adjustable mast (DA-01, DA-03, DA-06); body mounting interface and adjustable sensor module (QR-04, QR-05, QR-06); QR-06 joint axis directions and limits and the slip ring drawn at the body interface (the joint names Hip Yaw and Knee Pitch are decided, CL-030); optional sensors on QR-01, QR-02 and LiDAR on DA-03, DA-05; the weight, payload and reach targets and the other findings in `feasibility/CONCEPT_VARIATION_AUDIT.md` section 6; whether to adopt a two-level study (all 12 first pass, shortlist deeper). The four text fixes from the earlier index are done (CL-030). (DA-04 and DA-06 approval is recorded in CL-028.)
 15. Remove the stray root file `1` from tracking (`git rm 1`). The 12 superseded `.svg` files were removed by the owner; this session cannot delete files on the owner's computer.
+16. Name the qualified independent mechanical reviewer (ROB-MECH-053) and electrical reviewer (ROB-MECH-054), and confirm the PROPOSED association of both tasks with ROB-M1.
+17. Pin the merged `planning/TASKS.md` in kritva-program `v2/tracking/planning_inventory.json` as PLANNING_ONLY, in a separate kritva-program pull request.
 
 ## 6. Maintenance
 

@@ -5,20 +5,20 @@
 | Document ID | KOS-MECH-TASKS |
 | Repository | `KritvaOS/kritva-mechanical` |
 | Document Type | Plan |
-| Status | PROPOSED (task IDs are provisional until the `ROB-MECH` prefix is registered with kritva-program) |
+| Status | PROPOSED, PLANNING_ONLY (the `ROB-MECH` prefix and workstream `ROB_MECH` are registered in kritva-program by D-249, 2026-12-29; no task is baselined, weighted or credited) |
 | Owner | Dinesh (program owner) |
 | Reviewer / Approver | Dinesh; independent mechanical reviewer not yet identified (program decision PD-007 pending) |
-| Version | 0.1.0 |
-| Last Updated | 2026-10-30 |
+| Version | 0.1.1 |
+| Last Updated | 2026-12-29 |
 | Authority | AUTHORITATIVE for this repository's local task records (role, not approval). INPUT to `status/status.json` once that exists. Not the program baseline. |
-| Related Tasks / Milestones | ROB-MECH-001 to ROB-MECH-052; ROB-M0 to ROB-M5; alignment batch B3 |
+| Related Tasks / Milestones | ROB-MECH-001 to ROB-MECH-054; ROB-M0 to ROB-M5; alignment batch B3 |
 | Related Documents | [MILESTONE.md](MILESTONE.md), [README.md](../README.md); kritva-program [acceptance standard](https://github.com/KritvaOS/kritva-program/blob/main/v2/planning/ACCEPTANCE_STANDARD.md) |
 
 ## Purpose
 
 This is the single canonical local task register for the robot mechanical work. It lists every task, its order, its dependencies and what it must produce. It is read by whoever plans, performs, reviews or reports the work.
 
-It is a planning inventory. Every task here is PROPOSED. A task has no program weight and earns no program credit until the `ROB-MECH` prefix is registered and the task is added to the approved baseline through the program's approval process. A task being listed, started, committed or marked complete locally does not make it accepted progress.
+It is a planning inventory. Every task here is PROPOSED. A task has no program weight and earns no program credit until it is added to the approved baseline through the program's approval process. The `ROB-MECH` prefix is registered (D-249), and registration is not credit. A task being listed, started, committed or marked complete locally does not make it accepted progress.
 
 ## 1. Rules for this register
 
@@ -27,7 +27,7 @@ It is a planning inventory. Every task here is PROPOSED. A task has no program w
 3. **Existing IDs are untouched.** Actuator task IDs (`ACT-INT`, `ACT-EMB`, `ACT-S`, `ACT-M`, `ACT-L`) and all frozen program IDs are preserved and not reused here.
 4. **Every commit names a task.** A commit that belongs to no task here needs a task created first (see `GIT_COMMIT_STEP.md`). Only a docs or chore commit that implements no task may use `Tasks: None (reason)`.
 5. **Local status is a fact report, not acceptance.** Status values below describe implementation. Acceptance is decided by the program.
-6. **Hold-blocked tasks stay BLOCKED.** Tasks that need mechanical CAD, BOM, quotes, procurement, fabrication or physical work stay BLOCKED until an owner decision reopens robot mechanical work. Planning them is allowed; doing them is not.
+6. **Hold-blocked tasks stay BLOCKED.** Tasks that need mechanical CAD, BOM, quotes, procurement, fabrication or physical work stay BLOCKED until an owner decision reopens robot mechanical work. Planning them is allowed; doing them is not. D-249 (2026-12-29) lifts the blanket hold for digital and analytical engineering only. That lift changes no status in this register by itself: tasks 020 and 022 to 042 stay BLOCKED until the owner reviews and records a change for each one.
 7. **Evidence type is always stated.** S software check, C calculation, Sim simulation, B bench measurement, P independently accepted physical test. Software, calculation and simulation evidence is never reported as physical verification.
 
 ## 2. Status vocabulary
@@ -49,7 +49,7 @@ Owners are UNASSIGNED until the owner assigns them. "Gate" names what limits the
 
 | ID | Task | Depends on | Owner | Execution | Review | Acceptance | Git | Notes |
 |---|---|---|---|---|---|---|---|---|
-| ROB-MECH-001 | Prepare the registration proposal for the mechanical workstream, task prefix and ROB- naming for kritva-program | none | UNASSIGNED | IMPLEMENTED | NOT_REVIEWED | NOT_RUN | SYNCED | Proposal only; this repository does not edit the program baseline. Owner decision needed. Draft in [REGISTRATION_PROPOSAL.md](REGISTRATION_PROPOSAL.md); implemented, not accepted. Pushed and merged to main by pull request #3: merge commit `9f27147626f2a92bc28d57f8eb743963e54533cf`. |
+| ROB-MECH-001 | Prepare the registration proposal for the mechanical workstream, task prefix and ROB- naming for kritva-program | none | UNASSIGNED | IMPLEMENTED | NOT_REVIEWED | NOT_RUN | SYNCED | Proposal only; this repository does not edit the program baseline. Owner decision needed. Draft in [REGISTRATION_PROPOSAL.md](REGISTRATION_PROPOSAL.md); implemented, not accepted. Pushed and merged to main by pull request #3: merge commit `9f27147626f2a92bc28d57f8eb743963e54533cf`. 2026-12-29: owner decision recorded in kritva-program as D-249, merge commit `d059f8fdd4e3806ef0c708ee123612746bb25f33`; acceptance review still pending. |
 | ROB-MECH-002 | Add repository governance files: `AGENTS.md`, `SECURITY.md`, `CONTRIBUTING.md`, `.github/CODEOWNERS`, `.github/PULL_REQUEST_TEMPLATE.md` | none | UNASSIGNED | IMPLEMENTED | NOT_REVIEWED | NOT_RUN | SYNCED | No secrets; real license only. Drafts in place; implemented, not accepted. Owner confirmed the CODEOWNERS login (@dineshannayya) on 2026-10-29; the security route is still to be confirmed. Pushed and merged to main by pull request #4 and #5; the last merge is recorded: merge commit `c84f03b6ee49336b9c283d7b553b0928f3c5915c`. |
 | ROB-MECH-003 | Add CI workflows `secret-scan` and `commit-message-check` | 002 | UNASSIGNED | IMPLEMENTED | NOT_REVIEWED | NOT_RUN | SYNCED | Do not add allowlist entries to silence the scan. Workflows, `.gitleaks.toml`, vendored checker and unit tests drafted; no CI run yet, so AC-003-01 to AC-003-03 are NOT_RUN. Implemented, not accepted. Pushed and merged to main by pull request #6 and #7; the last merge is recorded: merge commit `2311449b67cd0d87e0547bca4e29386bf974b0de`. |
 | ROB-MECH-004 | Add a Makefile exposing the standard gate targets, each unimplemented one exiting with code 3 `NOT_IMPLEMENTED` | 002 | UNASSIGNED | IMPLEMENTED | NOT_REVIEWED | NOT_RUN | SYNCED | An unimplemented gate is never a pass. Makefile, `scripts/gate.sh` and tests drafted; make exits 2 while the script exits 3 (open item); implemented, not accepted. Pushed and merged to main by pull request #8: merge commit `ebdae26642ca5949654af1c0797ec2b849b1728a`. |
@@ -139,6 +139,17 @@ Tasks 043 to 052 cover the dual-arm versus legged comparative feasibility study 
 | ROB-MECH-051 | Prepare the final feasibility recommendation and shortlist | 049, 050 | UNASSIGNED | NOT_STARTED | NOT_REVIEWED | NOT_RUN | NOT_COMMITTED | ROB-M1. Two dual-arm and two legged candidates, or a documented shortfall. Recommendation only. |
 | ROB-MECH-052 | Record the owner decision on any CAD or BOM follow-up | 051 | UNASSIGNED | NOT_STARTED | NOT_REVIEWED | NOT_RUN | NOT_COMMITTED | ROB-M1. Recording a decision is planning work. It does not lift D-003; CAD and BOM tasks (020, 022 to 026) stay BLOCKED until an owner decision reopens robot mechanical work. |
 
+### 3.9 Rev6 corrective engineering (PLANNING_ONLY; added 2026-12-29)
+
+Tasks 053 and 054 correct the Rev6 preliminary digital package ([pull request #95](https://github.com/KritvaOS/kritva-mechanical/pull/95)). Their subjects come from section 6 of the program's [merged reopening proposal](https://github.com/KritvaOS/kritva-program/blob/d059f8fdd4e3806ef0c708ee123612746bb25f33/v2/planning/MECHANICAL_WORKSTREAM_REOPENING_PROPOSAL.md) and from issues [#96](https://github.com/KritvaOS/kritva-mechanical/issues/96) to [#100](https://github.com/KritvaOS/kritva-mechanical/issues/100). Workstream `ROB_MECH`. Milestone association is PROPOSED: both under ROB-M1, because the four assemblies are feasibility concepts and D-249 selects no architecture. They are not part of the ROB-M1 required evidence.
+
+Both tasks are **PLANNING_ONLY**, with no program weight, baseline entry or credit. Here the label also means that neither may start until the activation conditions in section 4.6 are met. In the program inventory it means no weight and no credit, and it stays on a task after work starts.
+
+| ID | Task | Depends on | Owner | Execution | Review | Acceptance | Git | Notes |
+|---|---|---|---|---|---|---|---|---|
+| ROB-MECH-053 | Correct the Rev6 mechanical assemblies (DA-01, DA-04, QR-02, QR-04) | 001 | AmDeep | NOT_STARTED | NOT_REVIEWED | NOT_RUN | NOT_COMMITTED | PLANNING_ONLY. ROB-M1. Issues #97 and #98, the mechanical inputs in #100, and REV6-V-02 and V-04 in #96. Digital work only (D-244, D-249). |
+| ROB-MECH-054 | Correct the Rev6 KMECH-CIB-16 signal board design | 001 | AmDeep | NOT_STARTED | NOT_REVIEWED | NOT_RUN | NOT_COMMITTED | PLANNING_ONLY. ROB-M1. Issue #99, REV6-I-02 in #100, REV6-V-01 in #96, and the CIB-16 load-schedule edit in #98. Digital work only (D-244, D-249). NOT FOR FABRICATION, POWER-UP OR CONNECTION. |
+
 ## 4. Task definitions
 
 Each task is done only when the program definition of done holds (stable ID, testable criteria in [ACCEPTANCE_CRITERIA.md](ACCEPTANCE_CRITERIA.md), merged through the required review, required checks passed on the exact closing commit, reviews recorded against that commit, documentation updated, evidence pointing at immutable references). The tables give the specifics. Criteria IDs are written in `ACCEPTANCE_CRITERIA.md` in the form `AC-NNN-nn`, where NNN is the task number.
@@ -220,6 +231,51 @@ Each task is done only when the program definition of done holds (stable ID, tes
 | 051 | Recommendation document naming candidates and evidence limits; no approval claimed | Review | Owner | Owner decision |
 | 052 | Owner decision record on any CAD or BOM follow-up | Review | Owner | Owner decision; mechanical hold |
 
+### 4.6 Rev6 corrective engineering (tasks 053 and 054, PLANNING_ONLY)
+
+| Task | Deliverable | Evidence type | Reviewer | Gate |
+|---|---|---|---|---|
+| 053 | Corrected CAD source, STEP, STL, previews, configurations, registers and specifications for the four assemblies, with a disposition for each assigned finding | S, C, review (Sim only if used, and labelled) | Dinesh for the pull request (D-244); qualified independent mechanical reviewer, not yet named | Activation conditions below; D-249 activity limits |
+| 054 | Native schematic, corrected board, matching netlist, pinout, footprints and documents, with a disposition for each assigned finding | S, C, review | Dinesh for the pull request (D-244); qualified independent electrical reviewer, not yet named | Activation conditions below; D-249 activity limits |
+
+**Objective.**
+- 053: make the CAD, joint registers and specifications of the four assemblies agree with each other and with recorded design decisions, so each assigned finding can be closed on evidence.
+- 054: produce a board design whose schematic, netlist, pinout and layout agree and which has no unexplained rule violation, so each assigned finding can be closed on evidence.
+
+**Findings assigned.** All 33 Rev6 findings have one task. The issues hold the "Done when" line for each.
+
+| Task | Findings | Count |
+|---|---|---|
+| 053 | REV6-A-01, A-02, N-01 to N-06 (#97); REV6-Q-01 to Q-06, I-04 (#98); REV6-I-05, I-06, V-03 (#100); REV6-V-02, V-04 (#96) | 20 |
+| 054 | REV6-B-01 to B-07, N-07, N-08, I-01, I-03 (#99); REV6-I-02 (#100); REV6-V-01 (#96) | 13 |
+
+The leg-name edit in the CIB-16 load schedule belongs to finding REV6-Q-01 (053) but is committed under 054.
+
+**Out of scope for both.** Quotes, procurement, spending, manufacturing drawings or release, Gerbers for manufacture, fabrication, PCB manufacture, prototype build, assembly, installation, hardware connection, energization, physical or loaded testing, deployment, design freeze and architecture selection. Selection studies commit to no supplier or part.
+
+**Dependencies outside this register.**
+- Both: pull request #95 merged as the preliminary baseline that the corrections apply to.
+- 053: the owner's decisions in #100 on robot front, joint signs, wrist motion and the DA-04 arm layout. REV6-V-02 (baseline CAD rebuild) comes before the models change. Final checks on REV6-Q-03 need the actuator envelopes from REV6-I-06.
+- 054: REV6-V-01 (repeat of the design-rule check with an official KiCad package) comes before the board changes. Connector data, 5V limits and loads from REV6-I-02 are needed for REV6-B-05, B-06 and the 5V trunk width in B-02. The leg names come from 053.
+
+**Activation conditions.** All must hold before work on either task starts:
+1. This register change is merged after owner review of the definitions and criteria AC-053-01 to AC-054-08.
+2. kritva-program pins the merged `planning/TASKS.md` in its planning inventory, with both IDs as PLANNING_ONLY. Section 7 of the merged proposal treats the IDs as registered only after this step.
+3. Pull request #95 is merged, or the owner names another baseline commit.
+4. The qualified independent reviewer for the task is named, or the owner records that work may start with the role open. Section 6 of the merged proposal lists this review among the conditions for starting. In every case a Critical or High finding stays Fixed, not Verified, until that reviewer, who did not make the correction, records the check.
+5. The owner gives the instruction to start, recorded in issue #96 or in a changelog entry.
+
+**Why these are not duplicates.**
+
+| Existing task | Difference |
+|---|---|
+| 044 | Paper feasibility assessments of the same four concepts, with no CAD. 053 corrects digital models |
+| 018 | Reserves space for wiring and service access and says it is not the electrical design. 054 corrects a board design |
+| 020 | CAD skeleton of the selected ROB-M1 architecture. No architecture is selected |
+| 022 to 026 | ROB-A0 detailed design after ROB-M1 closes. 053 and 054 correct preliminary concept data and release nothing |
+
+**Scope note for the owner.** [MILESTONE.md](MILESTONE.md) section 2 lists electronics as out of scope for this repository, and the README says it does not absorb electrical design. D-244 and the merged proposal place the KMECH-CIB-16 correction here. Task 054 is limited to that board and changes neither statement.
+
 ## 5. Dependencies and critical path
 
 ```text
@@ -231,6 +287,7 @@ M3:      027 -> 028 -> 029, 030 -> 031 -> 032 -> 033
 M4:      033 -> 034 -> 035 -> 036, 037 -> 038
 M5:      038 -> 039 -> 040 -> 041 -> 042
 Study:   043 -> 044, 045, 046 -> 047 -> 048 -> 049, 050 -> 051 -> 052   (paper only; does not need the hold lifted)
+Rev6:    001 -> 053, 054   (PLANNING_ONLY; activation conditions in section 4.6)
 ```
 
 The critical path to the first reportable outcome runs 007 to 011 to 013. It does not need the hold to be lifted. Setup tasks 001 to 006 run in parallel and are needed before any of this progress can be reported to kritva-program.
@@ -245,7 +302,7 @@ A task here is a row. When a task needs more than a row, its detail goes into `t
 |---|---|
 | id | The stable task ID |
 | title | One line outcome |
-| workstream | The registered program workstream (not yet registered) |
+| workstream | The registered program workstream: `ROB_MECH` (D-249) |
 | milestone | ROB-M0 to ROB-M5, or B3 for setup |
 | status | The four columns in section 2 |
 | owner | A named person, or UNASSIGNED |
@@ -260,7 +317,9 @@ This is a description of the fields, not a second database. The generator reads 
 
 ## 7. Reporting to kritva-program
 
-Once registered, `status/status.json` reports the facts of each task in the program schema 2.0: implementation state, source commit, timestamps and evidence references. Hardware version and milestone association is carried in the approved task mapping or baseline metadata, not in unrecognised status fields. Program credit follows the program's rule: approved baseline task, passing evidence, recorded review, evidence commit and passing CI where applicable. A reported completion is not accepted progress.
+The repository and workstream are registered (D-249), but no status source is: `status/status.json` is not committed and ROB-MECH-006 is not started, so progress stays UNVERIFIED in the program view. The status schema has no PLANNING_ONLY value, so a generated report would not show that 053 and 054 may not start; section 4.6 is the record of that.
+
+Once the source is registered, `status/status.json` reports the facts of each task in the program schema 2.0: implementation state, source commit, timestamps and evidence references. Hardware version and milestone association is carried in the approved task mapping or baseline metadata, not in unrecognised status fields. Program credit follows the program's rule: approved baseline task, passing evidence, recorded review, evidence commit and passing CI where applicable. A reported completion is not accepted progress.
 
 ## 8. Changes to this register
 
