@@ -8,7 +8,7 @@
 | Status | PROPOSED |
 | Owner | Dinesh (program owner) |
 | Reviewer / Approver | Dinesh |
-| Version | 0.1.5 |
+| Version | 0.1.6 |
 | Last Updated | 2026-12-31 |
 | Authority | EVIDENCE for changes to this repository's planning baseline (role, not approval). Append only. |
 | Related Tasks / Milestones | All tasks and milestones |
@@ -60,6 +60,7 @@ This is the change record for the plan, not the program's change record. Nothing
 
 | ID | Date | Area | Change | Reason | Baseline impact | Commit | Author and reviewer |
 |---|---|---|---|---|---|---|---|
+| CL-040 | 2026-12-31 | Task | Recorded the start of ROB-MECH-053 and ROB-MECH-054: Execution NOT_STARTED to IN_PROGRESS, with an activation record for all five conditions in `TASKS.md` section 4.6 and `b5428f58c01bf71f08e3549790ac47fbe9d33349` as the technical reference for the corrections. Both stay PLANNING_ONLY, both reviewer roles stay open, and pull request #95 is not merged or accepted by this. Merge commits of earlier entries: CL-034 to CL-037 `caa1996cd33d80fa0082951db66323262299002a`, CL-038 and CL-039 `51c2d4b4084fe25098ef81dc9bc48952b9fa44b9` | Owner answer in chat, 2026-12-31: "Yes, start both", confirming the [direction on issue #96](https://github.com/KritvaOS/kritva-mechanical/issues/96#issuecomment-8242205881) | None. No baseline, V2 milestone, weight, credit, approval, gate or kritva-program record changed; the program inventory pin needs a follow-up. V2-M6 stays on HOLD | Pending | Drafted by Claude; review pending (Dinesh) |
 | CL-039 | 2026-12-31 | Task | Confirmed ROB-M1 as the milestone of ROB-MECH-053 and ROB-MECH-054, which CL-035 recorded as PROPOSED. They are still not part of the ROB-M1 required evidence | Owner answer in chat, 2026-12-31: "Yes, ROB-M1 for both" | None. No baseline, V2 milestone, weight, credit, approval, gate or kritva-program record changed; `MILESTONE.md` is unchanged and V2-M6 stays on HOLD | Pending | Drafted by Claude; review pending (Dinesh) |
 | CL-038 | 2026-12-31 | Task | Recorded an owner exception to activation condition 4 in `TASKS.md` section 4.6: work on ROB-MECH-053 and ROB-MECH-054 may start while the independent mechanical and electrical reviewer roles are open. Both roles still have to be filled, no criterion is waived, and this is not the instruction to start (condition 5) | Owner answer in chat, 2026-12-31: "Record exception". No rationale or expiry was stated | None. No baseline, V2 milestone, weight, credit, approval, gate or kritva-program record changed; `MILESTONE.md` is unchanged and V2-M6 stays on HOLD | Pending | Drafted by Claude; review pending (Dinesh) |
 | CL-037 | 2026-12-29 | README | Updated the registration, namespace, task-range, status-reporting and open-gate statements for D-249. No scope or ownership statement changed | The README still said the repository was unregistered and the hold was unchanged | None. No baseline, milestone, weight, credit, approval, gate or kritva-program record changed; V2-M6 stays on HOLD | Pending | Drafted by Claude; review pending (Dinesh) |

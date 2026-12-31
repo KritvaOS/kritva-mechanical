@@ -179,7 +179,7 @@ Accepting a milestone for planning does not mean its tasks are done, its evidenc
 
 ## 9. Tasks and Acceptance Criteria
 
-Tasks live in a single canonical register, [planning/TASKS.md](planning/TASKS.md), with one stable ID each (`ROB-MECH-001` to `ROB-MECH-054` are drafted; 053 and 054 are PLANNING_ONLY and not started). The ID family `ROB-MECH-NNN` is registered in kritva-program (D-249). A task earns credit only through an approved baseline entry, and none exists. Existing actuator task IDs (`ACT-INT`, `ACT-EMB`, `ACT-S`, `ACT-M`, `ACT-L`) are preserved and are not renumbered or reused here.
+Tasks live in a single canonical register, [planning/TASKS.md](planning/TASKS.md), with one stable ID each (`ROB-MECH-001` to `ROB-MECH-054` are drafted; 053 and 054 are PLANNING_ONLY). The ID family `ROB-MECH-NNN` is registered in kritva-program (D-249). A task earns credit only through an approved baseline entry, and none exists. Existing actuator task IDs (`ACT-INT`, `ACT-EMB`, `ACT-S`, `ACT-M`, `ACT-L`) are preserved and are not renumbered or reused here.
 
 Acceptance criteria live in [planning/ACCEPTANCE_CRITERIA.md](planning/ACCEPTANCE_CRITERIA.md), written to the program template. Work is not accepted because a file exists, a commit was made, a pull request merged or a local test passed. A task is done only when it meets the program definition of done: stable ID, testable criteria, merged through the required review, required checks passed on the exact closing commit, reviews recorded against that commit, documentation updated and evidence pointing at immutable references.
 
