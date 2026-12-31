@@ -1,0 +1,4 @@
+ROB-MECH-053 toolchain, 31 December 2026
+Python 3.13.18
+CadQuery 2.8.0 with OCP 7.9.3.1 and matplotlib 3.11.2, from PyPI in an isolated environment
+FreeCAD 26.3.0 (20261203) with OpenCascade 8.0.2, from conda-forge in an isolated environment (micromamba 2.10.0)
