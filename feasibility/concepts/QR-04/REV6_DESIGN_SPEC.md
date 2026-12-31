@@ -18,11 +18,11 @@ All dimensions above remain concept targets unless explicitly accepted in the pr
 |---|---:|---|
 | X | 620.0 mm | Forward / body length direction |
 | Y | 520.0 mm | Left / lateral direction |
-| Z | 819.5 mm | Up / height direction |
+| Z | 815.0 mm | Up / height direction |
 
 **Measurement method:** exported STEP was re-imported with CadQuery; the bounding box of the resulting assembly union was read. This is a reproducible software measurement of this geometry only. It is not a conformance check and not a native source measurement from Amar's Rev3 file.
 
-**Envelope reconciliation:** Model X=620 mm and Y=520 mm match the printed leg-extended plan target. Z=819.5 mm is generated static geometry only; no concept vertical target exists. The depicted 4×M5 + 2×Ø5 mm body mounting pattern is not treated as a released mounting interface.
+**Envelope reconciliation:** Model X=620 mm and Y=520 mm match the printed leg-extended plan target. Z=815.0 mm is generated static geometry only; no concept vertical target exists. The depicted 4×M5 + 2×Ø5 mm body mounting pattern is not treated as a released mounting interface.
 
 ## 3. Parametric assembly contents
 
@@ -36,7 +36,9 @@ The full named component list and conceptual maturity are in `REV6_DESIGN/PART_R
 
 12 revolute placeholders: HAA, HFE, KFE per FL/FR/RL/RR leg; ankle/foot actuation excluded from baseline.
 
-See `REV6_JOINT_FRAME_REGISTER.csv` for origin and axis vectors. All values are provisional visualization conventions. Zero pose, allowable range, sign, axis frame, hard stops, gear ratio, torque/speed, duty and thermal ratings require owner/source-controlled confirmation. The STEP is not kinematically constrained; it is a static assembly of solids.
+Frame and signs, decided by the owner on 2026-12-31: the front is +X and left is +Y, so FL is (+X, +Y), FR (+X, −Y), RL (−X, +Y) and RR (−X, −Y). Joint axes point the same way on the left and right: +X for HAA and +Y for HFE and KFE. One positive command therefore turns the left and right joints in the same direction.
+
+See `REV6_JOINT_FRAME_REGISTER.csv` for origin and axis vectors. All other values are provisional visualization conventions. Zero pose, allowable range, hard stops, gear ratio, torque/speed, duty and thermal ratings require owner/source-controlled confirmation. The STEP is not kinematically constrained; it is a static assembly of solids.
 
 ## 4A. Parametric joint-cartridge detail
 

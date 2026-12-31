@@ -58,8 +58,10 @@ def make_joint(asm, parts, center, radius=28, axis='Y', name='JOINT'):
     if axis=='X': u,v=Vector(0,1,0),Vector(0,0,1)
     elif axis=='Y': u,v=Vector(1,0,0),Vector(0,0,1)
     else: u,v=Vector(1,0,0),Vector(0,1,0)
+    # Visual pattern centred between the bore (0.25 R) and the flange edge (0.84 R), so no hole breaks an edge.
+    hole_offset=radius*(0.25+0.84)/2/2**0.5
     for idx,(su,sv) in enumerate([(1,1),(-1,1),(-1,-1),(1,-1)],1):
-        hole_ctr=face_center.add(u.multiply(su*radius*0.57)).add(v.multiply(sv*radius*0.57))
+        hole_ctr=face_center.add(u.multiply(su*hole_offset)).add(v.multiply(sv*hole_offset))
         hole=cylinder_axis(tuple(hole_ctr.toTuple()),radius*0.075,radius*0.18,axis)
         flange=flange.cut(hole)
     add(asm,parts,flange,name+'_OUTPUT_FLANGE','output flange envelope','Four-hole visual pattern only; bolt circle, thread, edge distance and fastener are TBD.')
@@ -76,9 +78,9 @@ def build_qr02():
     asm=cq.Assembly(name='QR-02_Standard_Quadruped')
     parts=[]
     add_block(asm,parts,(350,260,250),(0,0,352.5),'QR02-001_BODY','central body','CONCEPT_TARGET body envelope: 350 × 260 × 250 mm. Body origin at centre.')
-    add_block(asm,parts,(250,170,8),(0,0,228),'QR02-002_INTERNAL_TRAY','internal tray','Space reservation only; no PCB mounting / thermal interface released.')
-    for leg,(sx,sy) in enumerate([(-1,1),(1,1),(-1,-1),(1,-1)],1):
-        code={1:'FL',2:'FR',3:'RL',4:'RR'}[leg]
+    add_block(asm,parts,(250,170,8),(0,0,231.5),'QR02-002_INTERNAL_TRAY','internal tray','Space reservation only; no PCB mounting / thermal interface released.')
+    # Front is +X and left is +Y (D-192; confirmed by the owner 2026-12-31).
+    for code,sx,sy in [('FL',1,1),('FR',1,-1),('RL',-1,1),('RR',-1,-1)]:
         hip=(sx*140,sy*100,390)
         hip_hfe=(sx*140,sy*100,360)
         knee=(sx*180,sy*140,205)
@@ -88,7 +90,7 @@ def build_qr02():
         arm_link(asm,parts,hip_hfe,knee,38,36,f'QR02-{code}-L1_THIGH')
         make_joint(asm,parts,knee,22,'Y',f'QR02-{code}-J3_KFE')
         arm_link(asm,parts,knee,foot,32,30,f'QR02-{code}-L2_SHANK')
-        add_block(asm,parts,(70,60,18),(foot[0],foot[1],10),f'QR02-{code}-FOOT_PAD','replaceable foot pad','Foot-pad outer footprint is 70 × 60 mm; stance envelope target 520 × 480 mm measured to pad edges.')
+        add_block(asm,parts,(70,60,18),(foot[0],foot[1],9),f'QR02-{code}-FOOT_PAD','replaceable foot pad','Foot-pad outer footprint is 70 × 60 mm; stance envelope target 520 × 480 mm measured to pad edges.')
         add_block(asm,parts,(55,50,28),(hip[0],hip[1],hip[2]+25),f'QR02-{code}-HIP_COVER','joint cover','Simplified cosmetic/service envelope.')
     return asm,parts
 

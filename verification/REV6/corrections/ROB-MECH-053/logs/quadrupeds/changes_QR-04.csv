@@ -1,0 +1,119 @@
+item,field,before,after
+QR04-002_INTERNAL_TRAY,centre_mm,0 x 0 x 442,0 x 0 x 445
+QR04-FL-FOOT_PAD,centre_mm,-275 x 230 x 10,275 x 230 x 10
+QR04-FL-J1_HAA_BEARING_CARTRIDGE,centre_mm,-176.76 x 100 x 630,163.24 x 100 x 630
+QR04-FL-J1_HAA_KEEP_OUT_ENVELOPE,centre_mm,-170 x 100 x 630,170 x 100 x 630
+QR04-FL-J1_HAA_MOTOR_GEARCASE,centre_mm,-170 x 100 x 630,170 x 100 x 630
+QR04-FL-J1_HAA_OUTPUT_FLANGE,centre_mm,-157.78 x 100 x 630,182.22 x 100 x 630
+QR04-FL-J1_HAA_OUTPUT_FLANGE,hole_edge_ratio,1.0489,0.7381
+QR04-FL-J1_HAA_OUTPUT_SHAFT,centre_mm,-152.06 x 100 x 630,187.94 x 100 x 630
+QR04-FL-J2_HFE_BEARING_CARTRIDGE,centre_mm,-170 x 94.02 x 600,170 x 94.02 x 600
+QR04-FL-J2_HFE_KEEP_OUT_ENVELOPE,centre_mm,-170 x 100 x 600,170 x 100 x 600
+QR04-FL-J2_HFE_MOTOR_GEARCASE,centre_mm,-170 x 100 x 600,170 x 100 x 600
+QR04-FL-J2_HFE_OUTPUT_FLANGE,centre_mm,-170 x 110.81 x 600,170 x 110.81 x 600
+QR04-FL-J2_HFE_OUTPUT_FLANGE,hole_edge_ratio,1.0489,0.7381
+QR04-FL-J2_HFE_OUTPUT_SHAFT,centre_mm,-170 x 115.87 x 600,170 x 115.87 x 600
+QR04-FL-J3_KFE_BEARING_CARTRIDGE,centre_mm,-225 x 163.76 x 300,225 x 163.76 x 300
+QR04-FL-J3_KFE_KEEP_OUT_ENVELOPE,centre_mm,-225 x 170 x 300,225 x 170 x 300
+QR04-FL-J3_KFE_MOTOR_GEARCASE,centre_mm,-225 x 170 x 300,225 x 170 x 300
+QR04-FL-J3_KFE_OUTPUT_FLANGE,centre_mm,-225 x 181.28 x 300,225 x 181.28 x 300
+QR04-FL-J3_KFE_OUTPUT_FLANGE,hole_edge_ratio,1.0489,0.7381
+QR04-FL-J3_KFE_OUTPUT_SHAFT,centre_mm,-225 x 186.56 x 300,225 x 186.56 x 300
+QR04-FL-L1_THIGH,centre_mm,-197.5 x 135 x 450,197.5 x 135 x 450
+QR04-FL-L2_SHANK,centre_mm,-250 x 200 x 160,250 x 200 x 160
+QR04-FR-FOOT_PAD,centre_mm,275 x 230 x 10,275 x -230 x 10
+QR04-FR-J1_HAA_BEARING_CARTRIDGE,centre_mm,163.24 x 100 x 630,163.24 x -100 x 630
+QR04-FR-J1_HAA_KEEP_OUT_ENVELOPE,centre_mm,170 x 100 x 630,170 x -100 x 630
+QR04-FR-J1_HAA_MOTOR_GEARCASE,centre_mm,170 x 100 x 630,170 x -100 x 630
+QR04-FR-J1_HAA_OUTPUT_FLANGE,centre_mm,182.22 x 100 x 630,182.22 x -100 x 630
+QR04-FR-J1_HAA_OUTPUT_FLANGE,hole_edge_ratio,1.0489,0.7381
+QR04-FR-J1_HAA_OUTPUT_SHAFT,centre_mm,187.94 x 100 x 630,187.94 x -100 x 630
+QR04-FR-J2_HFE_BEARING_CARTRIDGE,centre_mm,170 x 94.02 x 600,170 x -105.98 x 600
+QR04-FR-J2_HFE_KEEP_OUT_ENVELOPE,centre_mm,170 x 100 x 600,170 x -100 x 600
+QR04-FR-J2_HFE_MOTOR_GEARCASE,centre_mm,170 x 100 x 600,170 x -100 x 600
+QR04-FR-J2_HFE_OUTPUT_FLANGE,centre_mm,170 x 110.81 x 600,170 x -89.19 x 600
+QR04-FR-J2_HFE_OUTPUT_FLANGE,hole_edge_ratio,1.0489,0.7381
+QR04-FR-J2_HFE_OUTPUT_SHAFT,centre_mm,170 x 115.87 x 600,170 x -84.13 x 600
+QR04-FR-J3_KFE_BEARING_CARTRIDGE,centre_mm,225 x 163.76 x 300,225 x -176.24 x 300
+QR04-FR-J3_KFE_KEEP_OUT_ENVELOPE,centre_mm,225 x 170 x 300,225 x -170 x 300
+QR04-FR-J3_KFE_MOTOR_GEARCASE,centre_mm,225 x 170 x 300,225 x -170 x 300
+QR04-FR-J3_KFE_OUTPUT_FLANGE,centre_mm,225 x 181.28 x 300,225 x -158.72 x 300
+QR04-FR-J3_KFE_OUTPUT_FLANGE,hole_edge_ratio,1.0489,0.7381
+QR04-FR-J3_KFE_OUTPUT_SHAFT,centre_mm,225 x 186.56 x 300,225 x -153.44 x 300
+QR04-FR-L1_THIGH,centre_mm,197.5 x 135 x 450,197.5 x -135 x 450
+QR04-FR-L2_SHANK,centre_mm,250 x 200 x 160,250 x -200 x 160
+QR04-OPTIONAL_SENSOR_POD,centre_mm,0 x 0 x 792,0 x 0 x 787.5
+QR04-RL-FOOT_PAD,centre_mm,-275 x -230 x 10,-275 x 230 x 10
+QR04-RL-J1_HAA_BEARING_CARTRIDGE,centre_mm,-176.76 x -100 x 630,-176.76 x 100 x 630
+QR04-RL-J1_HAA_KEEP_OUT_ENVELOPE,centre_mm,-170 x -100 x 630,-170 x 100 x 630
+QR04-RL-J1_HAA_MOTOR_GEARCASE,centre_mm,-170 x -100 x 630,-170 x 100 x 630
+QR04-RL-J1_HAA_OUTPUT_FLANGE,centre_mm,-157.78 x -100 x 630,-157.78 x 100 x 630
+QR04-RL-J1_HAA_OUTPUT_FLANGE,hole_edge_ratio,1.0489,0.7381
+QR04-RL-J1_HAA_OUTPUT_SHAFT,centre_mm,-152.06 x -100 x 630,-152.06 x 100 x 630
+QR04-RL-J2_HFE_BEARING_CARTRIDGE,centre_mm,-170 x -105.98 x 600,-170 x 94.02 x 600
+QR04-RL-J2_HFE_KEEP_OUT_ENVELOPE,centre_mm,-170 x -100 x 600,-170 x 100 x 600
+QR04-RL-J2_HFE_MOTOR_GEARCASE,centre_mm,-170 x -100 x 600,-170 x 100 x 600
+QR04-RL-J2_HFE_OUTPUT_FLANGE,centre_mm,-170 x -89.19 x 600,-170 x 110.81 x 600
+QR04-RL-J2_HFE_OUTPUT_FLANGE,hole_edge_ratio,1.0489,0.7381
+QR04-RL-J2_HFE_OUTPUT_SHAFT,centre_mm,-170 x -84.13 x 600,-170 x 115.87 x 600
+QR04-RL-J3_KFE_BEARING_CARTRIDGE,centre_mm,-225 x -176.24 x 300,-225 x 163.76 x 300
+QR04-RL-J3_KFE_KEEP_OUT_ENVELOPE,centre_mm,-225 x -170 x 300,-225 x 170 x 300
+QR04-RL-J3_KFE_MOTOR_GEARCASE,centre_mm,-225 x -170 x 300,-225 x 170 x 300
+QR04-RL-J3_KFE_OUTPUT_FLANGE,centre_mm,-225 x -158.72 x 300,-225 x 181.28 x 300
+QR04-RL-J3_KFE_OUTPUT_FLANGE,hole_edge_ratio,1.0489,0.7381
+QR04-RL-J3_KFE_OUTPUT_SHAFT,centre_mm,-225 x -153.44 x 300,-225 x 186.56 x 300
+QR04-RL-L1_THIGH,centre_mm,-197.5 x -135 x 450,-197.5 x 135 x 450
+QR04-RL-L2_SHANK,centre_mm,-250 x -200 x 160,-250 x 200 x 160
+QR04-RR-FOOT_PAD,centre_mm,275 x -230 x 10,-275 x -230 x 10
+QR04-RR-J1_HAA_BEARING_CARTRIDGE,centre_mm,163.24 x -100 x 630,-176.76 x -100 x 630
+QR04-RR-J1_HAA_KEEP_OUT_ENVELOPE,centre_mm,170 x -100 x 630,-170 x -100 x 630
+QR04-RR-J1_HAA_MOTOR_GEARCASE,centre_mm,170 x -100 x 630,-170 x -100 x 630
+QR04-RR-J1_HAA_OUTPUT_FLANGE,centre_mm,182.22 x -100 x 630,-157.78 x -100 x 630
+QR04-RR-J1_HAA_OUTPUT_FLANGE,hole_edge_ratio,1.0489,0.7381
+QR04-RR-J1_HAA_OUTPUT_SHAFT,centre_mm,187.94 x -100 x 630,-152.06 x -100 x 630
+QR04-RR-J2_HFE_BEARING_CARTRIDGE,centre_mm,170 x -105.98 x 600,-170 x -105.98 x 600
+QR04-RR-J2_HFE_KEEP_OUT_ENVELOPE,centre_mm,170 x -100 x 600,-170 x -100 x 600
+QR04-RR-J2_HFE_MOTOR_GEARCASE,centre_mm,170 x -100 x 600,-170 x -100 x 600
+QR04-RR-J2_HFE_OUTPUT_FLANGE,centre_mm,170 x -89.19 x 600,-170 x -89.19 x 600
+QR04-RR-J2_HFE_OUTPUT_FLANGE,hole_edge_ratio,1.0489,0.7381
+QR04-RR-J2_HFE_OUTPUT_SHAFT,centre_mm,170 x -84.13 x 600,-170 x -84.13 x 600
+QR04-RR-J3_KFE_BEARING_CARTRIDGE,centre_mm,225 x -176.24 x 300,-225 x -176.24 x 300
+QR04-RR-J3_KFE_KEEP_OUT_ENVELOPE,centre_mm,225 x -170 x 300,-225 x -170 x 300
+QR04-RR-J3_KFE_MOTOR_GEARCASE,centre_mm,225 x -170 x 300,-225 x -170 x 300
+QR04-RR-J3_KFE_OUTPUT_FLANGE,centre_mm,225 x -158.72 x 300,-225 x -158.72 x 300
+QR04-RR-J3_KFE_OUTPUT_FLANGE,hole_edge_ratio,1.0489,0.7381
+QR04-RR-J3_KFE_OUTPUT_SHAFT,centre_mm,225 x -153.44 x 300,-225 x -153.44 x 300
+QR04-RR-L1_THIGH,centre_mm,197.5 x -135 x 450,-197.5 x -135 x 450
+QR04-RR-L2_SHANK,centre_mm,250 x -200 x 160,-250 x -200 x 160
+register FL_HAA,origin_x_mm,-170,170
+register FL_HAA,assumption_note,Assumed roll axis X; owner must confirm frame and mirrored sign.,Roll axis +X on all four legs; front is +X (owner decision 2026-12-31).
+register FL_HFE,parent_link,HIP_CARRIER,FL_HIP_CARRIER
+register FL_HFE,origin_x_mm,-170,170
+register FL_HFE,assumption_note,Assumed pitch axis local ±Y; HAA/HFE stack order is provisional.,Pitch axis +Y on all four legs (owner decision 2026-12-31); HAA/HFE stack order is provisional.
+register FL_KFE,origin_x_mm,-225,225
+register FL_KFE,assumption_note,Assumed pitch axis local ±Y; joint range and hard stops TBD.,Pitch axis +Y on all four legs (owner decision 2026-12-31); joint range and hard stops TBD.
+register FR_HAA,origin_y_mm,100,-100
+register FR_HAA,assumption_note,Assumed roll axis X; owner must confirm frame and mirrored sign.,Roll axis +X on all four legs; front is +X (owner decision 2026-12-31).
+register FR_HFE,parent_link,HIP_CARRIER,FR_HIP_CARRIER
+register FR_HFE,origin_y_mm,100,-100
+register FR_HFE,assumption_note,Assumed pitch axis local ±Y; HAA/HFE stack order is provisional.,Pitch axis +Y on all four legs (owner decision 2026-12-31); HAA/HFE stack order is provisional.
+register FR_KFE,origin_y_mm,170,-170
+register FR_KFE,assumption_note,Assumed pitch axis local ±Y; joint range and hard stops TBD.,Pitch axis +Y on all four legs (owner decision 2026-12-31); joint range and hard stops TBD.
+register RL_HAA,origin_y_mm,-100,100
+register RL_HAA,assumption_note,Assumed roll axis X; owner must confirm frame and mirrored sign.,Roll axis +X on all four legs; front is +X (owner decision 2026-12-31).
+register RL_HFE,parent_link,HIP_CARRIER,RL_HIP_CARRIER
+register RL_HFE,origin_y_mm,-100,100
+register RL_HFE,axis_y,-1,1
+register RL_HFE,assumption_note,Assumed pitch axis local ±Y; HAA/HFE stack order is provisional.,Pitch axis +Y on all four legs (owner decision 2026-12-31); HAA/HFE stack order is provisional.
+register RL_KFE,origin_y_mm,-170,170
+register RL_KFE,axis_y,-1,1
+register RL_KFE,assumption_note,Assumed pitch axis local ±Y; joint range and hard stops TBD.,Pitch axis +Y on all four legs (owner decision 2026-12-31); joint range and hard stops TBD.
+register RR_HAA,origin_x_mm,170,-170
+register RR_HAA,assumption_note,Assumed roll axis X; owner must confirm frame and mirrored sign.,Roll axis +X on all four legs; front is +X (owner decision 2026-12-31).
+register RR_HFE,parent_link,HIP_CARRIER,RR_HIP_CARRIER
+register RR_HFE,origin_x_mm,170,-170
+register RR_HFE,axis_y,-1,1
+register RR_HFE,assumption_note,Assumed pitch axis local ±Y; HAA/HFE stack order is provisional.,Pitch axis +Y on all four legs (owner decision 2026-12-31); HAA/HFE stack order is provisional.
+register RR_KFE,origin_x_mm,225,-225
+register RR_KFE,axis_y,-1,1
+register RR_KFE,assumption_note,Assumed pitch axis local ±Y; joint range and hard stops TBD.,Pitch axis +Y on all four legs (owner decision 2026-12-31); joint range and hard stops TBD.
