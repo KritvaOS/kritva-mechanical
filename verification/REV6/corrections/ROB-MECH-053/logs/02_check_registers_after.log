@@ -1,0 +1,16 @@
+# Run on the corrected files
+# cmd: python3 -I check_registers.py <repo_root>
+# Python 3.13.18
+PASS QR-02: 12 joints, no child link repeated
+PASS QR-02: parent links that no row defines: ['BODY'] (expected ['BODY'])
+PASS QR-02: 12 of 12 child links reached from BODY
+PASS QR-02: joints whose links are not named for their own leg: []
+PASS QR-04: 12 joints, no child link repeated
+PASS QR-04: parent links that no row defines: ['BODY'] (expected ['BODY'])
+PASS QR-04: 12 of 12 child links reached from BODY
+PASS QR-04: joints whose links are not named for their own leg: []
+PASS DA-04: STEP is the file that was measured
+PASS DA-04 BASE_LEFT_DRIVE: origin [0.0, 270.0, 72.0], wheel centres [[-215.0, 270.0, 72.0], [215.0, 270.0, 72.0]]
+PASS DA-04 BASE_RIGHT_DRIVE: origin [0.0, -270.0, 72.0], wheel centres [[-215.0, -270.0, 72.0], [215.0, -270.0, 72.0]]
+RESULT: all checks passed
+# exit: 0

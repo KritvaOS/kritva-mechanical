@@ -26,7 +26,9 @@ All dimensions above remain concept targets unless explicitly accepted in the pr
 
 ## 3. Parametric assembly contents
 
-central body; four stacked hip carriers; thigh/shank members; knee envelopes; replaceable foot pad volumes; optional sensor pod reservation.
+central body; internal tray reservation; four stacked hip joint envelopes with covers; thigh/shank members; knee envelopes; replaceable foot pad volumes.
+
+Not modelled: the hip carriers that the joint register names (`FL_HIP_CARRIER` and so on, finding REV6-Q-04), and the optional top sensor module shown on the concept sheet (finding REV6-Q-06).
 
 The full named component list and conceptual maturity are in `REV6_DESIGN/PART_REGISTER.csv`. Geometry is a simplified envelope model. Joint/actuator spheres, bosses and cylinders are placeholders to reserve assembly space and visualize likely load-path locations; they are not actuator products or engineered joints.
 
