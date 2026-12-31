@@ -5,13 +5,13 @@
 | Document ID | KOS-MECH-AC |
 | Repository | `KritvaOS/kritva-mechanical` |
 | Document Type | Specification |
-| Status | PROPOSED (criteria version 0.1.1; version 0.1.0 was accepted as a working planning baseline on 2026-10-28, the 0.1.1 additions for tasks 043 to 052 are PROPOSED and not yet accepted; not an approved program acceptance record) |
+| Status | PROPOSED (criteria version 0.1.2; version 0.1.0 was accepted as a working planning baseline on 2026-10-28, the 0.1.1 additions for tasks 043 to 052 and the 0.1.2 additions for tasks 053 and 054 are PROPOSED and not yet accepted; not an approved program acceptance record) |
 | Owner | Dinesh (program owner) |
 | Reviewer / Approver | Dinesh; independent mechanical reviewer not yet identified (program decision PD-007 pending) |
-| Version | 0.1.1 |
-| Last Updated | 2026-10-30 |
+| Version | 0.1.2 |
+| Last Updated | 2026-12-29 |
 | Authority | AUTHORITATIVE for this repository's acceptance criteria (role, not approval). Criteria never grant program credit. |
-| Related Tasks / Milestones | ROB-MECH-001 to ROB-MECH-052; ROB-M0 to ROB-M5 |
+| Related Tasks / Milestones | ROB-MECH-001 to ROB-MECH-054; ROB-M0 to ROB-M5 |
 | Related Documents | [TASKS.md](TASKS.md), [MILESTONE.md](MILESTONE.md), [SANITY_PLAN.md](../verification/SANITY_PLAN.md), [REGRESSION_PLAN.md](../verification/REGRESSION_PLAN.md), [REVIEW_CHECKLIST.md](REVIEW_CHECKLIST.md); kritva-program [acceptance standard](https://github.com/KritvaOS/kritva-program/blob/main/v2/planning/ACCEPTANCE_STANDARD.md) and [criteria template](https://github.com/KritvaOS/kritva-program/blob/main/v2/planning/templates/ACCEPTANCE_CRITERIA.template.md) |
 
 ## Purpose
@@ -34,7 +34,7 @@ Excluded: actuator internals and their acceptance (owned by the actuator reposit
 | kritva-program commit standard | D-053; checker `scripts/security/check_commit_format.py` | Adoption for this repository is PROPOSED |
 | kritva-program status contract | Schema 2.0 | No hardware-version or phase fields unless the schema allows them |
 | Actuator repositories | Commit SHAs pinned in the interface control document when it is written (task ROB-MECH-011) | Values may be PROPOSED or placeholder and are labelled |
-| `ROB-MECH` prefix and `ROB-` namespace | PROPOSED | Registration is task ROB-MECH-001 |
+| `ROB-MECH` prefix and workstream `ROB_MECH` | Registered: kritva-program D-249, `d059f8fdd4e3806ef0c708ee123612746bb25f33` | Planning only; no baseline entry, weight or credit. D-249 does not name the wider `ROB-` namespace |
 
 ## 3. Functional criteria
 
@@ -257,6 +257,29 @@ These criteria cover tasks 043 to 052. They use evidence types C and R (and S fo
 | AC-052-01 | The decision record states the decision, date, decider and the evidence reviewed | R | NOT_RUN |
 | AC-052-02 | CAD and BOM tasks stay BLOCKED unless the record explicitly reopens robot mechanical work and the matching decision is recorded in kritva-program | R | NOT_RUN |
 
+### 3.9 Rev6 corrective engineering (PLANNING_ONLY, PROPOSED in version 0.1.2)
+
+These criteria cover tasks 053 and 054. They use evidence types S, C and R, and Sim only where it is used and labelled. No bench or physical evidence belongs to these tasks. "Done when" means the closing line of each finding in issues #96 to #100.
+
+| ID | Criterion (testable) | Verified by | Result |
+|---|---|---|---|
+| AC-053-01 | Each of the 20 findings assigned to 053 has a disposition, with evidence against its "Done when" line at the exact commit | S, R | NOT_RUN |
+| AC-053-02 | The baseline models are rebuilt and compared by geometry with the submitted STEP before any model is changed | S | NOT_RUN |
+| AC-053-03 | The corrected models rebuild with CadQuery 2.8.0 and the STEP files re-import in a second tool, with both logs stored | S | NOT_RUN |
+| AC-053-04 | `step_check.py`, `source_vs_step.py`, `registers_vs_step.py`, `connectivity.py` and `mech_numbers.py` are rerun on the corrected commit; `registers_vs_step.py` reports no OPPOSITE SIGN, and `connectivity.py` shows one connected assembly for DA-01 and for DA-04 | S, C | NOT_RUN |
+| AC-053-05 | A before and after table lists every changed dimension, axis and name, and a label and position table covers all 24 quadruped leg joints | S, R | NOT_RUN |
+| AC-053-06 | Every new value cites a source or a dated owner decision; a missing value is marked TBD | R | NOT_RUN |
+| AC-053-07 | The pull request review is recorded against the commit, and no High finding is marked Verified without a recorded check by a qualified independent mechanical reviewer who did not make the correction | R | NOT_RUN |
+| AC-053-08 | The change contains no quote, procurement, manufacturing drawing, release, fabrication, assembly, physical test, architecture selection or design freeze | R | NOT_RUN |
+| AC-054-01 | Each of the 13 findings assigned to 054 has a disposition, with evidence against its "Done when" line at the exact commit | S, R | NOT_RUN |
+| AC-054-02 | The baseline design-rule check is repeated with an official KiCad 10.0.9 package before the board is changed, and any difference is explained | S | NOT_RUN |
+| AC-054-03 | A native `.kicad_sch` exists and the electrical-rule check has no unexplained violation | S | NOT_RUN |
+| AC-054-04 | With zones refilled, the design-rule check reports 0 `shorting_items`, 0 `tracks_crossing` and no unexplained clearance error or unconnected item | S | NOT_RUN |
+| AC-054-05 | Schematic, netlist, pinout and board agree for all 96 pinout rows, 198 header pins and the three test points | S | NOT_RUN |
+| AC-054-06 | The board silkscreen and its plots carry the words NOT FOR FABRICATION, POWER-UP OR CONNECTION | S, R | NOT_RUN |
+| AC-054-07 | Electrical limits, connectors and all 44 load rows cite a datasheet or a dated owner decision and the power-budget tool runs with complete inputs; until then REV6-I-02 stays open and the values are TBD | C, R | NOT_RUN |
+| AC-054-08 | The pull request review is recorded against the commit; no Critical or High finding is marked Verified without a recorded check by a qualified independent electrical reviewer who did not make the correction; the change contains no quote, procurement, manufacturing output, PCB manufacture, assembly, connection or energization | R | NOT_RUN |
+
 ## 4. Milestone acceptance criteria
 
 A milestone closes only through an approved completion record. The exit criteria themselves are in [MILESTONE.md](MILESTONE.md); this table sets the evidence required. Tasks 043 to 052 are not part of any milestone's required evidence unless the owner decides so (see MILESTONE.md open decision 8).
@@ -299,6 +322,7 @@ An unimplemented gate exits non-zero and is never counted as a pass. A gate is N
 | Physical test | Tasks 039 to 042 | Controlled procedure and fixture, evidence per exact revision, independent acceptance |
 | Safety review | Any task touching a safety-gated function, and M3 to M5 | Recorded against the commit; required human reviews are never replaced by software checks |
 | Paper-only study | Tasks 043 to 052 | No CAD, BOM, quote, procurement, fabrication or physical test is produced; evidence is C and R only |
+| Digital corrective engineering | Tasks 053 and 054 | PLANNING_ONLY; no work before the activation conditions in [TASKS.md](TASKS.md) section 4.6 are met, then digital and analytical work only, within D-244 and D-249 |
 | Hold and authorisation | Tasks 020 to 042 | The matching decision is recorded in kritva-program before the task starts |
 
 Software checks, calculations and simulation never stand in for physical verification, and a physical-test criterion is never marked PASS from them.
@@ -331,7 +355,7 @@ Stricter rules for this repository: a task that needs a hold-reopening or fabric
 | Item | State | Approving decision |
 |---|---|---|
 | No Makefile, scripts, tests or workflows exist, so no gate is runnable | Accepted limitation until tasks 002 to 004 | None needed; stated here |
-| The `ROB-MECH` prefix and the `ROB-` namespace are unregistered | Criteria are PROPOSED until task 001 is decided | Pending owner decision |
+| The `ROB-MECH` prefix is registered as PLANNING_ONLY | Criteria stay PROPOSED and grant no credit; task 001 is decided but not yet accepted | kritva-program D-249 (2026-12-29) |
 | The independent mechanical and safety reviewer roles are unfilled | Criteria that need them cannot reach PASS | Program decision PD-007 pending |
 | Numeric targets, margins, tolerances and instrument accuracy are not yet fixed | Each is set when its task defines it; none is invented here | Set by the owning task |
 | Actuator source values may be placeholder or PROPOSED | Labelled in the interface control document | Actuator repository records |
