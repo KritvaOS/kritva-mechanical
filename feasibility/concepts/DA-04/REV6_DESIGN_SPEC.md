@@ -16,17 +16,17 @@ All dimensions above remain concept targets unless explicitly accepted in the pr
 
 | Axis | Bounding dimension | Coordinate interpretation |
 |---|---:|---|
-| X | 574.0 mm | Forward / body length direction |
+| X | 674.0 mm | Forward / body length direction |
 | Y | 1320.0 mm | Left / lateral direction |
 | Z | 1200.0 mm | Up / height direction |
 
 **Measurement method:** exported STEP was re-imported with CadQuery; the bounding box of the resulting assembly union was read. This is a reproducible software measurement of this geometry only. It is not a conformance check and not a native source measurement from Amar's Rev3 file.
 
-**Envelope reconciliation:** Model X=574 mm, Y=1,320 mm, Z=1,200 mm. If Y is the arm-to-arm full outboard span, it is 120 mm above the 1,200 mm width target. The two drive channels represent left and right wheel pairs across four physical wheel placeholders. Drive topology, wheel pairing, caster/idler role and contact plane remain owner inputs.
+**Envelope reconciliation:** Model X=674 mm, Y=1,320 mm, Z=1,200 mm. The base is 500 mm wide (Y) and 600 mm long (X), and the wheels reach 37 mm beyond each end of it. The torso is 400 mm wide (Y). If Y is the arm-to-arm full outboard span, it is 120 mm above the 1,200 mm width target. The two drive channels represent left and right wheel pairs across four physical wheel placeholders. Drive topology, wheel pairing, caster/idler role and contact plane remain owner inputs.
 
 ## 3. Parametric assembly contents
 
-mobile chassis; four wheel envelope placeholders; torso and head; two 4-DOF arms; battery/electronics reservation volumes.
+mobile chassis; four wheel envelope placeholders; torso support placeholder; torso and head; two 4-DOF arms; battery/electronics reservation volumes.
 
 The full named component list and conceptual maturity are in `REV6_DESIGN/PART_REGISTER.csv`. Geometry is a simplified envelope model. Joint/actuator spheres, bosses and cylinders are placeholders to reserve assembly space and visualize likely load-path locations; they are not actuator products or engineered joints.
 
@@ -34,7 +34,9 @@ The full named component list and conceptual maturity are in `REV6_DESIGN/PART_R
 
 8 revolute arm placeholders: shoulder yaw/pitch, elbow pitch, wrist pitch on each arm; 2 continuous drive channel placeholders. 2 optional gripper channels.
 
-See `REV6_JOINT_FRAME_REGISTER.csv` for origin and axis vectors. All values are provisional visualization conventions. Zero pose, allowable range, sign, axis frame, hard stops, gear ratio, torque/speed, duty and thermal ratings require owner/source-controlled confirmation. The STEP is not kinematically constrained; it is a static assembly of solids.
+Frame and signs, decided by the owner on 2026-12-31: the front is +X and left is +Y. Joint axes point the same way on the left and right arms, so one positive command turns both arms' joints in the same direction and a mirrored pose needs opposite commands. The wrist motion, pitch or roll, is not decided: the register says pitch (X) and the model shows a roll axis (Y).
+
+See `REV6_JOINT_FRAME_REGISTER.csv` for origin and axis vectors. All other values are provisional visualization conventions. Zero pose, allowable range, hard stops, gear ratio, torque/speed, duty and thermal ratings require owner/source-controlled confirmation. The STEP is not kinematically constrained; it is a static assembly of solids.
 
 ## 4A. Parametric joint-cartridge detail
 

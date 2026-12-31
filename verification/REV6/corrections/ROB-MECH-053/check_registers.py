@@ -1,7 +1,8 @@
 """Check the register corrections made under ROB-MECH-053. Standard library only; reads files, writes none.
 usage: check_registers.py <repo_root>
-Exit 0 when every check passes, 1 otherwise. Wheel centres come from logs/data/DA-04.json, which
-step_check.py measured from the submitted STEP. The script first confirms that the STEP is that file."""
+Exit 0 when every check passes, 1 otherwise. Wheel centres come from data/DA-04.json here, which
+step_check.py measured from the corrected STEP, or from the 28 December logs if that file is absent.
+The script first confirms that the STEP is the file that was measured."""
 import csv, hashlib, json, sys
 from pathlib import Path
 
@@ -38,8 +39,27 @@ for concept in ("QR-02", "QR-04"):
              if any(n != "BODY" and n[:3] != r["joint_id"][:3] for n in (r["parent_link"], r["child_link"]))]
     report(not mixed, f"{concept}: joints whose links are not named for their own leg: {mixed}")
 
+# REV6-Q-01 and Q-02: leg names match their quadrant, and paired axes point the same way left and right.
+SIDES = {"FL": (1, 1), "FR": (1, -1), "RL": (-1, 1), "RR": (-1, -1)}
+for concept in ("QR-02", "QR-04"):
+    wrong = [r["joint_id"] for r in rows(concept) if any(
+        float(r[f"origin_{a}_mm"]) * s <= 0 for a, s in zip("xy", SIDES[r["joint_id"][:2]]))]
+    report(not wrong, f"{concept}: joints outside the quadrant of their label: {wrong}")
+
+# REV6-Q-02 and A-02: a left joint and its right partner have the same axis vector.
+for concept in ("DA-01", "DA-04", "QR-02", "QR-04"):
+    axis = {r["joint_id"]: tuple(float(r[f"axis_{a}"]) for a in "xyz") for r in rows(concept)}
+    partner = {j: j.replace("LEFT", "RIGHT") if "LEFT" in j else j[:1].replace("L", "R") + j[1:] if concept[0] == "D"
+               else j[0] + j[1].replace("L", "R") + j[2:] for j in axis}
+    pairs = {j: k for j, k in partner.items() if j != k}
+    odd = [j for j, k in pairs.items() if axis[j] != axis[k]]
+    report(len(pairs) == len(axis) // 2 and not odd, f"{concept}: {len(pairs)} left and right pairs, unequal axes: {odd}")
+
 # REV6-N-06: each DA-04 drive origin is the midpoint of its two wheel centres.
-data = json.loads((root / "verification/REV6/logs/data/DA-04.json").read_text(encoding="utf-8"))
+measured = root / "verification/REV6/corrections/ROB-MECH-053/data/DA-04.json"
+if not measured.exists():
+    measured = root / "verification/REV6/logs/data/DA-04.json"
+data = json.loads(measured.read_text(encoding="utf-8"))
 step = concepts / "DA-04/REV6_DESIGN/DA-04_REV6_ASSEMBLY.step"
 report(hashlib.sha256(step.read_bytes()).hexdigest() == data["step_sha256"], "DA-04: STEP is the file that was measured")
 joints = {r["joint_id"]: r for r in rows("DA-04")}

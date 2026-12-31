@@ -1,0 +1,5 @@
+# cmd: freecadcmd scripts/freecad_reimport.py
+FreeCAD 26.3.0 OCC 8.0.2
+DA-01 null False valid True solids 44 solids failing BOP check 0 volume_mm3 12934463.8 closed True bbox [-125.0, 125.0, -455.0, 455.0, 0.0, 400.0]
+DA-04 null False valid True solids 66 solids failing BOP check 0 volume_mm3 126460805.1 closed True bbox [-337.0, 337.0, -660.0, 660.0, 0.0, 1200.0]
+DONE

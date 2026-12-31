@@ -1,0 +1,5 @@
+# cmd: connectivity.py <repo_root> DA-01   (script unchanged from verification/REV6/logs/scripts)
+DA-01 physical solids 37 connected groups (gap <= 0.01 mm): 3
+  group 1 16 solids ['DA01-L-J1_SHOULDER_MOTOR_GEARCASE', 'DA01-L-J1_SHOULDER_BEARING_CARTRIDGE', 'DA01-L-J1_SHOULDER_OUTPUT_FLANGE', '...', 'DA01-L-TOOL_FLANGE', 'DA01-L-OPTIONAL_GRIPPER'] | nearest other group: (42.0, 'DA01-L-A1_UPPER_ARM', 'DA01-003_TOP_COVER')
+  group 2 16 solids ['DA01-R-J1_SHOULDER_MOTOR_GEARCASE', 'DA01-R-J1_SHOULDER_BEARING_CARTRIDGE', 'DA01-R-J1_SHOULDER_OUTPUT_FLANGE', '...', 'DA01-R-TOOL_FLANGE', 'DA01-R-OPTIONAL_GRIPPER'] | nearest other group: (42.0, 'DA01-R-A1_UPPER_ARM', 'DA01-003_TOP_COVER')
+  group 3 5 solids ['DA01-001_BASE_PLATE', 'DA01-002_CENTRAL_ENCLOSURE', 'DA01-003_TOP_COVER', 'DA01-OPTIONAL-MAST', 'DA01-OPTIONAL-CAMERA'] | nearest other group: (42.0, 'DA01-003_TOP_COVER', 'DA01-L-A1_UPPER_ARM')

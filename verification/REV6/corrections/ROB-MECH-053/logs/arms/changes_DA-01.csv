@@ -1,0 +1,21 @@
+item,field,before,after
+DA01-001_BASE_PLATE,size_mm,300 x 250 x 12,250 x 300 x 12
+DA01-002_CENTRAL_ENCLOSURE,size_mm,240 x 190 x 215,190 x 240 x 215
+DA01-003_TOP_COVER,size_mm,230 x 180 x 8,180 x 230 x 8
+DA01-004_ELECTRONICS_RESERVATION,size_mm,150 x 100 x 18,100 x 150 x 18
+DA01-L-J1_SHOULDER_OUTPUT_FLANGE,hole_edge_ratio,1.0489,0.7381
+DA01-L-J2_ELBOW_OUTPUT_FLANGE,hole_edge_ratio,1.0489,0.7381
+DA01-L-J3_WRIST_OUTPUT_FLANGE,hole_edge_ratio,1.0489,0.7381
+DA01-OPTIONAL-MAST,centre_mm,0 x 0 x 340,0 x 0 x 307.5
+DA01-OPTIONAL-MAST,size_mm,22 x 22 x 80,22 x 22 x 145
+DA01-R-J1_SHOULDER_OUTPUT_FLANGE,hole_edge_ratio,1.0489,0.7381
+DA01-R-J2_ELBOW_OUTPUT_FLANGE,hole_edge_ratio,1.0489,0.7381
+DA01-R-J3_WRIST_OUTPUT_FLANGE,hole_edge_ratio,1.0489,0.7381
+register L_ELBOW,assumption_note,"Axis is a visualization convention; confirm sign, frame and zero with owner before motion constraints.",Front is +X and axes point the same way on both arms (owner decision 2026-12-31); confirm zero with owner before motion constraints.
+register L_SHOULDER,assumption_note,"Axis is a visualization convention; confirm sign, frame and zero with owner before motion constraints.",Front is +X and axes point the same way on both arms (owner decision 2026-12-31); confirm zero with owner before motion constraints.
+register L_WRIST,assumption_note,"Axis is a visualization convention; confirm sign, frame and zero with owner before motion constraints.","Front is +X and axes point the same way on both arms (owner decision 2026-12-31); wrist motion, pitch or roll, is not decided; confirm zero with owner before motion constraints."
+register R_ELBOW,axis_x,-1,1
+register R_ELBOW,assumption_note,"Axis is a visualization convention; confirm sign, frame and zero with owner before motion constraints.",Front is +X and axes point the same way on both arms (owner decision 2026-12-31); confirm zero with owner before motion constraints.
+register R_SHOULDER,assumption_note,"Axis is a visualization convention; confirm sign, frame and zero with owner before motion constraints.",Front is +X and axes point the same way on both arms (owner decision 2026-12-31); confirm zero with owner before motion constraints.
+register R_WRIST,axis_x,-1,1
+register R_WRIST,assumption_note,"Axis is a visualization convention; confirm sign, frame and zero with owner before motion constraints.","Front is +X and axes point the same way on both arms (owner decision 2026-12-31); wrist motion, pitch or roll, is not decided; confirm zero with owner before motion constraints."

@@ -13,6 +13,7 @@ DA04-DRIVE-END-1-1,drive end envelope,concept solid,TBD_OWNER,NOT_DEFINED,Four w
 DA04-1-SIDE_DRIVE_BAY,drive bay,concept solid,TBD_OWNER,NOT_DEFINED,Two drive channels total; braking and feedback interfaces TBD.
 DA04-003_TORSO,torso assembly,concept solid,TBD_OWNER,NOT_DEFINED,Concept torso width 400 mm; vertical placement is an assumed neutral arrangement.
 DA04-004_TORSO_BASE_PLATE,torso base plate,concept solid,TBD_OWNER,NOT_DEFINED,Interface to mobile chassis is provisional.
+DA04-007_TORSO_SUPPORT,torso support envelope,concept solid,TBD_OWNER,NOT_DEFINED,"Placeholder for the load path from torso to chassis; section, material, fasteners and strength TBD."
 DA04-005_NECK_FIXED,fixed neck,concept solid,TBD_OWNER,NOT_DEFINED,Head pan DOF excluded from current study baseline.
 DA04-006_FIXED_HEAD,fixed head housing,concept solid,TBD_OWNER,NOT_DEFINED,Top at 1180 mm; sensor package optional / unresolved.
 DA04-OPTIONAL_SENSOR_MOUNT,optional sensor mount,concept solid,TBD_OWNER,NOT_DEFINED,Sensor mount provision only; no camera selected; top at 1200 mm.
