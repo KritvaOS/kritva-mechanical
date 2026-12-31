@@ -8,8 +8,8 @@
 | Status | PROPOSED |
 | Owner | Dinesh (program owner) |
 | Reviewer / Approver | Dinesh |
-| Version | 0.1.4 |
-| Last Updated | 2026-12-29 |
+| Version | 0.1.5 |
+| Last Updated | 2026-12-31 |
 | Authority | EVIDENCE for changes to this repository's planning baseline (role, not approval). Append only. |
 | Related Tasks / Milestones | All tasks and milestones |
 | Related Documents | [MILESTONE.md](MILESTONE.md), [TASKS.md](TASKS.md), [ACCEPTANCE_CRITERIA.md](ACCEPTANCE_CRITERIA.md), [REVIEW_CHECKLIST.md](REVIEW_CHECKLIST.md), [GIT_COMMIT_STEP.md](GIT_COMMIT_STEP.md), [SANITY_PLAN.md](../verification/SANITY_PLAN.md), [REGRESSION_PLAN.md](../verification/REGRESSION_PLAN.md), [README.md](../README.md) |
@@ -60,6 +60,8 @@ This is the change record for the plan, not the program's change record. Nothing
 
 | ID | Date | Area | Change | Reason | Baseline impact | Commit | Author and reviewer |
 |---|---|---|---|---|---|---|---|
+| CL-039 | 2026-12-31 | Task | Confirmed ROB-M1 as the milestone of ROB-MECH-053 and ROB-MECH-054, which CL-035 recorded as PROPOSED. They are still not part of the ROB-M1 required evidence | Owner answer in chat, 2026-12-31: "Yes, ROB-M1 for both" | None. No baseline, V2 milestone, weight, credit, approval, gate or kritva-program record changed; `MILESTONE.md` is unchanged and V2-M6 stays on HOLD | Pending | Drafted by Claude; review pending (Dinesh) |
+| CL-038 | 2026-12-31 | Task | Recorded an owner exception to activation condition 4 in `TASKS.md` section 4.6: work on ROB-MECH-053 and ROB-MECH-054 may start while the independent mechanical and electrical reviewer roles are open. Both roles still have to be filled, no criterion is waived, and this is not the instruction to start (condition 5) | Owner answer in chat, 2026-12-31: "Record exception". No rationale or expiry was stated | None. No baseline, V2 milestone, weight, credit, approval, gate or kritva-program record changed; `MILESTONE.md` is unchanged and V2-M6 stays on HOLD | Pending | Drafted by Claude; review pending (Dinesh) |
 | CL-037 | 2026-12-29 | README | Updated the registration, namespace, task-range, status-reporting and open-gate statements for D-249. No scope or ownership statement changed | The README still said the repository was unregistered and the hold was unchanged | None. No baseline, milestone, weight, credit, approval, gate or kritva-program record changed; V2-M6 stays on HOLD | Pending | Drafted by Claude; review pending (Dinesh) |
 | CL-036 | 2026-12-29 | Criteria | Added criteria version 0.1.2: AC-053-01 to AC-053-08 and AC-054-01 to AC-054-08 in new section 3.9, and one specialised-gate row. Updated the prefix dependency and limitation rows for D-249. No existing criterion changed | Every task needs testable criteria before it can be activated | None. No baseline, milestone, weight, credit, approval, gate or kritva-program record changed; V2-M6 stays on HOLD | Pending | Drafted by Claude; review pending (Dinesh) |
 | CL-035 | 2026-12-29 | Task | Added ROB-MECH-053 (Rev6 mechanical corrections) and ROB-MECH-054 (Rev6 KMECH-CIB-16 board corrections) as PLANNING_ONLY, NOT_STARTED: register section 3.9, definitions and activation conditions in section 4.6. Milestone association with ROB-M1 is PROPOSED and `MILESTONE.md` is unchanged. IDs 001 to 052 and their statuses are unchanged | Owner request of 2026-12-29; subjects from section 6 of the merged program reopening proposal and issues #96 to #100 | None. No baseline, milestone, weight, credit, approval, gate or kritva-program record changed; V2-M6 stays on HOLD | Pending | Drafted by Claude; review pending (Dinesh) |
@@ -124,8 +126,8 @@ These are not changes; they are decisions the plan is waiting on. Each becomes a
 13. Whether `RISKS_AND_DEPENDENCIES.md` and the other files in the ChatGPT target structure should be added; they are not part of the nine requested files and are not created. (`AGENTS.md` was added later under ROB-MECH-002.)
 14. Decide the open artwork and definition items: torso width and adjustable mast (DA-01, DA-03, DA-06); body mounting interface and adjustable sensor module (QR-04, QR-05, QR-06); QR-06 joint axis directions and limits and the slip ring drawn at the body interface (the joint names Hip Yaw and Knee Pitch are decided, CL-030); optional sensors on QR-01, QR-02 and LiDAR on DA-03, DA-05; the weight, payload and reach targets and the other findings in `feasibility/CONCEPT_VARIATION_AUDIT.md` section 6; whether to adopt a two-level study (all 12 first pass, shortlist deeper). The four text fixes from the earlier index are done (CL-030). (DA-04 and DA-06 approval is recorded in CL-028.)
 15. Remove the stray root file `1` from tracking (`git rm 1`). The 12 superseded `.svg` files were removed by the owner; this session cannot delete files on the owner's computer.
-16. Name the qualified independent mechanical reviewer (ROB-MECH-053) and electrical reviewer (ROB-MECH-054), and confirm the PROPOSED association of both tasks with ROB-M1.
-17. Pin the merged `planning/TASKS.md` in kritva-program `v2/tracking/planning_inventory.json` as PLANNING_ONLY, in a separate kritva-program pull request.
+16. Name the qualified independent mechanical reviewer (ROB-MECH-053) and electrical reviewer (ROB-MECH-054), and confirm the PROPOSED association of both tasks with ROB-M1. The ROB-M1 association was confirmed on 2026-12-31 (CL-039). The reviewers are still to be named; work may start before that (CL-038). Also open: the rationale and the expiry or review condition of that exception.
+17. Pin the merged `planning/TASKS.md` in kritva-program `v2/tracking/planning_inventory.json` as PLANNING_ONLY, in a separate kritva-program pull request. Done on 2026-12-31 by kritva-program pull request #353, at `caa1996cd33d80fa0082951db66323262299002a`. The pin needs to move after each later change to `TASKS.md`.
 
 ## 6. Maintenance
 

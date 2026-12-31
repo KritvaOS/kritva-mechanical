@@ -8,8 +8,8 @@
 | Status | PROPOSED, PLANNING_ONLY (the `ROB-MECH` prefix and workstream `ROB_MECH` are registered in kritva-program by D-249, 2026-12-29; no task is baselined, weighted or credited) |
 | Owner | Dinesh (program owner) |
 | Reviewer / Approver | Dinesh; independent mechanical reviewer not yet identified (program decision PD-007 pending) |
-| Version | 0.1.1 |
-| Last Updated | 2026-12-29 |
+| Version | 0.1.2 |
+| Last Updated | 2026-12-31 |
 | Authority | AUTHORITATIVE for this repository's local task records (role, not approval). INPUT to `status/status.json` once that exists. Not the program baseline. |
 | Related Tasks / Milestones | ROB-MECH-001 to ROB-MECH-054; ROB-M0 to ROB-M5; alignment batch B3 |
 | Related Documents | [MILESTONE.md](MILESTONE.md), [README.md](../README.md); kritva-program [acceptance standard](https://github.com/KritvaOS/kritva-program/blob/main/v2/planning/ACCEPTANCE_STANDARD.md) |
@@ -141,7 +141,7 @@ Tasks 043 to 052 cover the dual-arm versus legged comparative feasibility study 
 
 ### 3.9 Rev6 corrective engineering (PLANNING_ONLY; added 2026-12-29)
 
-Tasks 053 and 054 correct the Rev6 preliminary digital package ([pull request #95](https://github.com/KritvaOS/kritva-mechanical/pull/95)). Their subjects come from section 6 of the program's [merged reopening proposal](https://github.com/KritvaOS/kritva-program/blob/d059f8fdd4e3806ef0c708ee123612746bb25f33/v2/planning/MECHANICAL_WORKSTREAM_REOPENING_PROPOSAL.md) and from issues [#96](https://github.com/KritvaOS/kritva-mechanical/issues/96) to [#100](https://github.com/KritvaOS/kritva-mechanical/issues/100). Workstream `ROB_MECH`. Milestone association is PROPOSED: both under ROB-M1, because the four assemblies are feasibility concepts and D-249 selects no architecture. They are not part of the ROB-M1 required evidence.
+Tasks 053 and 054 correct the Rev6 preliminary digital package ([pull request #95](https://github.com/KritvaOS/kritva-mechanical/pull/95)). Their subjects come from section 6 of the program's [merged reopening proposal](https://github.com/KritvaOS/kritva-program/blob/d059f8fdd4e3806ef0c708ee123612746bb25f33/v2/planning/MECHANICAL_WORKSTREAM_REOPENING_PROPOSAL.md) and from issues [#96](https://github.com/KritvaOS/kritva-mechanical/issues/96) to [#100](https://github.com/KritvaOS/kritva-mechanical/issues/100). Workstream `ROB_MECH`. Milestone association: both under ROB-M1, confirmed by the owner on 2026-12-31 ("Yes, ROB-M1 for both"), because the four assemblies are feasibility concepts and D-249 selects no architecture. They are not part of the ROB-M1 required evidence.
 
 Both tasks are **PLANNING_ONLY**, with no program weight, baseline entry or credit. Here the label also means that neither may start until the activation conditions in section 4.6 are met. In the program inventory it means no weight and no credit, and it stays on a task after work starts.
 
@@ -264,6 +264,17 @@ The leg-name edit in the CIB-16 load schedule belongs to finding REV6-Q-01 (053)
 3. Pull request #95 is merged, or the owner names another baseline commit.
 4. The qualified independent reviewer for the task is named, or the owner records that work may start with the role open. Section 6 of the merged proposal lists this review among the conditions for starting. In every case a Critical or High finding stays Fixed, not Verified, until that reviewer, who did not make the correction, records the check.
 5. The owner gives the instruction to start, recorded in issue #96 or in a changelog entry.
+
+**Owner exception to condition 4 (2026-12-31).** Work on ROB-MECH-053 and ROB-MECH-054 may start while the independent mechanical and electrical reviewer roles are open.
+
+| Field | Value |
+|---|---|
+| Decided by | Dinesh (owner), in chat, 2026-12-31: "Record exception", answering a question that asked for the independent mechanical and electrical reviewers or an exception |
+| Scope | Condition 4 only, for ROB-MECH-053 (mechanical reviewer) and ROB-MECH-054 (electrical reviewer) |
+| Still required | Both roles stay open and still have to be filled. The person who makes a correction does not verify it. A Critical or High finding stays Fixed, not Verified, until a qualified independent reviewer records the check. No criterion is waived, AC-053-07 and AC-054-08 included, and neither task is COMPLETE without the reviews its criteria and the table above require |
+| Not covered | Conditions 3 and 5, the merge or acceptance of pull request #95, and every activity that D-244 and D-249 leave unauthorized |
+| Rationale | Not stated by the owner |
+| Expiry or review condition | Not stated by the owner |
 
 **Why these are not duplicates.**
 
