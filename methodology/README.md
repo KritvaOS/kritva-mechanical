@@ -13,7 +13,7 @@ This proposal answers the task brief "Establish Reproducible Open-Source Mechani
 
 `AGENTS.md` and `docs/CAD_WORKFLOW.md` (section 2) state that mechanical work is on HOLD under program decision D-003. `docs/CAD_WORKFLOW.md` also says no CAD application may be used to create geometry, including training or demonstration geometry, and lists "FEA and CAD-based simulation" as HOLD. `planning/CHANGELOG.md` records that D-249 (2026-12-29) lifted the blanket hold for digital and analytical engineering only, and that the repository wording has not yet been updated.
 
-This study uses a **third-party open model, not Kritva robot geometry**, so we read it as a tooling and methodology exercise. That reading is ours and is not confirmed. Until the owner confirms it, this PR is docs only, and Phase 1 onward (section 9) must not start. Question 1 in section 8 asks for the decision. The brief's task ID, if any, is also unknown: `CONTRIBUTING.md` says work matching no task needs one added first, so the commit uses `Tasks: None (docs: proposal)`.
+This study uses a **third-party open model, not Kritva robot geometry**, so we read it as a tooling and methodology exercise. That reading was ours. On 2027-01-01 Intern1 relayed in the project thread that the owner has approved a third-party model study. That approval is second-hand: no owner message, decision record or changelog entry is linked here, and it does not cover Kritva robot geometry or any other held work. Until it is recorded (question 1 in section 8), this PR stays docs only, and Phase 0 onward (section 9) waits for an explicit go-ahead from the requester. The brief's task ID, if any, is also unknown: `CONTRIBUTING.md` says work matching no task needs one added first, so the commit uses `Tasks: None (docs: proposal)`.
 
 ## 1. Understanding of the objective
 
@@ -171,9 +171,9 @@ These numbers are placeholders. They are set after running the baseline at least
 
 ## 8. Open questions for the owner
 
-1. **Hold.** Is a methodology study on a third-party model allowed under D-003 and D-249, or does it need a decision record first? Which wording in `docs/CAD_WORKFLOW.md` should change?
+1. **Hold.** Status: approval of a third-party model study was relayed by Intern1 on 2027-01-01, not seen directly. Still open: where the owner records it (decision reference or changelog entry), and which wording in `docs/CAD_WORKFLOW.md` should change so that it no longer says all FEA and CAD work is on hold.
 2. **Task and milestone.** Should a `ROB-MECH-NNN` task and milestone be added? We made none, and the changelog needs an entry if so.
-3. **Model set.** Can Duet screen and, if licensing and file-format checks pass, validate the workflow on at least two and preferably three distinct third-party mechanical models (for example a link/bracket, a joint/actuator subassembly and a small arm/limb assembly)? If three are not feasible, what prevents it, and what two-model coverage is achievable?
+3. **Model set.** Can the contributor running this workflow screen and, if licensing and file-format checks pass, validate the workflow on at least two and preferably three distinct third-party mechanical models (for example a link/bracket, a joint/actuator subassembly and a small arm/limb assembly)? If three are not feasible, what prevents it, and what two-model coverage is achievable?
 4. **Model choice.** Is the SO-ARM100 family acceptable as one candidate, or does Kritva prefer an actuator or leg model closer to its platform?
 5. **Model fallback.** If no suitable model has a clear licence on its CAD files, is a download-only approach acceptable?
 6. **Tool scoring.** Reuse the weights and pass/fail checks proposed in `docs/CAD_WORKFLOW.md` section 5?
