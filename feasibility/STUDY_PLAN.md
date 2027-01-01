@@ -63,7 +63,7 @@ The platform demonstration context includes Kritva Core, Nexus, Edge, Sense, Mot
 
 CAD and BOM fields are templates or TBD only. No procurement or fabrication commitments are permitted.
 
-D-003 remains in effect throughout this study. Passing a checkpoint does not release the HOLD.
+This study remains paper-only under its registered task scope. D-255 separately permits CAD and analytical engineering under owner-cleared tasks, but does not expand this study or authorize CAD within tasks 043 to 052. Passing a checkpoint does not authorize design release or physical work.
 
 ## 4. Robot Concepts
 
