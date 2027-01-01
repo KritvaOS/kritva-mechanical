@@ -8,7 +8,7 @@
 | Status | PROPOSED (accepted by the owner as a working planning baseline on 2026-10-28; owner statement made in a working session, not yet recorded in kritva-program) |
 | Owner | Dinesh (program owner) |
 | Reviewer / Approver | Dinesh for planning acceptance; independent mechanical reviewer not yet identified (program reviewer roles are pending decision PD-007) |
-| Version | 0.1.1 |
+| Version | 0.1.2 |
 | Last Updated | 2027-01-01 |
 | Authority | AUTHORITATIVE for this repository's milestone definitions (role, not approval). Not a program baseline entry. |
 | Related Tasks / Milestones | ROB-M0 to ROB-M5; tasks are defined in `TASKS.md` (PLANNED) |
@@ -53,14 +53,14 @@ All milestones are NOT_STARTED. No percentage or count of completion is recorded
 
 | ID | Title | Objective | Exit evidence (summary) | Depends on | Authorisation beyond planning |
 |---|---|---|---|---|---|
-| ROB-M0 | Requirements baseline | Freeze the ROB-A0 configuration and mechanical requirements | Approved requirements, load cases, first interface control document, initial risk register | Registered workstream and ID prefix | None needed for document work |
+| ROB-M0 | Requirements baseline | Compare the robot concepts, then freeze the ROB-A0 configuration and mechanical requirements | Approved requirements, load cases, first interface control document, initial risk register | Registered workstream and ID prefix | None needed for document work |
 | ROB-M1 | Architecture | Settle the frame, torso, limb and joint architecture | Reviewed architecture documents, interface definitions, mass budget and CAD skeleton | ROB-M0 | Digital CAD permitted under D-255; design review required |
 | ROB-M2 | Detailed design | Complete the initial mechanical design | Reviewed CAD, design-review drawings, draft BOM and engineering calculations | ROB-M1 | Digital design permitted under D-255; manufacturing release is not |
 | ROB-M3 | Fabrication readiness | Establish manufacturing and assembly readiness | Proposed manufacturing package, tolerances, procurement list and inspection plan | ROB-M2 | Separate written authorization required before quotes, procurement or fabrication |
 | ROB-M4 | Assembly and inspection | Assemble the authorised prototype and inspect it | Inspection records, dimensional results, deviation register | ROB-M3, actuator inputs | Needs fabrication authority and open safety gates handled |
 | ROB-M5 | Mechanical verification | Verify the assembly against its requirements | Test records, defect closure, independent acceptance | ROB-M4 | Needs controlled test fixture, procedures and independent safety review |
 
-**Feasibility study association (PROPOSED, 2026-10-30).** Task ROB-MECH-043 is associated with ROB-M0 and tasks ROB-MECH-044 to 052 with ROB-M1 (see [TASKS.md](TASKS.md) section 3.8 and the [feasibility study](../feasibility/STUDY_PLAN.md)). This is paper work and changes no objective, entry criterion, exit criterion, sequence or gate. The milestones can close without these tasks unless the owner decides otherwise (open decision 8). The study does not lift the mechanical hold.
+**Feasibility study association (owner approval, 2027-01-01).** Tasks ROB-MECH-043 to 052 are part of ROB-M0 (see [TASKS.md](TASKS.md) section 3.8 and the [feasibility study](../feasibility/STUDY_PLAN.md)). The owner's decision on the study recommendation feeds the ROB-A0 definition, so task 007 depends on 052. Tasks 053 to 055 (the Rev6 package and its corrections) are study evidence under ROB-M0 and are not required for it to close. No gate is lifted by this association.
 
 ## 4. Milestone records
 
@@ -70,21 +70,22 @@ Every milestone closes only through an approved `COMPLETION_RECORD.md` built fro
 
 ### ROB-M0 Requirements baseline
 
-**Objective.** Fix what the first robot configuration (ROB-A0) must do mechanically, in measurable terms, before any architecture or CAD starts.
+**Objective.** Compare the robot concepts, record the owner's choice, then fix what the first robot configuration (ROB-A0) must do mechanically, in measurable terms, before any ROB-A0 architecture or CAD starts.
 
 **In scope.**
+- The comparative feasibility study (tasks 043 to 052): a shortlist of two dual-arm and two legged concepts, or a documented shortfall, and the owner's decision.
 - Define the ROB-A0 configuration: body segments, degrees of freedom per joint and the intended use, with numeric targets (height, mass, payload, reach, speed, range of motion) each carrying a unit and a source.
 - Mechanical requirements with stable IDs, a verification method each and traceability to the program requirements (`PRS.md` and `REQUIREMENT_TRACEABILITY.md` in kritva-program).
 - Load cases: standing, walking, lifting a payload, and any impact or fall case the owner decides to include, each with its basis.
 - First robot-to-actuator interface control document, listing the candidate S, M or L actuator for each joint and the data each actuator repository must supply.
 - Initial risk and dependency register for the milestone.
 
-**Out of scope.** CAD, drawings, BOM, quotes, procurement, fabrication, any physical work.
+**Out of scope.** ROB-A0 CAD, drawings and BOM; quotes, procurement, fabrication and any physical work. The Rev6 concept models (tasks 053 and 055) are study evidence, not ROB-A0 design.
 
 **Prerequisites and dependencies.** The mechanical workstream and task prefix are registered (or a written plan to register them exists) and the program hold reading in the README section 13 is confirmed by the owner. Actuator repositories supply preliminary dimensions, mass and limits; where those are still preliminary they are labelled so.
 
 **Entry criteria.**
-1. Owner confirms the ROB-A0 intent in writing.
+1. Before task 007 starts: the owner's concept decision (task 052) is recorded and the owner confirms the ROB-A0 intent in writing.
 2. The task register exists with at least the ROB-M0 tasks.
 3. Actuator inputs needed are identified, with their state (ESTABLISHED, PROPOSED, UNVERIFIED).
 
@@ -96,12 +97,13 @@ Every milestone closes only through an approved `COMPLETION_RECORD.md` built fro
 3. The interface control document names, for every joint, the actuator variant, mounting datum, envelope, mass, torque and speed limits used, and the revision or commit of each source; any placeholder or unverified value is labelled.
 4. The risk register names an owner and a response for each risk.
 5. Review recorded against the closing commit by the owner and an independent reviewer.
+6. The study recommendation (task 051) and the owner's decision (task 052) are recorded.
 
-**Evidence.** S (document and link checks), review records. No C, Sim, B or P evidence is expected.
+**Evidence.** S (document and link checks), C (study calculations), review records. No B or P evidence is expected.
 
 **Approvals.** Owner; independent reviewer (role pending PD-007).
 
-**Gate status.** No hold work. Planning documents only.
+**Gate status.** Documents and paper calculations; concept CAD only under a registered, owner-cleared task (D-255). No physical work.
 
 ### ROB-M1 Architecture
 
@@ -245,7 +247,7 @@ These are PROPOSED planning gates for this repository, not entries in the progra
 
 | Milestone | May proceed now | Blocked until |
 |---|---|---|
-| ROB-M0 | Yes: documents and requirements only | Registration is done (D-249); credit still needs an approved baseline and review |
+| ROB-M0 | Yes: study, requirements and documents; concept CAD under registered tasks (D-255) | Registration is done (D-249); credit still needs an approved baseline and review |
 | ROB-M1 | Architecture documents and CAD skeleton may proceed under D-255 | Task prerequisites, approved CAD/file-storage convention and engineering review |
 | ROB-M2 | Digital CAD, calculations, design-review drawings and draft BOM may proceed under D-255 | ROB-M1 completion, approved CAD tool/storage convention and engineering review; manufacturing release remains gated |
 | ROB-M3 | Digital planning of manufacturing package and inspection approach only | Separate written authority for quotes, procurement and fabrication |
@@ -285,7 +287,7 @@ Each change is one entry in `CHANGELOG.md` with the date, what changed, why, and
 
 | Milestone | Status | Review | Notes |
 |---|---|---|---|
-| ROB-M0 | NOT_STARTED | NOT_REVIEWED | Workstream and prefix registered (D-249); ROB-M0 tasks not started |
+| ROB-M0 | IN_PROGRESS | NOT_REVIEWED | Feasibility study in progress; tasks 007 to 013 not started |
 | ROB-M1 | NOT_STARTED | NOT_REVIEWED | CAD skeleton permitted under D-255; task and design prerequisites remain |
 | ROB-M2 | NOT_STARTED | NOT_REVIEWED | Digital design permitted under D-255; awaiting prerequisites and review |
 | ROB-M3 | NOT_STARTED | NOT_REVIEWED | Procurement and fabrication remain separately gated |
@@ -305,7 +307,7 @@ These need an owner answer before the dependent work can be planned in detail.
 5. **CAD and storage convention.** Which CAD tool, file format, revision identifiers and artifact storage the repository uses.
 6. **Dates.** Whether and when to propose target dates; none exist today.
 7. **Visibility.** The repository's visibility class decision.
-8. **Feasibility study.** Whether tasks 043 to 052 count toward the ROB-M0 and ROB-M1 exit criteria, and whether the study outcome feeds the ROB-A0 definition (task 007), which is the owner's decision.
+8. **Feasibility study (decided, 2027-01-01: tasks 043 to 052 are in ROB-M0 and the outcome feeds task 007).** Whether tasks 043 to 052 count toward the ROB-M0 and ROB-M1 exit criteria, and whether the study outcome feeds the ROB-A0 definition (task 007), which is the owner's decision.
 
 ## 10. Completion record
 
