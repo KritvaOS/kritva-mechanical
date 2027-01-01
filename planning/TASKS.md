@@ -8,10 +8,10 @@
 | Status | PROPOSED, PLANNING_ONLY (the `ROB-MECH` prefix and workstream `ROB_MECH` are registered in kritva-program by D-249, 2026-12-29; no task is baselined, weighted or credited) |
 | Owner | Dinesh (program owner) |
 | Reviewer / Approver | Dinesh; independent mechanical reviewer not yet identified (program decision PD-007 pending) |
-| Version | 0.1.4 |
+| Version | 0.1.5 |
 | Last Updated | 2027-01-01 |
 | Authority | AUTHORITATIVE for this repository's local task records (role, not approval). INPUT to `status/status.json` once that exists. Not the program baseline. |
-| Related Tasks / Milestones | ROB-MECH-001 to ROB-MECH-054; ROB-M0 to ROB-M5; alignment batch B3 |
+| Related Tasks / Milestones | ROB-MECH-001 to ROB-MECH-055; ROB-M0 to ROB-M5; alignment batch B3 |
 | Related Documents | [MILESTONE.md](MILESTONE.md), [README.md](../README.md); kritva-program [acceptance standard](https://github.com/KritvaOS/kritva-program/blob/main/v2/planning/ACCEPTANCE_STANDARD.md) |
 
 ## Purpose
@@ -60,7 +60,7 @@ Owners are UNASSIGNED until the owner assigns them. "Gate" names what limits the
 
 | ID | Task | Depends on | Owner | Execution | Review | Acceptance | Git | Notes |
 |---|---|---|---|---|---|---|---|---|
-| ROB-MECH-007 | Define the ROB-A0 configuration and numeric targets | none | UNASSIGNED | NOT_STARTED | NOT_REVIEWED | NOT_RUN | NOT_COMMITTED | Owner confirms intent first |
+| ROB-MECH-007 | Define the ROB-A0 configuration and numeric targets | 052 | UNASSIGNED | NOT_STARTED | NOT_REVIEWED | NOT_RUN | NOT_COMMITTED | Owner confirms intent first, after the concept decision in 052 |
 | ROB-MECH-008 | Write mechanical requirements with stable IDs, units, verification methods and program traceability | 007 | UNASSIGNED | NOT_STARTED | NOT_REVIEWED | NOT_RUN | NOT_COMMITTED | |
 | ROB-MECH-009 | Define load cases with inputs, sources and result checks | 007 | UNASSIGNED | NOT_STARTED | NOT_REVIEWED | NOT_RUN | NOT_COMMITTED | |
 | ROB-MECH-010 | Inventory actuator inputs (S, M, L, embedded) and label the maturity of each value | 007 | UNASSIGNED | NOT_STARTED | NOT_REVIEWED | NOT_RUN | NOT_COMMITTED | Placeholder or unverified values stay labelled |
@@ -124,31 +124,34 @@ Owners are UNASSIGNED until the owner assigns them. "Gate" names what limits the
 
 ### 3.8 Robot feasibility study (paper only; added 2026-10-30, PROPOSED)
 
-Tasks 043 to 052 cover the dual-arm versus legged comparative feasibility study described in [../feasibility/STUDY_PLAN.md](../feasibility/STUDY_PLAN.md). They are paper work (calculation evidence C): the study creates no CAD or BOM, and no quotes, procurement, fabrication or physical test. Milestone association is PROPOSED: 043 under ROB-M0, 044 to 052 under ROB-M1.
+Tasks 043 to 052 cover the dual-arm versus legged comparative feasibility study described in [../feasibility/STUDY_PLAN.md](../feasibility/STUDY_PLAN.md). They are paper work (calculation evidence C): the study creates no CAD or BOM, and no quotes, procurement, fabrication or physical test. Milestone association: 043 to 052 under ROB-M0, approved by the owner on 2027-01-01. The owner's decision recorded in 052 feeds the ROB-A0 definition (task 007).
 
 | ID | Task | Depends on | Owner | Execution | Review | Acceptance | Git | Notes |
 |---|---|---|---|---|---|---|---|---|
 | ROB-MECH-043 | Establish the feasibility study baseline documentation package | none | UNASSIGNED | IMPLEMENTED | NOT_REVIEWED | NOT_RUN | NOT_COMMITTED | ROB-M0. Study plan, assignments, guidelines, criteria, registers, templates, review records and concept stubs under `feasibility/`; implemented, not accepted. Paper study only; D-003 stays in effect. |
-| ROB-MECH-044 | Complete INTERN-01 concept feasibility assessments (DA-01, QR-02, DA-04, QR-04) | 043 | UNASSIGNED | NOT_STARTED | NOT_REVIEWED | NOT_RUN | NOT_COMMITTED | ROB-M1. Paper assessments in `feasibility/concepts/`; no CAD or BOM. |
-| ROB-MECH-045 | Complete INTERN-02 concept feasibility assessments (QR-01, DA-02, DA-03, QR-05) | 043 | UNASSIGNED | NOT_STARTED | NOT_REVIEWED | NOT_RUN | NOT_COMMITTED | ROB-M1. Paper assessments in `feasibility/concepts/`; no CAD or BOM. |
-| ROB-MECH-046 | Complete INTERN-03 concept feasibility assessments (DA-05, QR-03, DA-06, QR-06) | 043 | UNASSIGNED | NOT_STARTED | NOT_REVIEWED | NOT_RUN | NOT_COMMITTED | ROB-M1. Paper assessments in `feasibility/concepts/`; no CAD or BOM. |
-| ROB-MECH-047 | Complete the CP2 architecture review | 044 to 046 | UNASSIGNED | NOT_STARTED | NOT_REVIEWED | NOT_RUN | NOT_COMMITTED | ROB-M1. Record in `feasibility/reviews/CP2_ARCHITECTURE_REVIEW.md`. |
-| ROB-MECH-048 | Complete the CP3 engineering review | 047 | UNASSIGNED | NOT_STARTED | NOT_REVIEWED | NOT_RUN | NOT_COMMITTED | ROB-M1. Record in `feasibility/reviews/CP3_ENGINEERING_REVIEW.md`. Calculation evidence only. |
-| ROB-MECH-049 | Complete the CP4 final feasibility review | 048 | UNASSIGNED | NOT_STARTED | NOT_REVIEWED | NOT_RUN | NOT_COMMITTED | ROB-M1. Record in `feasibility/reviews/CP4_FINAL_REVIEW.md`. A PASS does not authorise implementation. |
-| ROB-MECH-050 | Complete the comparative design, actuator and cost assessments | 048 | UNASSIGNED | NOT_STARTED | NOT_REVIEWED | NOT_RUN | NOT_COMMITTED | ROB-M1. Scorecards, hard gates and weight sensitivity per `feasibility/EVALUATION_CRITERIA.md`. Costs are estimates, not quotations. |
-| ROB-MECH-051 | Prepare the final feasibility recommendation and shortlist | 049, 050 | UNASSIGNED | NOT_STARTED | NOT_REVIEWED | NOT_RUN | NOT_COMMITTED | ROB-M1. Two dual-arm and two legged candidates, or a documented shortfall. Recommendation only. |
-| ROB-MECH-052 | Record the owner decision on any CAD or BOM follow-up | 051 | UNASSIGNED | NOT_STARTED | NOT_REVIEWED | NOT_RUN | NOT_COMMITTED | ROB-M1. Recording a decision is planning work and is not the controlling authority. D-255 in kritva-program authorizes digital CAD and draft BOM work; tasks 020 and 022 to 027 are NOT_STARTED under that decision. Physical and manufacturing restrictions remain. |
+| ROB-MECH-044 | Complete INTERN-01 concept feasibility assessments (DA-01, QR-02, DA-04, QR-04) | 043 | UNASSIGNED | IN_PROGRESS | NOT_REVIEWED | NOT_RUN | COMMITTED | ROB-M0. Paper assessments in `feasibility/concepts/`; no CAD or BOM. |
+| ROB-MECH-045 | Complete INTERN-02 concept feasibility assessments (QR-01, DA-02, DA-03, QR-05) | 043 | UNASSIGNED | IN_PROGRESS | NOT_REVIEWED | NOT_RUN | COMMITTED | ROB-M0. Paper assessments in `feasibility/concepts/`; no CAD or BOM. |
+| ROB-MECH-046 | Complete INTERN-03 concept feasibility assessments (DA-05, QR-03, DA-06, QR-06) | 043 | UNASSIGNED | IN_PROGRESS | NOT_REVIEWED | NOT_RUN | NOT_COMMITTED | ROB-M0. Paper assessments in `feasibility/concepts/`; no CAD or BOM. Engineering presentations for DA-05, DA-06 and QR-06 were submitted as a ZIP ([intern review](../feasibility/interns/INTERN_REVIEW_2026-11-28.md)) and are not in the repository; the QR-03 report was missing. |
+| ROB-MECH-047 | Complete the CP2 architecture review | 044 to 046 | UNASSIGNED | NOT_STARTED | NOT_REVIEWED | NOT_RUN | NOT_COMMITTED | ROB-M0. Record in `feasibility/reviews/CP2_ARCHITECTURE_REVIEW.md`. |
+| ROB-MECH-048 | Complete the CP3 engineering review | 047 | UNASSIGNED | NOT_STARTED | NOT_REVIEWED | NOT_RUN | NOT_COMMITTED | ROB-M0. Record in `feasibility/reviews/CP3_ENGINEERING_REVIEW.md`. Calculation evidence only. |
+| ROB-MECH-049 | Complete the CP4 final feasibility review | 048 | UNASSIGNED | NOT_STARTED | NOT_REVIEWED | NOT_RUN | NOT_COMMITTED | ROB-M0. Record in `feasibility/reviews/CP4_FINAL_REVIEW.md`. A PASS does not authorise implementation. |
+| ROB-MECH-050 | Complete the comparative design, actuator and cost assessments | 048 | UNASSIGNED | NOT_STARTED | NOT_REVIEWED | NOT_RUN | NOT_COMMITTED | ROB-M0. Scorecards, hard gates and weight sensitivity per `feasibility/EVALUATION_CRITERIA.md`. Costs are estimates, not quotations. |
+| ROB-MECH-051 | Prepare the final feasibility recommendation and shortlist | 049, 050 | UNASSIGNED | NOT_STARTED | NOT_REVIEWED | NOT_RUN | NOT_COMMITTED | ROB-M0. Two dual-arm and two legged candidates, or a documented shortfall. Recommendation only. |
+| ROB-MECH-052 | Record the owner decision on any CAD or BOM follow-up | 051 | UNASSIGNED | NOT_STARTED | NOT_REVIEWED | NOT_RUN | NOT_COMMITTED | ROB-M0. Recording a decision is planning work and is not the controlling authority. D-255 in kritva-program authorizes digital CAD and draft BOM work; tasks 020 and 022 to 027 are NOT_STARTED under that decision. Physical and manufacturing restrictions remain. |
 
-### 3.9 Rev6 corrective engineering (PLANNING_ONLY; added 2026-12-29)
+### 3.9 Rev6 package and corrective engineering (PLANNING_ONLY; added 2026-12-29)
 
-Tasks 053 and 054 correct the Rev6 preliminary digital package ([pull request #95](https://github.com/KritvaOS/kritva-mechanical/pull/95)). Their subjects come from section 6 of the program's [merged reopening proposal](https://github.com/KritvaOS/kritva-program/blob/d059f8fdd4e3806ef0c708ee123612746bb25f33/v2/planning/MECHANICAL_WORKSTREAM_REOPENING_PROPOSAL.md) and from issues [#96](https://github.com/KritvaOS/kritva-mechanical/issues/96) to [#100](https://github.com/KritvaOS/kritva-mechanical/issues/100). Workstream `ROB_MECH`. Milestone association: both under ROB-M1, confirmed by the owner on 2026-12-31 ("Yes, ROB-M1 for both"), because the four assemblies are feasibility concepts and D-249 selects no architecture. They are not part of the ROB-M1 required evidence.
+Tasks 053 and 054 correct the Rev6 preliminary digital package ([pull request #95](https://github.com/KritvaOS/kritva-mechanical/pull/95)). Their subjects come from section 6 of the program's [merged reopening proposal](https://github.com/KritvaOS/kritva-program/blob/d059f8fdd4e3806ef0c708ee123612746bb25f33/v2/planning/MECHANICAL_WORKSTREAM_REOPENING_PROPOSAL.md) and from issues [#96](https://github.com/KritvaOS/kritva-mechanical/issues/96) to [#100](https://github.com/KritvaOS/kritva-mechanical/issues/100). Workstream `ROB_MECH`. Milestone association: 053, 054 and 055 under ROB-M0 as study evidence, approved by the owner on 2027-01-01 (053 and 054 were under ROB-M1 from 2026-12-31). The four assemblies are feasibility concepts and D-249 selects no architecture. None of the three is required for ROB-M0 to close.
 
-Both tasks are **PLANNING_ONLY**, with no program weight, baseline entry or credit. The label means no weight and no credit, and it stays on a task after work starts. The activation conditions in section 4.6 were met on 2026-12-31, and both tasks have started.
+All three tasks are **PLANNING_ONLY**, with no program weight, baseline entry or credit. The label means no weight and no credit, and it stays on a task after work starts. The activation conditions in section 4.6 were met on 2026-12-31 for 053 and 054, which have started.
+
+Task 055 records the original package those two correct. It was registered after the design was made: pull request #93 states that the owner authorized the development in chat on 2026-12-25, no `ROB-MECH` task covered it then, and the program decision covering it (D-244) is dated 2026-12-28. Registration backdates no authorization, completion or credit. The CAD is supplementary evidence: it adds nothing to a concept's score, because the other eight concepts have none, and the KMECH-CIB-16 board is outside concept scoring.
 
 | ID | Task | Depends on | Owner | Execution | Review | Acceptance | Git | Notes |
 |---|---|---|---|---|---|---|---|---|
-| ROB-MECH-053 | Correct the Rev6 mechanical assemblies (DA-01, DA-04, QR-02, QR-04) | 001 | AmDeep | IN_PROGRESS | NOT_REVIEWED | NOT_RUN | NOT_COMMITTED | PLANNING_ONLY. ROB-M1. Started 2026-12-31 (section 4.6). Issues #97 and #98, the mechanical inputs in #100, and REV6-V-02 and V-04 in #96. Digital work only (D-244, D-249). |
-| ROB-MECH-054 | Correct the Rev6 KMECH-CIB-16 signal board design | 001 | AmDeep | IN_PROGRESS | NOT_REVIEWED | NOT_RUN | NOT_COMMITTED | PLANNING_ONLY. ROB-M1. Started 2026-12-31 (section 4.6). Issue #99, REV6-I-02 in #100, REV6-V-01 in #96, and the CIB-16 load-schedule edit in #98. Digital work only (D-244, D-249). NOT FOR FABRICATION, POWER-UP OR CONNECTION. |
+| ROB-MECH-053 | Correct the Rev6 mechanical assemblies (DA-01, DA-04, QR-02, QR-04) | 001 | AmDeep | IN_PROGRESS | NOT_REVIEWED | NOT_RUN | NOT_COMMITTED | PLANNING_ONLY. ROB-M0. Started 2026-12-31 (section 4.6). Issues #97 and #98, the mechanical inputs in #100, and REV6-V-02 and V-04 in #96. Digital work only (D-244, D-249). |
+| ROB-MECH-054 | Correct the Rev6 KMECH-CIB-16 signal board design | 001 | AmDeep | IN_PROGRESS | NOT_REVIEWED | NOT_RUN | NOT_COMMITTED | PLANNING_ONLY. ROB-M0. Started 2026-12-31 (section 4.6). Issue #99, REV6-I-02 in #100, REV6-V-01 in #96, and the CIB-16 load-schedule edit in #98. Digital work only (D-244, D-249). NOT FOR FABRICATION, POWER-UP OR CONNECTION. |
+| ROB-MECH-055 | Record the preliminary Rev6 package (DA-01, DA-04, QR-02, QR-04 and KMECH-CIB-16) as study evidence | 043 | AmDeep | IN_PROGRESS | NOT_REVIEWED | NOT_RUN | COMMITTED | PLANNING_ONLY. ROB-M0. Author AmDeep (pull request #93, `49410b3`); repository layout and validation records in pull request #95 (`b5428f58c01bf71f08e3549790ac47fbe9d33349`), not yet merged. Unvalidated. NOT FOR FABRICATION, POWER-UP OR CONNECTION. |
 
 ## 4. Task definitions
 
@@ -237,6 +240,7 @@ Each task is done only when the program definition of done holds (stable ID, tes
 |---|---|---|---|---|
 | 053 | Corrected CAD source, STEP, STL, previews, configurations, registers and specifications for the four assemblies, with a disposition for each assigned finding | S, C, review (Sim only if used, and labelled) | Dinesh for the pull request (D-244); qualified independent mechanical reviewer, not yet named | Activation conditions below; D-249 activity limits |
 | 054 | Native schematic, corrected board, matching netlist, pinout, footprints and documents, with a disposition for each assigned finding | S, C, review | Dinesh for the pull request (D-244); qualified independent electrical reviewer, not yet named | Activation conditions below; D-249 activity limits |
+| 055 | The package at its repository paths with provenance and validation records, open findings listed | S, review | Dinesh for the pull request; independent reviewer, not yet named | None; merging records evidence and accepts no design |
 
 **Objective.**
 - 053: make the CAD, joint registers and specifications of the four assemblies agree with each other and with recorded design decisions, so each assigned finding can be closed on evidence.
@@ -303,17 +307,17 @@ The same direction sets these limits. Work is digital and analytical engineering
 
 ```text
 Setup:   001 -> 005 -> 006            002 -> 003 / 004 -> 005
-M0:      007 -> 008, 009, 010 -> 011 -> 013      (012 after 008, 010)
+M0:      052 -> 007 -> 008, 009, 010 -> 011 -> 013      (012 after 008, 010)
 M1:      013 -> 014 -> 015, 016, 018 ; 011 + 014 -> 017 ; 014 -> 019 ; 017 + 019 -> 020 -> 021
 M2:      021 -> 022 -> 023, 024, 026 ; 009 + 022 -> 025 -> 027
 M3:      027 -> 028 -> 029, 030 -> 031 -> 032 -> 033
 M4:      033 -> 034 -> 035 -> 036, 037 -> 038
 M5:      038 -> 039 -> 040 -> 041 -> 042
-Study:   043 -> 044, 045, 046 -> 047 -> 048 -> 049, 050 -> 051 -> 052   (paper only)
-Rev6:    001 -> 053, 054   (PLANNING_ONLY; started 2026-12-31, section 4.6)
+Study:   043 -> 044, 045, 046 -> 047 -> 048 -> 049, 050 -> 051 -> 052 -> 007   (study is paper only)
+Rev6:    043 -> 055 (original package) ; 001 -> 053, 054   (PLANNING_ONLY; 053 and 054 started 2026-12-31, section 4.6)
 ```
 
-The critical path to the first reportable outcome runs 007 to 011 to 013. It is document and calculation work only. Setup tasks 001 to 006 run in parallel and are needed before any of this progress can be reported to kritva-program.
+The critical path runs through the feasibility study (043 to 052), then 007 to 011 to 013. It is document and calculation work only. Setup tasks 001 to 006 run in parallel and are needed before any of this progress can be reported to kritva-program.
 
 External dependencies, owned elsewhere: actuator data and interface agreement (actuator repositories, supply to 010, 011, 017, 037), program registration (kritva-program, tasks 001 and 006), and owner decisions on fabrication and physical-test authority and reviewer roles.
 
