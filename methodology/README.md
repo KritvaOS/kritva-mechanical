@@ -3,11 +3,15 @@
 | Property | Value |
 |---|---|
 | Document type | Proposal for alignment (docs only) |
-| Status | PROPOSED. Nothing in this document is implemented, run or accepted. |
-| Scope of this change | This file only. No scripts, models, meshes or results are added. |
+| Status | PROPOSED. Phases 0 to 4 have a first implementation (see the status update below). Nothing is reviewed or accepted. |
+| Scope of this change | This proposal, plus a first implementation of the workflow and an interim report. |
 | Licence | Apache License 2.0, as the rest of the repository |
 
 This proposal answers the task brief "Establish Reproducible Open-Source Mechanical Engineering Workflow for KritvaOS". It records how the brief is understood, a candidate toolchain, model selection criteria and candidates, a folder layout, script plans, a regression approach, open questions and a phased plan, so the owner can correct the direction before any build-out.
+
+## Status update (2027-01-01)
+
+After the requester asked to proceed without further approval gates, a first implementation was added to this PR: licence checks from clones of the candidate repositories, `workflows/setup.sh`, `fetch_models.sh`, `run_all.sh`, `validate.sh`, three models (two with structural FEA, one CAD-only), a static and a modal verification against closed-form beam results, baselines, and an interim report in `reports/methodology_report.md`. Results: see that report. What is still missing: independent reproduction, FreeCAD, ParaView rendering, thermal and kinematics studies, cross-machine tolerances, and the owner answers in section 8. Model licences are now read from `LICENSE` files in clones (`models/model_sources.yaml`), which corrects two statements below: the ODRI repository does contain STEP files, and both candidates passed the licence-file check, with caveats noted in the YAML.
 
 ## 0. Blocking question: the mechanical hold
 
@@ -196,8 +200,8 @@ Each phase ends with a review. The next starts only after approval.
 | 4. Cross-model regression | Record per-model baselines and tolerances; run `compare.py`; repeat the workflow on a clean machine/container. Exercise an upgrade of at least one tool and report cross-model differences. | Model-by-model validation matrix and upgrade comparison are documented. |
 | 5. Report and independent reproduction | Produce `methodology_report.md` with selected/rejected models, licence evidence, workflow results, limitations and reproduction instructions. Have an independent contributor reproduce the agreed tests. | At least two models demonstrate the workflow; three are preferred. Completion criteria in section 1 are met or remaining gaps are explicitly accepted by the owner. |
 
-Phases 1 to 5 are not started and need the owner's go-ahead (section 0). The two-model minimum and three-model preference are proposed validation targets, not permission to begin work or to bypass any licence, task-registration or mechanical-hold requirement.
+Status: phases 0 to 4 have a first implementation (see the status update and the report); phase 5 is partly done. The hold approval is still second-hand (section 0). The two-model minimum and three-model preference are proposed validation targets, not permission to begin work or to bypass any licence, task-registration or mechanical-hold requirement.
 
 ## 10. What this PR does not do
 
-It does not install tools, download models, create geometry, run any analysis, or change any planning, governance or kritva-program record. No check beyond reading was run on the tools or models; their licences and capabilities above are unverified statements.
+It does not change any planning, governance or kritva-program record, and adds no Kritva robot geometry. The tool and model assessments in sections 2 and 3 are the original desk assessment, updated where the status update says so.

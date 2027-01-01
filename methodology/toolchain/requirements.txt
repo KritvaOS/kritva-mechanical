@@ -1,0 +1,10 @@
+# Pinned Python dependencies for the methodology workflow (Python 3.13 tested).
+# Update only through the upgrade procedure in methodology/README.md section 6.
+cadquery==2.8.0
+cadquery-ocp==7.9.3.1.1
+gmsh==5.0.0
+meshio==5.3.5
+numpy==2.5.5
+scipy==1.18.1
+matplotlib==3.11.2
+PyYAML==6.0.5
