@@ -16,7 +16,7 @@
 | Milestones | [planning/MILESTONE.md](planning/MILESTONE.md) (PROPOSED, working planning baseline) |
 | Tasks | [planning/TASKS.md](planning/TASKS.md) (PROPOSED; `ROB-MECH` prefix registered as planning only by kritva-program D-249) |
 | Acceptance Criteria | [planning/ACCEPTANCE_CRITERIA.md](planning/ACCEPTANCE_CRITERIA.md) (PROPOSED, version 0.1.0) |
-| Status Reporting | Generator drafted, no report committed yet (see section 10); workstream `ROB_MECH` registered in kritva-program (D-249), status source not registered |
+| Status Reporting | Report published and source registered in kritva-program (D-249, D-256; see section 10); informational only, no credit |
 | License | [LICENSE](LICENSE) (Apache License 2.0) |
 
 **Current state in one line:** this repository contains planning documents only. No CAD, drawing, BOM, calculation, fixture, firmware or physical hardware exists here, and nothing in it authorises procurement, fabrication, assembly or physical testing.
@@ -107,9 +107,9 @@ The files named in the first four rows exist today (the planning and verificatio
 | [feasibility/](feasibility/) | Paper-only feasibility study: study plan, intern assignments, design guidelines, evaluation criteria, registers, templates, 12 concept READMEs (artwork-based, v0.3.0) and checkpoint review records. No CAD, BOM, quote or procurement | MIXED; IMPLEMENTED as drafts (PROPOSED), assessments NOT YET STARTED | Yes (interns edit only their concept folders) |
 | `requirements/` | Robot-level mechanical requirements and load cases | AUTHORITATIVE once approved; NOT YET IMPLEMENTED | Yes |
 | `architecture/` | Frame, torso, limb and joint architecture, interface control | AUTHORITATIVE once approved; NOT YET IMPLEMENTED | Yes |
-| `cad/` | Native CAD sources and neutral exports | INPUT; NOT YET IMPLEMENTED, on hold (section 13) | Via CAD tool |
+| `cad/` | Native CAD sources and neutral exports | INPUT; NOT YET IMPLEMENTED, needs a registered, owner-cleared task (section 13) | Via CAD tool |
 | `drawings/` | Released drawings | EVIDENCE once released; NOT YET IMPLEMENTED | Append only |
-| `bom/` | Bill of materials | INPUT; NOT YET IMPLEMENTED, on hold (section 13) | Yes |
+| `bom/` | Bill of materials | INPUT; NOT YET IMPLEMENTED, needs a registered, owner-cleared task (section 13) | Yes |
 | `assembly/` | Assembly and inspection procedures | AUTHORITATIVE once approved; NOT YET IMPLEMENTED | Yes |
 | `results/` | Immutable, revision-specific verification evidence | EVIDENCE; NOT YET IMPLEMENTED | Append only |
 | [scripts/status/](scripts/status/) | Status generator and checker (`gen_status.py`), the vendored program schema 2.0 and its [provenance](scripts/status/PROVENANCE.md) | INPUT; IMPLEMENTED as a draft (PROPOSED) | Only by re-copying the schema from kritva-program |
@@ -154,13 +154,13 @@ No toolchain beyond Git and Python 3 is defined. The only commands are the Makef
 
 The program's standard make targets are listed above and none is implemented. `scripts/gate.sh` exits with code 3 (`NOT_IMPLEMENTED`); GNU make itself reports any failed recipe as exit status 2 and prints `Error 3`, so run `sh scripts/gate.sh <target>` when the exact code 3 is needed. An unimplemented target is never reported as a pass.
 
-Working practice today: edit Markdown on a branch, run the README check above and `make test-tools`, and open a pull request. Do not commit CAD or binary design files until the hold in section 13 allows it and a storage and revision convention is approved.
+Working practice today: edit Markdown on a branch, run the README check above and `make test-tools`, and open a pull request. Commit CAD or binary design files only under a registered, owner-cleared task (section 13) and after a storage and revision convention is approved.
 
 ## 7. Dependencies and Interfaces
 
 | Dependency | Direction | Kind | Contract | State |
 |---|---|---|---|---|
-| `kritva-program` | upstream | governance | Status schema 2.0, task IDs, baseline, gates, commit standard | ESTABLISHED for the program; this repository is registered (D-249), but its status source is not, so its progress is UNVERIFIED |
+| `kritva-program` | upstream | governance | Status schema 2.0, task IDs, baseline, gates, commit standard | ESTABLISHED for the program; this repository and its status source are registered (D-249, D-256); reports are informational only |
 | `kritva-actuator` | upstream | design | Actuator mounting interface, dimensions, loads, mass properties, operating limits | PLANNED (no robot-side interface document exists) |
 | `kritva-actuator-s`, `-m`, `-l` | upstream | design | Variant geometry, sizing results and mounting datums | PLANNED; sizing inputs in those repositories are reported by an external audit as still preliminary (not verified here) |
 | `kritva-actuator-embedded` | upstream | design | Controller and board envelope, connectors, wiring routes | PLANNED |
@@ -192,7 +192,7 @@ Four things are kept apart and never merged into one flag or percentage:
 - **Acceptance:** decided by the program's acceptance authority, not by this repository's report.
 - **Release readiness:** the result of the applicable gates.
 
-Mechanism: `status/status.json` (schema 2.0) is generated by `scripts/status/gen_status.py` from the task register at a Git commit, validated against the vendored program schema, and checked by the unit tests in CI once the file is committed. It would then be registered as a source in kritva-program and consolidated there. Today the generator exists but no report is committed. The repository and its workstream ID `ROB_MECH` are registered (D-249), but no status source is. Until one is registered, this repository's progress is UNVERIFIED in the program view, which is the accurate state.
+Mechanism: `status/status.json` (schema 2.0) is generated by `scripts/status/gen_status.py` from the task register at a Git commit, validated against the vendored program schema, and checked by the unit tests in CI. The repository and its workstream ID `ROB_MECH` are registered (D-249), and kritva-program consolidates this report as a registered source (D-256). Under D-256 the reported status is informational only: it carries no weight, approval, accepted progress, credit or gate effect.
 
 This repository sends facts only. It never claims program approval or credit, never edits the program baseline or task weights, and does not add hardware-version or phase fields to the status file unless the approved schema allows them. Progress percentages and task counts are not written in this README; see the program's generated status view.
 
