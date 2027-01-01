@@ -1,0 +1,40 @@
+# intern-folder-check: a pull request may change only its author's intern folder and concepts.
+# pull_request_target runs this file from the default branch, so a pull request cannot
+# edit its own check. Never check out or run pull request code in this workflow.
+name: intern-folder-check
+
+on:
+  pull_request_target:
+
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  intern-folder-check:
+    name: intern-folder-check
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the default branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          persist-credentials: false
+
+      - name: Check changed paths against the author
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          NUMBER: ${{ github.event.pull_request.number }}
+          AUTHOR: ${{ github.event.pull_request.user.login }}
+          EXPECTED: ${{ github.event.pull_request.changed_files }}
+        run: |
+          set -euo pipefail
+          gh api --paginate "repos/$REPO/pulls/$NUMBER/files?per_page=100" > "$RUNNER_TEMP/files.json"
+          got=$(jq -s 'add | length' "$RUNNER_TEMP/files.json")
+          if [ "$got" -ne "$EXPECTED" ]; then
+            echo "listed $got of $EXPECTED changed files; failing closed"
+            exit 1
+          fi
+          jq -r '.[] | .filename, (.previous_filename // empty)' "$RUNNER_TEMP/files.json" \
+            | python3 scripts/governance/check_intern_folders.py --author "$AUTHOR"
