@@ -42,7 +42,7 @@ Feasibility evidence stays paper-based. Mass estimates (CP3-07) and major compon
 
 | Tool | Possible role | Status |
 |---|---|---|
-| OpenSCAD | Simple scripted CSG parts | Optional future auxiliary tool only; not a supported production tool, never an authoritative source, no Kritva geometry while D-003 is in force |
+| OpenSCAD | Simple scripted CSG parts | Optional auxiliary tool only; not a supported production tool and never an authoritative source. Any Kritva geometry must follow D-255 task, review and provenance controls |
 | CadQuery | Python parametric solids, STEP export | Candidate for evaluation |
 | build123d | Python parametric solids on OpenCascade, STEP export | Candidate for evaluation |
 | FreeCAD (GUI and Python API) | Integration, assemblies, drawings; possible native modelling | Candidate |
