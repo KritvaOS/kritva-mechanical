@@ -246,13 +246,13 @@ These are PROPOSED planning gates for this repository, not entries in the progra
 | Milestone | May proceed now | Blocked until |
 |---|---|---|
 | ROB-M0 | Yes: documents and requirements only | Nothing beyond registering the workstream and prefix before credit is sought |
-| ROB-M1 | Architecture documents: yes. CAD skeleton: no | Owner decision reopening robot mechanical work (hold D-003; MECHANICAL workstream `hold: true`) |
-| ROB-M2 | No | Reopening decision; approved CAD tool and storage convention |
-| ROB-M3 | Planning of the package only, no quotes | Reopening decision and written authority to obtain quotes and procure |
+| ROB-M1 | Architecture documents and CAD skeleton may proceed under D-255 | Task prerequisites, approved CAD/file-storage convention and engineering review |
+| ROB-M2 | Digital CAD, calculations, design-review drawings and draft BOM may proceed under D-255 | ROB-M1 completion, approved CAD tool/storage convention and engineering review; manufacturing release remains gated |
+| ROB-M3 | Digital planning of manufacturing package and inspection approach only | Separate written authority for quotes, procurement and fabrication |
 | ROB-M4 | No | Fabrication authority; relevant actuator gates reviewed; P6 LAB & ROBOT entry decision |
 | ROB-M5 | No | Controlled fixture, approved test plan, independent safety review |
 
-The hold was lifted by decision D-052 for the five actuator workstreams only. That authorisation is not read as covering the robot mechanical scope.
+D-052 remains specific to the actuator workstreams. D-249 and D-255 govern robot-level digital mechanical engineering; neither authorizes physical robot execution. V2-M6 remains HOLD.
 
 ## 6. Relationship to the program alignment batches
 
@@ -286,8 +286,8 @@ Each change is one entry in `CHANGELOG.md` with the date, what changed, why, and
 | Milestone | Status | Review | Notes |
 |---|---|---|---|
 | ROB-M0 | NOT_STARTED | NOT_REVIEWED | Needs registration of workstream and prefix |
-| ROB-M1 | NOT_STARTED | NOT_REVIEWED | CAD skeleton blocked by hold |
-| ROB-M2 | NOT_STARTED | NOT_REVIEWED | Blocked by hold |
+| ROB-M1 | NOT_STARTED | NOT_REVIEWED | CAD skeleton permitted under D-255; task and design prerequisites remain |
+| ROB-M2 | NOT_STARTED | NOT_REVIEWED | Digital design permitted under D-255; awaiting prerequisites and review |
 | ROB-M3 | NOT_STARTED | NOT_REVIEWED | Blocked by hold and procurement authority |
 | ROB-M4 | NOT_STARTED | NOT_REVIEWED | Blocked by fabrication authority and safety gates |
 | ROB-M5 | NOT_STARTED | NOT_REVIEWED | Blocked by fixture and safety review |
