@@ -13,7 +13,7 @@ This proposal answers the task brief "Establish Reproducible Open-Source Mechani
 
 `AGENTS.md` and `docs/CAD_WORKFLOW.md` (section 2) state that mechanical work is on HOLD under program decision D-003. `docs/CAD_WORKFLOW.md` also says no CAD application may be used to create geometry, including training or demonstration geometry, and lists "FEA and CAD-based simulation" as HOLD. `planning/CHANGELOG.md` records that D-249 (2026-12-29) lifted the blanket hold for digital and analytical engineering only, and that the repository wording has not yet been updated.
 
-This study uses a **third-party open model, not Kritva robot geometry**, so we read it as a tooling and methodology exercise. That reading is ours and is not confirmed. Until the owner confirms it, this PR is docs only, and Phase 1 onward (section 9) must not start. Question Q1 in section 8 asks for the decision. The brief's task ID, if any, is also unknown: `CONTRIBUTING.md` says work matching no task needs one added first, so the commit uses `Tasks: None (docs: proposal)`.
+This study uses a **third-party open model, not Kritva robot geometry**, so we read it as a tooling and methodology exercise. That reading is ours and is not confirmed. Until the owner confirms it, this PR is docs only, and Phase 1 onward (section 9) must not start. Question 1 in section 8 asks for the decision. The brief's task ID, if any, is also unknown: `CONTRIBUTING.md` says work matching no task needs one added first, so the commit uses `Tasks: None (docs: proposal)`.
 
 ## 1. Understanding of the objective
 
@@ -23,7 +23,7 @@ This study uses a **third-party open model, not Kritva robot geometry**, so we r
 
 **Completion criteria (from the brief, restated).**
 
-1. A chosen model with a documented and verified licence.
+1. Chosen models (two minimum, three preferred, see section 3) with a documented and verified licence each.
 2. An installed, working open-source toolchain.
 3. At least one completed structural FEA.
 4. All inputs and scripts committed.
@@ -52,7 +52,7 @@ This is a desk assessment. Licences and capabilities below are from our general 
 
 **Integration path (proposed).** Model file, then FreeCAD (or CadQuery) for inspection and modification, then STEP, then Gmsh mesh (`.msh`), then conversion to a CalculiX `.inp` deck, then CalculiX (`.frd`, `.dat`), then extraction to JSON metrics and ParaView images. FreeCAD's FEM workbench can drive Gmsh and CalculiX directly. We propose scripting the chain ourselves with plain text decks, because decks diff cleanly in git and avoid coupling to one FreeCAD version, and using the FEM workbench as a cross-check.
 
-**Selection criteria** follow the brief, in this order: open licence, Linux support, scripting, inter-tool integration, community and documentation, reproducibility, and robotics suitability. Weights are not proposed yet. `docs/CAD_WORKFLOW.md` section 5 has proposed weights and mandatory pass/fail checks for CAD tools; we suggest reusing that scheme and not inventing a second one (question Q5).
+**Selection criteria** follow the brief, in this order: open licence, Linux support, scripting, inter-tool integration, community and documentation, reproducibility, and robotics suitability. Weights are not proposed yet. `docs/CAD_WORKFLOW.md` section 5 has proposed weights and mandatory pass/fail checks for CAD tools; we suggest reusing that scheme and not inventing a second one (question 6 in section 8).
 
 **Interchange formats.** STEP (AP203/AP214/AP242) is the authoritative exchange, STL is for meshes and printing only, and BREP and `.msh` are intermediates. Each is tested for unit handling and round-trip fidelity in phase 1.
 
@@ -131,7 +131,7 @@ Shell scripts should explicitly use Bash (for example, `#!/usr/bin/env bash` wit
 - **`validate.sh`.** Checks expected outputs, solver completion, mesh quality, sanity checks (reaction forces equal applied loads, hand-calculation comparison and mesh convergence) and model-specific metrics against the appropriate baseline/tolerance. Exit code is 0 only if all required checks pass; otherwise it exits non-zero with a clear reason. An unimplemented stage must fail, never pass, consistent with `AGENTS.md`.
 - **Not done by these scripts:** no sudo without a visible prompt, no unpinned downloads, and no network use during analysis or validation.
 
-The new scripts would be additional to the repository's `make` gates, which are all NOT_IMPLEMENTED today. Whether to wire `methodology/workflows` into those gates is a question for the owner (Q6).
+The new scripts would be additional to the repository's `make` gates, which are all NOT_IMPLEMENTED today. Whether to wire `methodology/workflows` into those gates is a question for the owner (question 7 in section 8).
 
 ## 6. Reproducibility and regression tolerance
 
