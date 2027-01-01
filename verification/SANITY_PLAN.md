@@ -24,12 +24,12 @@ A sanity check answers "is this change well formed and internally consistent?" I
 
 Nothing in this plan is implemented. The repository has no Makefile. The only implemented items are the commit-format checker with its unit tests and the two ROB-MECH-003 workflows (drafts, no CI run recorded). Every check below is therefore NOT_IMPLEMENTED and must be reported that way, never as a pass. The implementing tasks are ROB-MECH-002 (governance files), ROB-MECH-003 (workflows), ROB-MECH-004 (Makefile) and ROB-MECH-005 (status generator).
 
-The mechanical hold (program decision D-003) currently blocks CAD, BOM, drawings, procurement, fabrication and physical work for the robot scope. The checks are therefore introduced in two stages:
+D-255 permits robot-level digital CAD, draft BOMs, design-review drawings and analytical checks under task controls. Procurement, manufacturing release, fabrication and physical work remain separately gated. The checks are therefore introduced in two stages:
 
 | Stage | Applies when | Checks |
 |---|---|---|
 | Stage 1: planning content | From the first implementation of tasks 002 to 005 | The repository-wide and document checks (SAN-001 to SAN-016) |
-| Stage 2: design content | Only after an owner decision reopens robot mechanical work and the first CAD, BOM or drawing is committed | The mechanical checks (SAN-020 to SAN-027) |
+| Stage 2: design content | After D-255 is recorded and the first CAD, draft BOM or design-review drawing is committed | The mechanical checks (SAN-020 to SAN-027) |
 
 A stage 2 check that has nothing to examine reports NOT_APPLICABLE with the reason, not PASS.
 
@@ -56,7 +56,7 @@ This table is the common definition used by both verification plans.
 | T4 | Physical bench validation | Approved hardware milestones only | Controlled procedure, evidence and specialist sign-off |
 | T5 | System-level acceptance | Robot integration and release | All subsystem gates and independent reviews |
 
-This plan covers T0. T1 and T2 are in the regression plan. T3 to T5 are defined by the acceptance criteria of the milestones that use them (ROB-M2 to ROB-M5) and are blocked by the hold today.
+This plan covers T0. T1 and T2 are in the regression plan. T3 to T5 are defined by the acceptance criteria of the milestones that use them (ROB-M2 to ROB-M5); digital design checks may proceed under D-255, while physical-test checks remain separately gated.
 
 ## 4. Check catalogue
 
@@ -79,11 +79,11 @@ Each check has an ID, a purpose, the input it reads, the failure that blocks the
 | SAN-011 | Status report is valid and fresh | `status/status.json`, task register | The report fails schema 2.0, `source.commit` is not a full 40-character SHA, task IDs differ from the register, an unrecognised field appears, or regenerating gives different output | `make check` | 005 |
 | SAN-012 | Evidence references are immutable | Result and completion records | A PASS cites a branch name instead of a 40-character commit SHA, lacks a CI run ID where one is required, or a run manifest is missing a required field or its checksums do not match | `make check` | 004 |
 | SAN-013 | Evidence-type labels | Result and criteria files | A result has no evidence type, or a physical-test criterion is marked PASS with only S, C or Sim evidence | `make check` | 004 |
-| SAN-014 | Hold guard | Paths controlled by the hold: `cad/`, `bom/`, `drawings/`, `assembly/`, `releases/` and procurement files | A change touches a hold-controlled path while no owner decision reopening robot mechanical work is cited in the owner's hold record | `make check` | 004 |
+| SAN-014 | Hold guard | Paths controlled by the hold: `cad/`, `bom/`, `drawings/`, `assembly/`, `releases/` and procurement files | A change touches a controlled CAD/BOM/drawing path without citing D-255 and its task, or touches a procurement/fabrication/assembly/release path without the separate required owner authorization | `make check` | 004 |
 | SAN-015 | Prohibited and oversized files | The change | A binary design file lies outside the approved storage convention, a file exceeds the agreed size limit, or credentials or personal data appear | `make check` | 004 |
 | SAN-016 | Structured-data sanity | Requirements, load cases, interface tables and any structured inputs | A numeric value lacks a unit, a physical quantity that must be positive is not, a unit is outside the approved set, or a source is missing | `make check` | 004 |
 
-### 4.2 Mechanical checks (stage 2, only after the hold is reopened)
+### 4.2 Mechanical checks (stage 2, after D-255 and the first design artifact)
 
 | ID | Check | Inputs | Blocks the merge when | Planned target | Implemented by |
 |---|---|---|---|---|---|
