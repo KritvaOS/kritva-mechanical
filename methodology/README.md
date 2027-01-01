@@ -32,6 +32,8 @@ This study uses a **third-party open model, not Kritva robot geometry**, so we r
 
 **Our interpretation of "complete".** For item 5, we propose CI or a clean container run by someone other than the author, with logs kept. For item 3, "successfully" means the solver converged, the result passes a hand-calculation or analytic sanity check, and mesh convergence is shown. A coloured plot alone does not count, consistent with principle 5 in `docs/CAD_WORKFLOW.md` (a model that renders is not evidence).
 
+**Multi-model validation objective (proposed).** Please assess whether the complete workflow can be exercised on **at least two and preferably three distinct third-party mechanical models**, subject to the hold and licence approvals in section 0. The intent is to validate that the methodology generalises beyond one convenient example, not to increase the scope of Kritva robot design. Prefer models with different characteristics: (a) a single structural link or bracket, (b) a joint or actuator subassembly, and (c) a small robotic arm or limb assembly. If three suitable, licensed models cannot be found, explain the limitation and propose the smallest credible alternative. Do not create or modify Kritva robot geometry.
+
 ## 2. Candidate toolchain and preliminary assessment
 
 This is a desk assessment. Licences and capabilities below are from our general knowledge and public documentation, not yet verified against each tool's current release. Phase 0 (section 9) verifies each row and records the source and date in `toolchain/tool_evaluation.md`. Versions are not chosen here.
@@ -75,9 +77,11 @@ This is a desk assessment. Licences and capabilities below are from our general 
 | B | Open Dynamic Robot Initiative actuator module and leg | https://github.com/open-dynamic-robot-initiative/open_robot_actuator_hardware | Page shows BSD-3-Clause (Max Planck Gesellschaft and New York University, 2019-2021). No separate CAD licence stated. | Relevant to Kritva's actuator theme. Page lists STL and PDF drawings, and no STEP was seen, which may fail criterion 3. Possibly useful for the kinematics study only. |
 | C | One or two alternatives to be chosen in phase 0 | to be found | to be verified | Preferably CERN-OHL, CC-BY or Apache with STEP provided. |
 
-**Recommendation.** Start phase 0 with A as the primary candidate, with B and C as fallbacks. We do not claim A or B passes until the licence files and STEP contents are inspected. Attribution text, the licence and the source commit go in `models/model_sources.yaml`.
+**Recommendation.** Start phase 0 by screening A, B and at least one additional candidate, with the aim of selecting two or three models that provide complementary complexity and geometry coverage. Do not assume that the three candidates above will all qualify: B may fail the STEP requirement, and each model's CAD-specific licence must be verified. Record the selected model set, rejected candidates and reasons in `models/model_sources.yaml`. For each selected model, record attribution, licence evidence, source commit and SHA-256. If only two models pass, proceed with two only after documenting why a third suitable model could not be verified.
 
 **Redistribution policy.** If the licence allows it, commit the unmodified original under `models/original/` with its LICENSE and a NOTICE. If it is unclear, commit only the download URL, commit hash and SHA-256 and let `setup.sh` fetch it. Modified derivatives carry the same licence and a change log.
+
+**Validation coverage across models.** The proposed minimum is two models, with three preferred. The selected set should exercise different workflow features rather than three near-identical assemblies. For each model, record: import and STEP round-trip outcome; geometry and unit checks; meshing success and quality metrics; solver setup and completion where the model supports a defensible analysis; result sanity checks; and whether the workflow can be rerun from a clean environment. At least one model must complete the full structural FEA path, including mesh convergence and a hand-calculation or analytic check. Where practical, run the same structural case pattern on a second model; for the third, a documented end-to-end CAD-to-mesh-to-validation run is acceptable if a meaningful FEA case cannot be justified. Do not invent material properties, loads or constraints to force a result.
 
 **Overlap with Kritva's own design.** `docs/CAD_WORKFLOW.md` reserves the licence of Kritva's own CAD files as an open decision. The demonstration uses no Kritva robot geometry, and we suggest saying so in the model README.
 
@@ -100,6 +104,7 @@ methodology/
   meshing/    scripts/         Gmsh scripts, mesh quality report
   simulation/
     structural/                decks, materials, loads, expected results
+    modal/                     modal cases and frequency results
     thermal/                   optional
     dynamics/                  optional, multibody
   workflows/
@@ -117,12 +122,14 @@ Changes from the brief: a `regression/` folder for section 6 of the brief, and g
 
 ## 5. Script plan
 
-All scripts are POSIX shell or Python 3, with `set -euo pipefail`, and print the tool versions they use.
+Shell scripts should explicitly use Bash (for example, `#!/usr/bin/env bash` with `set -euo pipefail`) or use strictly POSIX-compatible syntax; `pipefail` is not POSIX shell. Python scripts use Python 3. All scripts print the tool versions they use.
 
-- **`setup.sh`.** Checks the OS, then installs or verifies each tool. Preferred route is a pinned container image (Dockerfile under `toolchain/installation/`) because it is the most reproducible and works on any Linux. Fallback is a documented apt or conda route. Every tool gets a version check against `tool_versions.yaml`. If a tool cannot be installed automatically, the script prints the manual step and fails, it never continues silently. It also fetches the model and checks its SHA-256.
-- **`run_all.sh`.** Runs the stages in order: fetch, CAD inspection and modification, mesh, solve, post-process, report. Each stage writes its inputs, outputs and a log into `results/<run-id>/`, with a `run_manifest.json` (tool versions, model commit, parameters, timestamps, OS, host architecture).
-- **`validate.sh`.** Checks that the expected outputs exist, that the solver finished without errors, that mesh quality limits hold, that results pass sanity checks (reaction forces equal applied loads, hand-calculation comparison, mesh convergence) and that metrics match the baseline within tolerance. Exit code is 0 only if all pass, non-zero with a clear reason otherwise. Consistent with `AGENTS.md`, an unimplemented stage must fail, never pass.
-- **Not done by these scripts:** no sudo without a visible prompt, no downloads from unpinned URLs, no network use after `setup.sh`.
+- **`setup.sh`.** Checks the OS and verifies the pinned environment. Prefer a pinned Docker or Podman image (container recipe under `toolchain/installation/`) with a recorded image digest. A documented host-install route may be provided as a fallback. Every tool gets a version check against `tool_versions.yaml`. If a tool cannot be installed automatically, the script prints the manual step and fails; it never continues silently. Model acquisition should be a separate explicit step, not an unexpected side effect of environment setup.
+- **Model preparation.** A dedicated command or script fetches only the selected, pinned model revisions, verifies SHA-256 checksums and licence/attribution metadata, and fails closed on a mismatch. Network access is not needed during analysis or validation after inputs are staged.
+- **`run_all.sh`.** Runs the stages in order for a specified model: CAD inspection and permitted modification, STEP export/round-trip checks, mesh, solve, post-process and report. Each stage writes inputs, outputs and logs into `results/<model-id>/<run-id>/`, with a `run_manifest.json` (tool versions, model commit, parameters, timestamps, OS, host architecture and container digest). It should accept a model ID so the same workflow can be run independently on each selected model.
+- **Individual workflows.** CAD preparation, meshing, structural analysis, modal analysis and validation should each be independently executable as well as callable from `run_all.sh`.
+- **`validate.sh`.** Checks expected outputs, solver completion, mesh quality, sanity checks (reaction forces equal applied loads, hand-calculation comparison and mesh convergence) and model-specific metrics against the appropriate baseline/tolerance. Exit code is 0 only if all required checks pass; otherwise it exits non-zero with a clear reason. An unimplemented stage must fail, never pass, consistent with `AGENTS.md`.
+- **Not done by these scripts:** no sudo without a visible prompt, no unpinned downloads, and no network use during analysis or validation.
 
 The new scripts would be additional to the repository's `make` gates, which are all NOT_IMPLEMENTED today. Whether to wire `methodology/workflows` into those gates is a question for the owner (Q6).
 
@@ -158,20 +165,23 @@ These numbers are placeholders. They are set after running the baseline at least
 | Printed-polymer parts have no standard material data | Result looks precise but is not | Use a documented placeholder material, label it, and do not present results as design values (`AGENTS.md`: do not invent material or load values). |
 | PyChrono or Elmer packaging | Install not automatic | Move those to an optional phase. |
 | No Kritva robot design yet | Results can be mistaken for robot results | Label the study as methodology validation only. |
+| Fewer than two or three suitable models pass licence/format checks | Workflow generality is not demonstrated | Screen multiple candidates in phase 0; document exclusions and obtain owner approval for any reduced model count. |
+| Different model complexity causes inconsistent test coverage | Comparisons become misleading | Define a per-model validation matrix and common checks; distinguish full FEA coverage from CAD/mesh workflow coverage. |
 | Large binary results in git | Repository growth | Generated outputs git-ignored, baselines kept small. |
 
 ## 8. Open questions for the owner
 
 1. **Hold.** Is a methodology study on a third-party model allowed under D-003 and D-249, or does it need a decision record first? Which wording in `docs/CAD_WORKFLOW.md` should change?
 2. **Task and milestone.** Should a `ROB-MECH-NNN` task and milestone be added? We made none, and the changelog needs an entry if so.
-3. **Model.** Is the SO-ARM100 family acceptable as the primary model, or does Kritva prefer an actuator or leg model closer to its platform?
-4. **Model fallback.** If no suitable model has a clear licence on its CAD files, is a download-only approach acceptable?
-5. **Tool scoring.** Reuse the weights and pass/fail checks proposed in `docs/CAD_WORKFLOW.md` section 5?
-6. **Gates.** Should `validate.sh` be wired into the `make` gates, and is CI for it wanted (governance files are owner-controlled)?
-7. **Execution environment.** Is a container (Docker or Podman) acceptable as the reference install, and what is the reference OS?
-8. **Repository visibility.** GitHub reports the repository as public while the README says visibility is undecided. Redistributing third-party model files in a public repository has licence consequences.
-9. **Artefact storage.** Where do large results go (Git LFS, releases, none)?
-10. **Reviewer.** Who is the independent reviewer for the results (the repository has an open reviewer role)?
+3. **Model set.** Can Duet screen and, if licensing and file-format checks pass, validate the workflow on at least two and preferably three distinct third-party mechanical models (for example a link/bracket, a joint/actuator subassembly and a small arm/limb assembly)? If three are not feasible, what prevents it, and what two-model coverage is achievable?
+4. **Model choice.** Is the SO-ARM100 family acceptable as one candidate, or does Kritva prefer an actuator or leg model closer to its platform?
+5. **Model fallback.** If no suitable model has a clear licence on its CAD files, is a download-only approach acceptable?
+6. **Tool scoring.** Reuse the weights and pass/fail checks proposed in `docs/CAD_WORKFLOW.md` section 5?
+7. **Gates.** Should `validate.sh` be wired into the `make` gates, and is CI for it wanted (governance files are owner-controlled)?
+8. **Execution environment.** Is a container (Docker or Podman) acceptable as the reference install, and what is the reference OS?
+9. **Repository visibility.** GitHub reports the repository as public while the README says visibility is undecided. Redistributing third-party model files in a public repository has licence consequences.
+10. **Artefact storage.** Where do large results go (Git LFS, releases, none)?
+11. **Reviewer.** Who is the independent reviewer for the results (the repository has an open reviewer role)?
 
 ## 9. Phased plan
 
@@ -179,14 +189,14 @@ Each phase ends with a review. The next starts only after approval.
 
 | Phase | Content | Exit |
 |---|---|---|
-| 0. Align and verify (no hold work) | Owner answers section 8. Verify licences of the candidate tools and models from clones. Fill `tool_evaluation.md` and `model_sources.yaml`. | Owner approves model and toolchain. |
-| 1. Environment and CAD | Container and `setup.sh`. Fetch, import, inspect, modify, assemble a sub-model. STEP/STL round-trip checks. | `setup.sh` works on a clean machine. |
-| 2. Mesh and static FEA | Gmsh mesh with quality report, CalculiX static case, hand-calculation check, mesh convergence, ParaView images. | One structural analysis passes `validate.sh`. |
-| 3. Modal, thermal, motion | Modal analysis in CalculiX. Thermal if a case exists. Chrono or FreeCAD kinematics demo. | Each optional study either passes or is recorded as not done. |
-| 4. Regression | Baseline metrics, `tolerances.yaml`, `compare.py`, upgrade rehearsal with one tool bumped. | Upgrade test documented. |
-| 5. Report and reproduction | `methodology_report.md`, and an independent contributor reproduces from a clean machine. | Completion criteria in section 1 met. |
+| 0. Align and verify (no hold work) | Owner answers section 8. Verify licences and CAD-file coverage for multiple candidate models and each candidate tool from source clones. Fill `tool_evaluation.md` and `model_sources.yaml`; select two models minimum, three preferred, with complementary complexity. | Owner approves the hold interpretation, model set and toolchain. |
+| 1. Environment and CAD | Container and `setup.sh`. For each selected model: fetch pinned source, inspect, import, check units/geometry, and perform only permitted third-party model modifications. Check STEP round-trip and assembly structure. | Clean environment works, and the CAD/import/export checks pass for at least two models. |
+| 2. Mesh and structural FEA | Run Gmsh meshing and quality checks on each selected model where applicable. Complete at least one defensible CalculiX structural case with hand/analytic sanity check and mesh convergence; repeat the structural path on a second model where practical. | At least two models pass the agreed CAD-to-mesh workflow; at least one completes validated structural FEA. Any coverage gap is explained. |
+| 3. Modal and optional analyses | Complete modal analysis on at least one suitable model; add thermal or dynamics only where a defensible use case and inputs exist. | Modal results pass documented sanity checks, or the limitation is recorded with evidence. |
+| 4. Cross-model regression | Record per-model baselines and tolerances; run `compare.py`; repeat the workflow on a clean machine/container. Exercise an upgrade of at least one tool and report cross-model differences. | Model-by-model validation matrix and upgrade comparison are documented. |
+| 5. Report and independent reproduction | Produce `methodology_report.md` with selected/rejected models, licence evidence, workflow results, limitations and reproduction instructions. Have an independent contributor reproduce the agreed tests. | At least two models demonstrate the workflow; three are preferred. Completion criteria in section 1 are met or remaining gaps are explicitly accepted by the owner. |
 
-Phases 1 to 5 are not started and need the owner's go-ahead (section 0).
+Phases 1 to 5 are not started and need the owner's go-ahead (section 0). The two-model minimum and three-model preference are proposed validation targets, not permission to begin work or to bypass any licence, task-registration or mechanical-hold requirement.
 
 ## 10. What this PR does not do
 
