@@ -6,10 +6,13 @@ Reads changed paths from stdin, one per line. It never runs pull request code.
 """
 import argparse
 import json
+import re
 import sys
 from pathlib import Path
 
 GUARDED = ("feasibility/interns/", "feasibility/concepts/")
+# Only an owner changes these, even inside an intern's own folder.
+OWNER_ONLY = re.compile(r"feasibility/interns/(MATRIX\.md|github-records\.json|INTERN-\d+/STATUS\.md)")
 
 
 def allowed_prefixes(config, author):
@@ -27,7 +30,8 @@ def violations(config, author, paths):
         return []
     allowed = allowed_prefixes(config, author)
     return [p for p in paths
-            if p.startswith(GUARDED) and not (allowed and p.startswith(allowed))]
+            if p.startswith(GUARDED)
+            and (OWNER_ONLY.fullmatch(p) or not (allowed and p.startswith(allowed)))]
 
 
 def main(argv=None):
