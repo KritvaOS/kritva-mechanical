@@ -24,6 +24,12 @@ class InternFolders(unittest.TestCase):
         paths = ["feasibility/interns/INTERN-03/WEEKLY_STATUS.md", "docs/x.md"]
         self.assertEqual(ci.violations(CONFIG, "someone", paths), paths[:1])
 
+    def test_generated_pages_are_owner_only(self):
+        paths = ["feasibility/interns/MATRIX.md", "feasibility/interns/github-records.json",
+                 "feasibility/interns/INTERN-02/STATUS.md"]
+        self.assertEqual(ci.violations(CONFIG, "Divagar-2006", paths), paths)
+        self.assertEqual(ci.violations(CONFIG, "dineshannayya", paths), [])
+
     def test_owner_allowed(self):
         self.assertEqual(ci.violations(CONFIG, "dineshannayya", ["feasibility/interns/INTERN-03/x.md"]), [])
 
