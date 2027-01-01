@@ -36,7 +36,7 @@ A passing automated check is not a review. The program's report-only pull reques
 | Planning or governance documents | 3, 4, 5, 6 |
 | Requirements, load cases, interface tables | 3, 4, 5, 6, 7 |
 | Calculations, studies, mass budget | 3, 4, 5, 6, 8 |
-| CAD, drawings, BOM (after the hold is reopened) | 3, 4, 5, 8, 9 |
+| CAD, design-review drawings, draft BOM (D-255 digital scope) | 3, 4, 5, 8, 9 |
 | Manufacturing, procurement, inspection or assembly documents | 3, 4, 5, 9, 10 |
 | Anything involving hazards, assembly or physical operation | 3, 4, 10, 11 |
 | Test procedures, results and evidence | 3, 4, 11, 12 |
@@ -114,7 +114,7 @@ A passing automated check is not a review. The program's report-only pull reques
 - [ ] The mass budget and centre-of-mass figures agree with the BOM and CAD where those exist.
 - [ ] Stage 2 only: CAD opens and exports without errors, units and datums are valid, interference and clearance checks ran over the range of motion, and revision identifiers or checksums are recorded.
 
-## 9. Design, manufacturing and procurement (after the hold is reopened)
+## 9. Digital design (D-255) and separately gated manufacturing/procurement
 
 - [ ] The owner's decision reopening robot mechanical work is cited and recorded in kritva-program.
 - [ ] Every BOM line has a unique identifier and a drawing or purchase specification; quantities agree with the assembly.
