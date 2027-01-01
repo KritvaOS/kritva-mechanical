@@ -58,9 +58,14 @@ for p in sorted(glob.glob(os.path.join(base_dir, "*.json"))):
     if dv:
         print(f"note {base['case_id']}: tool versions differ from baseline: {dv}")
     b, n = base["finest"], new["finest"]
+    missing = [k for k in b if k not in n]
+    if missing:
+        print(f"FAIL {base['case_id']}: metrics missing from new results: {missing}"); bad += 1; continue
     for k, t in tol["relative"].items():
         if k not in b: continue
         bv, nv = (b[k], n[k]) if isinstance(b[k], list) else ([b[k]], [n[k]])
+        if len(bv) != len(nv):
+            print(f"FAIL {base['case_id']}.{k}: {len(nv)} values, baseline has {len(bv)}"); bad += 1; continue
         worst = max(abs(x - y) / abs(y) for x, y in zip(nv, bv))
         ok = worst <= t
         print(f"{'ok  ' if ok else 'FAIL'} {base['case_id']}.{k}: max rel diff {worst:.2e} (tol {t})"); bad += not ok

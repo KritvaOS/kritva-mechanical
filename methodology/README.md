@@ -2,22 +2,36 @@
 
 | Property | Value |
 |---|---|
-| Document type | Proposal for alignment (docs only) |
-| Status | PROPOSED. Phases 0 to 4 have a first implementation (see the status update below). Nothing is reviewed or accepted. |
-| Scope of this change | This proposal, plus a first implementation of the workflow and an interim report. |
+| Document type | Proposal for alignment, plus an unauthorised-pending first implementation of the workflow |
+| Status | See the status matrix below. Implemented and self-validated on one machine; NOT owner-authorised, NOT independently reproduced, NOT accepted. |
+| Scope of this change | This proposal, a first implementation of the workflow on third-party models, and an interim report. No Kritva robot geometry. |
 | Licence | Apache License 2.0, as the rest of the repository |
 
 This proposal answers the task brief "Establish Reproducible Open-Source Mechanical Engineering Workflow for KritvaOS". It records how the brief is understood, a candidate toolchain, model selection criteria and candidates, a folder layout, script plans, a regression approach, open questions and a phased plan, so the owner can correct the direction before any build-out.
 
-## Status update (2027-01-01)
+## Status matrix (2027-01-01)
 
-After the requester asked to proceed without further approval gates, a first implementation was added to this PR: licence checks from clones of the candidate repositories, `workflows/setup.sh`, `fetch_models.sh`, `run_all.sh`, `validate.sh`, three models (two with structural FEA, one CAD-only), a static and a modal verification against closed-form beam results, baselines, and an interim report in `reports/methodology_report.md`. Results: see that report. What is still missing: independent reproduction, FreeCAD, ParaView rendering, thermal and kinematics studies, cross-machine tolerances, and the owner answers in section 8. Model licences are now read from `LICENSE` files in clones (`models/model_sources.yaml`), which corrects two statements below: the ODRI repository does contain STEP files, and both candidates passed the licence-file check, with caveats noted in the YAML.
+These statuses are kept separate on purpose.
+
+| Status | State | Evidence or gap |
+|---|---|---|
+| Implemented | Yes | Scripts, cases, baselines and an interim report are in this PR (`workflows/`, `simulation/`, `regression/`, `reports/`). |
+| Validated (own checks, one machine) | Yes | `validate.sh` passes 51 checks; a second run on the same machine matched the baseline; beam results match closed-form answers. This shows the pipeline works, not that the part models are accurate. |
+| Independently reproduced | No | No second person or machine has run it. No tool-version upgrade comparison has been done. |
+| Owner-authorised | **No** | No task is registered in `planning/TASKS.md`, and the owner's approval of a third-party model study is not recorded. The requester's instruction to move between phases without approval gates was about workflow pacing. It does not waive task registration (`CONTRIBUTING.md`) or owner authorisation. |
+| Accepted | No | Nothing here is reviewed or accepted. |
+
+Coverage of the three models: two have a full CAD-to-mesh-to-solve path (SO-ARM101 upper arm with static and modal analysis, ODRI lower leg with static analysis). The ODRI biped assembly is a **CAD-only diversity check** (import, inspection, STEP round trip). It is not a validation of the full workflow.
+
+Model licences: a repository-level licence file exists in both repositories (`models/model_sources.yaml`), but it is **not established** that each licence covers every CAD file. The SO-ARM100 Apache-2.0 file does not separate hardware from software, and the ODRI repository has no separate CAD licence. Treat CAD licensing as an open question for the upstream authors and the owner. No model file is committed or redistributed here.
+
+What is still missing: owner-cleared task registration and a recorded approval, independent clean-environment reproduction, a controlled tool-version upgrade comparison, FreeCAD, ParaView rendering, thermal and kinematics studies, cross-machine tolerances, and the owner answers in section 8.
 
 ## 0. Blocking question: the mechanical hold
 
 `AGENTS.md` and `docs/CAD_WORKFLOW.md` (section 2) state that mechanical work is on HOLD under program decision D-003. `docs/CAD_WORKFLOW.md` also says no CAD application may be used to create geometry, including training or demonstration geometry, and lists "FEA and CAD-based simulation" as HOLD. `planning/CHANGELOG.md` records that D-249 (2026-12-29) lifted the blanket hold for digital and analytical engineering only, and that the repository wording has not yet been updated.
 
-This study uses a **third-party open model, not Kritva robot geometry**, so we read it as a tooling and methodology exercise. That reading was ours. On 2027-01-01 Intern1 relayed in the project thread that the owner has approved a third-party model study. That approval is second-hand: no owner message, decision record or changelog entry is linked here, and it does not cover Kritva robot geometry or any other held work. Until it is recorded (question 1 in section 8), this PR stays docs only, and Phase 0 onward (section 9) waits for an explicit go-ahead from the requester. The brief's task ID, if any, is also unknown: `CONTRIBUTING.md` says work matching no task needs one added first, so the commit uses `Tasks: None (docs: proposal)`.
+This study uses a **third-party open model, not Kritva robot geometry**, so we read it as a tooling and methodology exercise. That reading was ours. On 2027-01-01 Intern1 relayed in the project thread that the owner has approved a third-party model study. That approval is second-hand: no owner message, decision record or changelog entry is linked here, and it does not cover Kritva robot geometry or any other held work. The implementation in this PR was run before that approval was recorded, so it must be treated as **unauthorised until the owner registers a task and records the approval** (question 1 and 2 in section 8). The commits use `Tasks: None (docs: ...)` because no task exists; `CONTRIBUTING.md` says work matching no task needs one added first.
 
 ## 1. Understanding of the objective
 
@@ -200,7 +214,7 @@ Each phase ends with a review. The next starts only after approval.
 | 4. Cross-model regression | Record per-model baselines and tolerances; run `compare.py`; repeat the workflow on a clean machine/container. Exercise an upgrade of at least one tool and report cross-model differences. | Model-by-model validation matrix and upgrade comparison are documented. |
 | 5. Report and independent reproduction | Produce `methodology_report.md` with selected/rejected models, licence evidence, workflow results, limitations and reproduction instructions. Have an independent contributor reproduce the agreed tests. | At least two models demonstrate the workflow; three are preferred. Completion criteria in section 1 are met or remaining gaps are explicitly accepted by the owner. |
 
-Status: phases 0 to 4 have a first implementation (see the status update and the report); phase 5 is partly done. The hold approval is still second-hand (section 0). The two-model minimum and three-model preference are proposed validation targets, not permission to begin work or to bypass any licence, task-registration or mechanical-hold requirement.
+Status: phases 0 to 4 have a first implementation (see the status matrix and the report); phase 5 is partly done. Authorisation is still open (section 0). The two-model minimum and three-model preference are proposed validation targets, not permission to begin work or to bypass any licence, task-registration or mechanical-hold requirement.
 
 ## 10. What this PR does not do
 

@@ -1,6 +1,16 @@
 # Methodology report (interim, 2027-01-01)
 
-Status: DRAFT. Produced by a Claude session for Intern1. No independent reviewer has reproduced it, so completion criterion 5 of the brief is **not** met. The owner's approval of a third-party model study was relayed by Intern1 and is not recorded in a decision file (see `README.md` section 0).
+Status: DRAFT. Produced by a Claude session for Intern1.
+
+| Status | State |
+|---|---|
+| Implemented | Yes |
+| Validated on one machine by its own checks | Yes |
+| Independently reproduced | **No** (completion criterion 5 of the brief is not met; no upgrade comparison done either) |
+| Owner-authorised | **No** (no registered task, no recorded approval; see `README.md` section 0) |
+| Accepted | No |
+
+This study authorises no Kritva geometry, manufacturing, fabrication or physical testing.
 
 ## What was done
 
@@ -8,11 +18,13 @@ Status: DRAFT. Produced by a Claude session for Intern1. No independent reviewer
 
 ## Models (all third-party, fetched at pinned commits, none committed)
 
-| Model | Licence (file read from clone) | Use |
+The licence column is the repository-level licence file. It is not established that it covers each CAD file (see `models/README.md`).
+
+| Model | Repository licence file | Use |
 |---|---|---|
 | SO-ARM101 upper arm (TheRobotStudio/SO-ARM100 at 141aea7) | Apache-2.0 | static FEA, modal |
 | ODRI lower leg structure (open_robot_actuator_hardware at 66af152) | BSD-3-Clause | static FEA |
-| ODRI biped 6-DOF assembly, 355 solids | BSD-3-Clause | CAD inspection and STEP round trip only |
+| ODRI biped 6-DOF assembly, 355 solids | BSD-3-Clause | CAD-only diversity check (import, inspection, STEP round trip). Not meshed or analysed, so it is not a validation of the full workflow. |
 
 ## Results
 
@@ -23,7 +35,9 @@ Status: DRAFT. Produced by a Claude session for Intern1. No independent reviewer
 | Tip deflection under 100 N | 0.19056 mm | 0.19048 mm | 0.05 % |
 | First bending frequency | 833.1 Hz | 835.5 Hz | 0.28 % |
 
-**Model cases.** The boundary conditions and material values are illustrative, so these numbers show that the workflow runs and converges. They are not design results.
+**Validation matrix.** Full CAD-to-mesh-to-solve: SO-ARM101 upper arm (static, modal), ODRI lower leg (static). CAD-only: ODRI biped assembly. The beam check validates the solver pipeline, not the accuracy of any component model.
+
+**Model cases.** The boundary conditions and material values are illustrative placeholders. These numbers show that the workflow runs and converges. They are **not design evidence**: do not quote them as stiffness, stress or frequency of the real parts.
 
 | Case | Setup | Finest mesh | Result | Convergence (last two meshes) |
 |---|---|---|---|---|

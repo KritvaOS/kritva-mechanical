@@ -1,5 +1,5 @@
-# Third-party models used by the methodology study. Licence evidence was read from a
-# clone of each repository on 2027-01-01 (by a Claude session working for the requester;
+# Third-party models used by the methodology study. Repository-level licence files were read from a
+# clone of each repository on 2027-01-01. Whether each licence covers every CAD file is UNRESOLVED (by a Claude session working for the requester;
 # not yet independently reviewed). None of these is Kritva robot geometry.
 repositories:
   - id: so_arm100
