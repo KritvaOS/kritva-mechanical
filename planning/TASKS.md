@@ -137,7 +137,7 @@ Tasks 043 to 052 cover the dual-arm versus legged comparative feasibility study 
 | ROB-MECH-049 | Complete the CP4 final feasibility review | 048 | UNASSIGNED | NOT_STARTED | NOT_REVIEWED | NOT_RUN | NOT_COMMITTED | ROB-M1. Record in `feasibility/reviews/CP4_FINAL_REVIEW.md`. A PASS does not authorise implementation. |
 | ROB-MECH-050 | Complete the comparative design, actuator and cost assessments | 048 | UNASSIGNED | NOT_STARTED | NOT_REVIEWED | NOT_RUN | NOT_COMMITTED | ROB-M1. Scorecards, hard gates and weight sensitivity per `feasibility/EVALUATION_CRITERIA.md`. Costs are estimates, not quotations. |
 | ROB-MECH-051 | Prepare the final feasibility recommendation and shortlist | 049, 050 | UNASSIGNED | NOT_STARTED | NOT_REVIEWED | NOT_RUN | NOT_COMMITTED | ROB-M1. Two dual-arm and two legged candidates, or a documented shortfall. Recommendation only. |
-| ROB-MECH-052 | Record the owner decision on any CAD or BOM follow-up | 051 | UNASSIGNED | NOT_STARTED | NOT_REVIEWED | NOT_RUN | NOT_COMMITTED | ROB-M1. Recording a decision is planning work. It does not lift D-003; CAD and BOM tasks (020, 022 to 026) stay BLOCKED until an owner decision reopens robot mechanical work. |
+| ROB-MECH-052 | Record the owner decision on any CAD or BOM follow-up | 051 | UNASSIGNED | NOT_STARTED | NOT_REVIEWED | NOT_RUN | NOT_COMMITTED | ROB-M1. Recording a decision is planning work and is not the controlling authority. D-255 in kritva-program authorizes digital CAD and draft BOM work; tasks 020 and 022 to 027 are NOT_STARTED under that decision. Physical and manufacturing restrictions remain. |
 
 ### 3.9 Rev6 corrective engineering (PLANNING_ONLY; added 2026-12-29)
 
