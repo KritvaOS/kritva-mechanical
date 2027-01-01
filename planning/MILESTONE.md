@@ -54,9 +54,9 @@ All milestones are NOT_STARTED. No percentage or count of completion is recorded
 | ID | Title | Objective | Exit evidence (summary) | Depends on | Authorisation beyond planning |
 |---|---|---|---|---|---|
 | ROB-M0 | Requirements baseline | Freeze the ROB-A0 configuration and mechanical requirements | Approved requirements, load cases, first interface control document, initial risk register | Registered workstream and ID prefix | None needed for document work |
-| ROB-M1 | Architecture | Settle the frame, torso, limb and joint architecture | Reviewed architecture documents, interface definitions, mass budget; CAD skeleton once the hold allows | ROB-M0 | CAD skeleton needs the hold reopened |
-| ROB-M2 | Detailed design | Complete the initial mechanical design | Released CAD, drawings, BOM and engineering calculations | ROB-M1 | Needs the hold reopened |
-| ROB-M3 | Fabrication readiness | Establish manufacturing and assembly readiness | Approved manufacturing package, tolerances, procurement list, inspection plan | ROB-M2 | Needs the hold reopened and explicit authority to procure and fabricate |
+| ROB-M1 | Architecture | Settle the frame, torso, limb and joint architecture | Reviewed architecture documents, interface definitions, mass budget and CAD skeleton | ROB-M0 | Digital CAD permitted under D-255; design review required |
+| ROB-M2 | Detailed design | Complete the initial mechanical design | Reviewed CAD, design-review drawings, draft BOM and engineering calculations | ROB-M1 | Digital design permitted under D-255; manufacturing release is not |
+| ROB-M3 | Fabrication readiness | Establish manufacturing and assembly readiness | Proposed manufacturing package, tolerances, procurement list and inspection plan | ROB-M2 | Separate written authorization required before quotes, procurement or fabrication |
 | ROB-M4 | Assembly and inspection | Assemble the authorised prototype and inspect it | Inspection records, dimensional results, deviation register | ROB-M3, actuator inputs | Needs fabrication authority and open safety gates handled |
 | ROB-M5 | Mechanical verification | Verify the assembly against its requirements | Test records, defect closure, independent acceptance | ROB-M4 | Needs controlled test fixture, procedures and independent safety review |
 
@@ -112,7 +112,7 @@ Every milestone closes only through an approved `COMPLETION_RECORD.md` built fro
 - Interface definitions between segments and to each actuator, versioned.
 - Mass budget by segment and a centre-of-mass target.
 - Wiring and service-access envelopes (the physical space reserved, not the electrical design).
-- A CAD skeleton (reference geometry only) once the hold allows it.
+- A CAD skeleton (reference geometry only), permitted under D-255 after task prerequisites and CAD/file-storage conventions are met.
 
 **Out of scope.** Detailed part design, drawings, BOM, procurement, fabrication.
 
@@ -120,7 +120,7 @@ Every milestone closes only through an approved `COMPLETION_RECORD.md` built fro
 
 **Entry criteria.** ROB-M0 completion record approved; open ROB-M0 deviations logged.
 
-**Deliverables.** `architecture/` documents; interface control document v1.0 candidate; mass budget; CAD skeleton (blocked until the hold is reopened).
+**Deliverables.** `architecture/` documents; interface control document v1.0 candidate; mass budget; CAD skeleton under D-255.
 
 **Exit criteria.**
 1. Every requirement from ROB-M0 maps to an architectural element or is recorded as deferred with a decision.
@@ -133,7 +133,7 @@ Every milestone closes only through an approved `COMPLETION_RECORD.md` built fro
 
 **Approvals.** Owner; independent mechanical reviewer.
 
-**Gate status.** Architecture documents are planning work. The CAD skeleton is mechanical CAD and stays blocked until an owner decision reopens robot mechanical work.
+**Gate status.** Architecture documents and CAD skeleton are permitted digital engineering under D-255, subject to task prerequisites, file-storage convention and engineering review.
 
 ### ROB-M2 Detailed design
 
@@ -143,11 +143,11 @@ Every milestone closes only through an approved `COMPLETION_RECORD.md` built fro
 
 **Out of scope.** Quotes, ordering, manufacturing, assembly.
 
-**Prerequisites.** ROB-M1 complete; hold reopened for robot mechanical scope; CAD tool and file-storage convention approved.
+**Prerequisites.** ROB-M1 complete; CAD tool and file-storage convention approved; D-255 recorded in kritva-program.
 
-**Entry criteria.** ROB-M1 completion record approved; the owner's reopening decision recorded in kritva-program.
+**Entry criteria.** ROB-M1 completion record approved; D-255 recorded in kritva-program; task prerequisites and applicable review roles satisfied.
 
-**Deliverables.** Released CAD and drawings (with revision identifiers or checksums), BOM, calculation set, mass-properties report.
+**Deliverables.** Reviewable CAD and drawings (with revision identifiers or checksums), draft engineering BOM, calculation set and mass-properties report. No manufacturing release is implied.
 
 **Exit criteria.**
 1. Every part in the BOM has a drawing or a purchase specification and a unique identifier.
@@ -160,7 +160,7 @@ Every milestone closes only through an approved `COMPLETION_RECORD.md` built fro
 
 **Approvals.** Owner; independent mechanical reviewer. Safety review where the design touches safety-gated functions.
 
-**Gate status.** Needs the hold reopened.
+**Gate status.** Digital detailed design is permitted under D-255. Manufacturing release, procurement, fabrication and physical work remain separately gated.
 
 ### ROB-M3 Fabrication readiness
 
@@ -187,7 +187,7 @@ Every milestone closes only through an approved `COMPLETION_RECORD.md` built fro
 
 **Approvals.** Owner (including fabrication authority); independent reviewer; safety review for assembly hazards.
 
-**Gate status.** Needs the hold reopened and explicit authority to procure and fabricate.
+**Gate status.** Separate written owner authorization is required for quotes, procurement and fabrication; closing ROB-M3 does not itself grant that authority.
 
 ### ROB-M4 Assembly and inspection
 
@@ -246,13 +246,13 @@ These are PROPOSED planning gates for this repository, not entries in the progra
 | Milestone | May proceed now | Blocked until |
 |---|---|---|
 | ROB-M0 | Yes: documents and requirements only | Nothing beyond registering the workstream and prefix before credit is sought |
-| ROB-M1 | Architecture documents: yes. CAD skeleton: no | Owner decision reopening robot mechanical work (hold D-003; MECHANICAL workstream `hold: true`) |
-| ROB-M2 | No | Reopening decision; approved CAD tool and storage convention |
-| ROB-M3 | Planning of the package only, no quotes | Reopening decision and written authority to obtain quotes and procure |
+| ROB-M1 | Architecture documents and CAD skeleton may proceed under D-255 | Task prerequisites, approved CAD/file-storage convention and engineering review |
+| ROB-M2 | Digital CAD, calculations, design-review drawings and draft BOM may proceed under D-255 | ROB-M1 completion, approved CAD tool/storage convention and engineering review; manufacturing release remains gated |
+| ROB-M3 | Digital planning of manufacturing package and inspection approach only | Separate written authority for quotes, procurement and fabrication |
 | ROB-M4 | No | Fabrication authority; relevant actuator gates reviewed; P6 LAB & ROBOT entry decision |
 | ROB-M5 | No | Controlled fixture, approved test plan, independent safety review |
 
-The hold was lifted by decision D-052 for the five actuator workstreams only. That authorisation is not read as covering the robot mechanical scope.
+D-052 remains specific to the actuator workstreams. D-249 and D-255 govern robot-level digital mechanical engineering; neither authorizes physical robot execution. V2-M6 remains HOLD.
 
 ## 6. Relationship to the program alignment batches
 
@@ -286,9 +286,9 @@ Each change is one entry in `CHANGELOG.md` with the date, what changed, why, and
 | Milestone | Status | Review | Notes |
 |---|---|---|---|
 | ROB-M0 | NOT_STARTED | NOT_REVIEWED | Needs registration of workstream and prefix |
-| ROB-M1 | NOT_STARTED | NOT_REVIEWED | CAD skeleton blocked by hold |
-| ROB-M2 | NOT_STARTED | NOT_REVIEWED | Blocked by hold |
-| ROB-M3 | NOT_STARTED | NOT_REVIEWED | Blocked by hold and procurement authority |
+| ROB-M1 | NOT_STARTED | NOT_REVIEWED | CAD skeleton permitted under D-255; task and design prerequisites remain |
+| ROB-M2 | NOT_STARTED | NOT_REVIEWED | Digital design permitted under D-255; awaiting prerequisites and review |
+| ROB-M3 | NOT_STARTED | NOT_REVIEWED | Procurement and fabrication remain separately gated |
 | ROB-M4 | NOT_STARTED | NOT_REVIEWED | Blocked by fabrication authority and safety gates |
 | ROB-M5 | NOT_STARTED | NOT_REVIEWED | Blocked by fixture and safety review |
 

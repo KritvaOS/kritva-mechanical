@@ -88,7 +88,7 @@ The study evaluates 12 concepts over four weeks. All specifications not supporte
         COST_COMPARISON.md
         FINAL_RECOMMENDATION.md
 
-The structure is the target organization for the study. A listed file or folder is not evidence that its contents are complete or approved. There is no `cad/` folder while HOLD D-003 is active.
+The structure is the target organization for the study. A listed file or folder is not evidence that its contents are complete or approved. This comparative feasibility study remains paper-only under its existing task scope. D-255 permits CAD and analytical engineering under separately registered, owner-cleared tasks, but does not automatically expand tasks 043 to 052 or authorize concept-specific CAD in this study.
 
 ### Concept artwork
 
