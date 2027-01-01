@@ -125,7 +125,7 @@ Evidence types: S software check, C calculation, Sim simulation, B bench measure
 
 ### 3.4 ROB-M2 Detailed design
 
-All criteria in this group are blocked by the mechanical hold.
+The digital design criteria in this group are eligible under D-255, subject to task prerequisites and engineering review. Criteria that imply manufacturing release, procurement, fabrication or physical validation remain separately gated; no result is implied by this policy change.
 
 | ID | Criterion (testable) | Verified by | Result |
 |---|---|---|---|
