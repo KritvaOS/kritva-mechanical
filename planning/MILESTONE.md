@@ -8,8 +8,8 @@
 | Status | PROPOSED (accepted by the owner as a working planning baseline on 2026-10-28; owner statement made in a working session, not yet recorded in kritva-program) |
 | Owner | Dinesh (program owner) |
 | Reviewer / Approver | Dinesh for planning acceptance; independent mechanical reviewer not yet identified (program reviewer roles are pending decision PD-007) |
-| Version | 0.1.0 |
-| Last Updated | 2026-10-30 |
+| Version | 0.1.1 |
+| Last Updated | 2027-01-01 |
 | Authority | AUTHORITATIVE for this repository's milestone definitions (role, not approval). Not a program baseline entry. |
 | Related Tasks / Milestones | ROB-M0 to ROB-M5; tasks are defined in `TASKS.md` (PLANNED) |
 | Related Documents | [README.md](../README.md); kritva-program [acceptance standard](https://github.com/KritvaOS/kritva-program/blob/main/v2/planning/ACCEPTANCE_STANDARD.md), [gate register](https://github.com/KritvaOS/kritva-program/blob/main/v2/GATE_REGISTER.md), [decision log](https://github.com/KritvaOS/kritva-program/blob/main/v2/DECISIONS.md) |
@@ -28,7 +28,7 @@ The owner accepted all proposed milestones as working planning baselines on 2026
 2. **Adjustable.** Milestones may be added, split, merged, reordered or rescheduled under section 7. IDs are never reused.
 3. **The program baseline is frozen and separate.** These milestones are planning inventory. They carry no weight and no credit and are never written into kritva-program `baseline.json` by this repository. Existing task IDs, weights, approvals and accepted progress are not rewritten. Changes that touch them follow the program's append-only, commit-bound approval process.
 4. **Planning is not completion.** An accepted milestone does not mean its tasks are done, its evidence verified or its criteria passed.
-5. **Gates stay enforced.** Accepting the plan does not clear the mechanical hold (decision D-003), any safety review, any fabrication authorisation or any physical-test requirement. Section 5 states which milestone work each gate blocks.
+5. **Gates stay enforced.** Accepting the plan does not clear any remaining mechanical restriction (decision D-003 as clarified by D-249 and D-255), any safety review, any fabrication authorisation or any physical-test requirement. Section 5 states which milestone work each gate blocks.
 6. **One reporting contract.** Task status, evidence, commits, CI results and human reviews follow the kritva-program status contract (schema 2.0). This repository reports facts and does not declare program acceptance.
 
 ## 2. Naming and scope
@@ -245,7 +245,7 @@ These are PROPOSED planning gates for this repository, not entries in the progra
 
 | Milestone | May proceed now | Blocked until |
 |---|---|---|
-| ROB-M0 | Yes: documents and requirements only | Nothing beyond registering the workstream and prefix before credit is sought |
+| ROB-M0 | Yes: documents and requirements only | Registration is done (D-249); credit still needs an approved baseline and review |
 | ROB-M1 | Architecture documents and CAD skeleton may proceed under D-255 | Task prerequisites, approved CAD/file-storage convention and engineering review |
 | ROB-M2 | Digital CAD, calculations, design-review drawings and draft BOM may proceed under D-255 | ROB-M1 completion, approved CAD tool/storage convention and engineering review; manufacturing release remains gated |
 | ROB-M3 | Digital planning of manufacturing package and inspection approach only | Separate written authority for quotes, procurement and fabrication |
@@ -285,7 +285,7 @@ Each change is one entry in `CHANGELOG.md` with the date, what changed, why, and
 
 | Milestone | Status | Review | Notes |
 |---|---|---|---|
-| ROB-M0 | NOT_STARTED | NOT_REVIEWED | Needs registration of workstream and prefix |
+| ROB-M0 | NOT_STARTED | NOT_REVIEWED | Workstream and prefix registered (D-249); ROB-M0 tasks not started |
 | ROB-M1 | NOT_STARTED | NOT_REVIEWED | CAD skeleton permitted under D-255; task and design prerequisites remain |
 | ROB-M2 | NOT_STARTED | NOT_REVIEWED | Digital design permitted under D-255; awaiting prerequisites and review |
 | ROB-M3 | NOT_STARTED | NOT_REVIEWED | Procurement and fabrication remain separately gated |
@@ -298,8 +298,8 @@ Allowed status values: NOT_STARTED, IN_PROGRESS, BLOCKED, VERIFICATION_PENDING, 
 
 These need an owner answer before the dependent work can be planned in detail.
 
-1. **Registration.** Which program workstream ID and task prefix register this repository (the existing `MECHANICAL` workstream has no repository; `ROB-MECH` is the proposed prefix).
-2. **Hold.** Whether and when robot mechanical work is reopened, and whether planning-document work under this repository is confirmed as permitted while it is held.
+1. **Registration (decided, D-249: `ROB_MECH`, `ROB-MECH`).** Which program workstream ID and task prefix register this repository (the existing `MECHANICAL` workstream has no repository; `ROB-MECH` is the proposed prefix).
+2. **Hold (decided for digital engineering, D-249 and D-255; physical work remains gated).** Whether and when robot mechanical work is reopened, and whether planning-document work under this repository is confirmed as permitted while it is held.
 3. **ROB-A0 definition.** The intended robot configuration and its numeric targets.
 4. **Reviewers.** Who is the independent mechanical reviewer and the safety reviewer (program decision PD-007 is pending).
 5. **CAD and storage convention.** Which CAD tool, file format, revision identifiers and artifact storage the repository uses.

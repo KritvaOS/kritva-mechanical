@@ -8,8 +8,8 @@
 | Status | PROPOSED, PLANNING_ONLY (the `ROB-MECH` prefix and workstream `ROB_MECH` are registered in kritva-program by D-249, 2026-12-29; no task is baselined, weighted or credited) |
 | Owner | Dinesh (program owner) |
 | Reviewer / Approver | Dinesh; independent mechanical reviewer not yet identified (program decision PD-007 pending) |
-| Version | 0.1.3 |
-| Last Updated | 2026-12-31 |
+| Version | 0.1.4 |
+| Last Updated | 2027-01-01 |
 | Authority | AUTHORITATIVE for this repository's local task records (role, not approval). INPUT to `status/status.json` once that exists. Not the program baseline. |
 | Related Tasks / Milestones | ROB-MECH-001 to ROB-MECH-054; ROB-M0 to ROB-M5; alignment batch B3 |
 | Related Documents | [MILESTONE.md](MILESTONE.md), [README.md](../README.md); kritva-program [acceptance standard](https://github.com/KritvaOS/kritva-program/blob/main/v2/planning/ACCEPTANCE_STANDARD.md) |
@@ -53,8 +53,8 @@ Owners are UNASSIGNED until the owner assigns them. "Gate" names what limits the
 | ROB-MECH-002 | Add repository governance files: `AGENTS.md`, `SECURITY.md`, `CONTRIBUTING.md`, `.github/CODEOWNERS`, `.github/PULL_REQUEST_TEMPLATE.md` | none | UNASSIGNED | IMPLEMENTED | NOT_REVIEWED | NOT_RUN | SYNCED | No secrets; real license only. Drafts in place; implemented, not accepted. Owner confirmed the CODEOWNERS login (@dineshannayya) on 2026-10-29; the security route is still to be confirmed. Pushed and merged to main by pull request #4 and #5; the last merge is recorded: merge commit `c84f03b6ee49336b9c283d7b553b0928f3c5915c`. |
 | ROB-MECH-003 | Add CI workflows `secret-scan` and `commit-message-check` | 002 | UNASSIGNED | IMPLEMENTED | NOT_REVIEWED | NOT_RUN | SYNCED | Do not add allowlist entries to silence the scan. Workflows, `.gitleaks.toml`, vendored checker and unit tests drafted; no CI run yet, so AC-003-01 to AC-003-03 are NOT_RUN. Implemented, not accepted. Pushed and merged to main by pull request #6 and #7; the last merge is recorded: merge commit `2311449b67cd0d87e0547bca4e29386bf974b0de`. |
 | ROB-MECH-004 | Add a Makefile exposing the standard gate targets, each unimplemented one exiting with code 3 `NOT_IMPLEMENTED` | 002 | UNASSIGNED | IMPLEMENTED | NOT_REVIEWED | NOT_RUN | SYNCED | An unimplemented gate is never a pass. Makefile, `scripts/gate.sh` and tests drafted; make exits 2 while the script exits 3 (open item); implemented, not accepted. Pushed and merged to main by pull request #8: merge commit `ebdae26642ca5949654af1c0797ec2b849b1728a`. |
-| ROB-MECH-005 | Generate `status/status.json` (schema 2.0) from this register and validate it | 001, 004 | UNASSIGNED | IMPLEMENTED | NOT_REVIEWED | NOT_RUN | NOT_COMMITTED | Exact 40-character source commit; no unrecognised fields. Generator, checker and tests drafted; `status/status.json` not yet generated, so AC-005-01 to AC-005-04 are NOT_RUN. Implemented, not accepted. |
-| ROB-MECH-006 | Register the status source in kritva-program and run the source refresh and consolidation check | 001, 005 | UNASSIGNED | NOT_STARTED | NOT_REVIEWED | NOT_RUN | NOT_COMMITTED | Done in kritva-program by the owner; registration alone grants no credit |
+| ROB-MECH-005 | Generate `status/status.json` (schema 2.0) from this register and validate it | 001, 004 | UNASSIGNED | IMPLEMENTED | NOT_REVIEWED | NOT_RUN | NOT_COMMITTED | Exact 40-character source commit; no unrecognised fields. `status/status.json` was generated and published by pull request #111; AC-005-01 to AC-005-04 results are not recorded. Implemented, not accepted. |
+| ROB-MECH-006 | Register the status source in kritva-program and run the source refresh and consolidation check | 001, 005 | UNASSIGNED | IMPLEMENTED | NOT_REVIEWED | NOT_RUN | SYNCED | Source registered by the owner in kritva-program pull request #364, merge `061c7b132e32251d660090a29e0db593e4b1fce5` (D-256). Registration grants no credit. Not accepted; AC-006-01 and AC-006-03 await a review record. |
 
 ### 3.2 ROB-M0 Requirements baseline
 
@@ -124,7 +124,7 @@ Owners are UNASSIGNED until the owner assigns them. "Gate" names what limits the
 
 ### 3.8 Robot feasibility study (paper only; added 2026-10-30, PROPOSED)
 
-Tasks 043 to 052 cover the dual-arm versus legged comparative feasibility study described in [../feasibility/STUDY_PLAN.md](../feasibility/STUDY_PLAN.md). They are paper work (calculation evidence C) and stay inside the mechanical hold: no CAD, BOM, quotes, procurement, fabrication or physical test. Milestone association is PROPOSED: 043 under ROB-M0, 044 to 052 under ROB-M1.
+Tasks 043 to 052 cover the dual-arm versus legged comparative feasibility study described in [../feasibility/STUDY_PLAN.md](../feasibility/STUDY_PLAN.md). They are paper work (calculation evidence C): the study creates no CAD or BOM, and no quotes, procurement, fabrication or physical test. Milestone association is PROPOSED: 043 under ROB-M0, 044 to 052 under ROB-M1.
 
 | ID | Task | Depends on | Owner | Execution | Review | Acceptance | Git | Notes |
 |---|---|---|---|---|---|---|---|---|
@@ -187,19 +187,19 @@ Each task is done only when the program definition of done holds (stable ID, tes
 | 017 | Versioned interface definitions with actuator commit references | S, review | Owner and actuator owners | None |
 | 018 | Envelope definitions for harness and service access | S, review | Independent reviewer | None |
 | 019 | Convention proposal and decision record request | S | Owner | Owner decision |
-| 020 | CAD skeleton parsing cleanly, matching interface documents | S | Independent reviewer | Mechanical hold |
+| 020 | CAD skeleton parsing cleanly, matching interface documents | S | Independent reviewer | Registered, owner-cleared task (D-255) |
 | 021 | Approved completion record | Review | Owner and independent reviewer | None |
 
 ### 4.4 ROB-M2 to ROB-M5
 
 | Task | Deliverable | Evidence type | Reviewer | Gate |
 |---|---|---|---|---|
-| 022 | Released CAD with revision identifiers or checksums | S, Sim | Independent reviewer | Hold |
-| 023 | Released drawings | S, review | Independent reviewer | Hold |
-| 024 | BOM with unique identifiers and sources | S | Independent reviewer | Hold |
-| 025 | Calculation set with margins | C | Independent reviewer | Hold |
-| 026 | Mass properties and interference report | S, Sim | Independent reviewer | Hold |
-| 027 | Approved completion record | Review | Owner and independent reviewer | Hold |
+| 022 | Released CAD with revision identifiers or checksums | S, Sim | Independent reviewer | Registered, owner-cleared task (D-255) |
+| 023 | Released drawings | S, review | Independent reviewer | Registered, owner-cleared task (D-255) |
+| 024 | BOM with unique identifiers and sources | S | Independent reviewer | Registered, owner-cleared task (D-255) |
+| 025 | Calculation set with margins | C | Independent reviewer | Registered, owner-cleared task (D-255) |
+| 026 | Mass properties and interference report | S, Sim | Independent reviewer | Registered, owner-cleared task (D-255) |
+| 027 | Approved completion record | Review | Owner and independent reviewer | Registered, owner-cleared task (D-255); no design freeze or manufacturing release |
 | 028 | Manufacturing package | S, review | Independent reviewer | Hold |
 | 029 | Procurement list | S, review | Owner | Hold; quote and procurement authority |
 | 030 | Inspection plan | S, review | Independent reviewer | Hold |
@@ -229,7 +229,7 @@ Each task is done only when the program definition of done holds (stable ID, tes
 | 049 | CP4 review record with criteria CP4-01 to CP4-12, hard gates HG-01 to HG-04 and outstanding owner decisions | Review | Owner and independent reviewer | None |
 | 050 | Design, actuator and cost comparison records with scorecards that show NOT SCORED criteria and a weight sensitivity check | C, review | Independent reviewer | None |
 | 051 | Recommendation document naming candidates and evidence limits; no approval claimed | Review | Owner | Owner decision |
-| 052 | Owner decision record on any CAD or BOM follow-up | Review | Owner | Owner decision; mechanical hold |
+| 052 | Owner decision record on any CAD or BOM follow-up | Review | Owner | Owner decision; any CAD or BOM work needs a registered, owner-cleared task (D-255) |
 
 ### 4.6 Rev6 corrective engineering (tasks 053 and 054, PLANNING_ONLY)
 
@@ -304,18 +304,18 @@ The same direction sets these limits. Work is digital and analytical engineering
 ```text
 Setup:   001 -> 005 -> 006            002 -> 003 / 004 -> 005
 M0:      007 -> 008, 009, 010 -> 011 -> 013      (012 after 008, 010)
-M1:      013 -> 014 -> 015, 016, 018 ; 011 + 014 -> 017 ; 014 -> 019 ; 017 + 019 -> 020 (hold) -> 021
+M1:      013 -> 014 -> 015, 016, 018 ; 011 + 014 -> 017 ; 014 -> 019 ; 017 + 019 -> 020 -> 021
 M2:      021 -> 022 -> 023, 024, 026 ; 009 + 022 -> 025 -> 027
 M3:      027 -> 028 -> 029, 030 -> 031 -> 032 -> 033
 M4:      033 -> 034 -> 035 -> 036, 037 -> 038
 M5:      038 -> 039 -> 040 -> 041 -> 042
-Study:   043 -> 044, 045, 046 -> 047 -> 048 -> 049, 050 -> 051 -> 052   (paper only; does not need the hold lifted)
+Study:   043 -> 044, 045, 046 -> 047 -> 048 -> 049, 050 -> 051 -> 052   (paper only)
 Rev6:    001 -> 053, 054   (PLANNING_ONLY; started 2026-12-31, section 4.6)
 ```
 
-The critical path to the first reportable outcome runs 007 to 011 to 013. It does not need the hold to be lifted. Setup tasks 001 to 006 run in parallel and are needed before any of this progress can be reported to kritva-program.
+The critical path to the first reportable outcome runs 007 to 011 to 013. It is document and calculation work only. Setup tasks 001 to 006 run in parallel and are needed before any of this progress can be reported to kritva-program.
 
-External dependencies, owned elsewhere: actuator data and interface agreement (actuator repositories, supply to 010, 011, 017, 037), program registration (kritva-program, tasks 001 and 006), and owner decisions on the hold, fabrication authority and reviewer roles.
+External dependencies, owned elsewhere: actuator data and interface agreement (actuator repositories, supply to 010, 011, 017, 037), program registration (kritva-program, tasks 001 and 006), and owner decisions on fabrication and physical-test authority and reviewer roles.
 
 ## 6. Task record format
 
@@ -340,9 +340,9 @@ This is a description of the fields, not a second database. The generator reads 
 
 ## 7. Reporting to kritva-program
 
-The repository and workstream are registered (D-249), but no status source is: `status/status.json` is not committed and ROB-MECH-006 is not started, so progress stays UNVERIFIED in the program view. The status schema has no PLANNING_ONLY value, so a generated report would not show that 053 and 054 carry no credit; the program planning inventory carries that label.
+The repository and workstream are registered (D-249), and the status source is registered in kritva-program pull request #364, merge `061c7b132e32251d660090a29e0db593e4b1fce5`. Under D-256 the program shows these reports as information only: no weight, approval, accepted progress, credit or gate effect. The status schema has no PLANNING_ONLY value, so a generated report would not show that 053 and 054 carry no credit; the program planning inventory carries that label.
 
-Once the source is registered, `status/status.json` reports the facts of each task in the program schema 2.0: implementation state, source commit, timestamps and evidence references. Hardware version and milestone association is carried in the approved task mapping or baseline metadata, not in unrecognised status fields. Program credit follows the program's rule: approved baseline task, passing evidence, recorded review, evidence commit and passing CI where applicable. A reported completion is not accepted progress.
+`status/status.json` reports the facts of each task in the program schema 2.0: implementation state, source commit, timestamps and evidence references. Hardware version and milestone association is carried in the approved task mapping or baseline metadata, not in unrecognised status fields. Program credit follows the program's rule: approved baseline task, passing evidence, recorded review, evidence commit and passing CI where applicable. A reported completion is not accepted progress.
 
 ## 8. Changes to this register
 
