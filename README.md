@@ -16,7 +16,7 @@
 | Milestones | [planning/MILESTONE.md](planning/MILESTONE.md) (PROPOSED, working planning baseline) |
 | Tasks | [planning/TASKS.md](planning/TASKS.md) (PROPOSED; `ROB-MECH` prefix registered as planning only by kritva-program D-249) |
 | Acceptance Criteria | [planning/ACCEPTANCE_CRITERIA.md](planning/ACCEPTANCE_CRITERIA.md) (PROPOSED, version 0.1.0) |
-| Status Reporting | Report published and source registered in kritva-program (D-249, D-256; see section 10); informational only, no credit |
+| Status Reporting | Report published and source registered in kritva-program (D-249, D-256; see section 10); informational only, no credit. Intern work: [intern status](feasibility/interns/STATUS.md) and [concept matrix](feasibility/interns/MATRIX.md), not reviewed or accepted |
 | License | [LICENSE](LICENSE) (Apache License 2.0) |
 
 **Current state in one line:** this repository contains planning documents only. No CAD, drawing, BOM, calculation, fixture, firmware or physical hardware exists here, and nothing in it authorises procurement, fabrication, assembly or physical testing.
