@@ -27,7 +27,7 @@ It is a planning inventory. Every task here is PROPOSED. A task has no program w
 3. **Existing IDs are untouched.** Actuator task IDs (`ACT-INT`, `ACT-EMB`, `ACT-S`, `ACT-M`, `ACT-L`) and all frozen program IDs are preserved and not reused here.
 4. **Every commit names a task.** A commit that belongs to no task here needs a task created first (see `GIT_COMMIT_STEP.md`). Only a docs or chore commit that implements no task may use `Tasks: None (reason)`.
 5. **Local status is a fact report, not acceptance.** Status values below describe implementation. Acceptance is decided by the program.
-6. **Hold-blocked tasks stay BLOCKED.** Tasks that need mechanical CAD, BOM, quotes, procurement, fabrication or physical work stay BLOCKED until an owner decision reopens robot mechanical work. Planning them is allowed; doing them is not. D-249 (2026-12-29) lifts the blanket hold for digital and analytical engineering only. That lift changes no status in this register by itself: tasks 020 and 022 to 042 stay BLOCKED until the owner reviews and records a change for each one.
+6. **Apply the staged authorization.** D-255 (2027-01-01) clarifies that robot-level CAD, assemblies, engineering calculations, FEA/modal simulation, design-review drawings and draft BOMs are permitted digital engineering under registered, owner-cleared tasks. Tasks 020 and 022 to 027 are therefore changed to NOT_STARTED, not COMPLETE or accepted. Procurement, manufacturing release, fabrication, prototype/assembly and physical testing remain separately gated; tasks 028 onward retain their existing blocked status until the required decision.
 7. **Evidence type is always stated.** S software check, C calculation, Sim simulation, B bench measurement, P independently accepted physical test. Software, calculation and simulation evidence is never reported as physical verification.
 
 ## 2. Status vocabulary
@@ -78,19 +78,19 @@ Owners are UNASSIGNED until the owner assigns them. "Gate" names what limits the
 | ROB-MECH-017 | Interface definitions v1.0 candidate, agreed with the actuator repositories | 011, 014 | UNASSIGNED | NOT_STARTED | NOT_REVIEWED | NOT_RUN | NOT_COMMITTED | Cites the commit of each source |
 | ROB-MECH-018 | Wiring and service-access envelopes (space reservation only) | 014 | UNASSIGNED | NOT_STARTED | NOT_REVIEWED | NOT_RUN | NOT_COMMITTED | Not the electrical design |
 | ROB-MECH-019 | Prepare the CAD tool, file format, revision and artifact-storage convention for owner decision | 014 | UNASSIGNED | NOT_STARTED | NOT_REVIEWED | NOT_RUN | NOT_COMMITTED | |
-| ROB-MECH-020 | Create the CAD skeleton (reference geometry only) | 017, 019 | UNASSIGNED | BLOCKED | NOT_REVIEWED | NOT_RUN | NOT_COMMITTED | BLOCKED by the mechanical hold |
-| ROB-MECH-021 | ROB-M1 review and completion record | 014 to 020 | UNASSIGNED | NOT_STARTED | NOT_REVIEWED | NOT_RUN | NOT_COMMITTED | Task 020 may be recorded as deferred by decision |
+| ROB-MECH-020 | Create the CAD skeleton (reference geometry only) | 017, 019 | UNASSIGNED | NOT_STARTED | NOT_REVIEWED | NOT_RUN | NOT_COMMITTED | Digital CAD permitted under D-255; prerequisites 017 and 019 still apply; no design freeze or manufacturing release |
+| ROB-MECH-021 | ROB-M1 review and completion record | 014 to 020 | UNASSIGNED | NOT_STARTED | NOT_REVIEWED | NOT_RUN | NOT_COMMITTED | CAD skeleton is no longer deferred by the blanket hold; completion still requires all ROB-M1 evidence and review |
 
-### 3.4 ROB-M2 Detailed design (all BLOCKED by the mechanical hold)
+### 3.4 ROB-M2 Detailed design (digital design tasks unblocked by D-255; all remain NOT_STARTED until prerequisites are met)
 
 | ID | Task | Depends on | Owner | Execution | Review | Acceptance | Git | Notes |
 |---|---|---|---|---|---|---|---|---|
-| ROB-MECH-022 | Part and assembly CAD | 021 | UNASSIGNED | BLOCKED | NOT_REVIEWED | NOT_RUN | NOT_COMMITTED | Hold |
-| ROB-MECH-023 | Drawings with tolerances | 022 | UNASSIGNED | BLOCKED | NOT_REVIEWED | NOT_RUN | NOT_COMMITTED | Hold |
-| ROB-MECH-024 | Bill of materials with unique part identifiers | 022 | UNASSIGNED | BLOCKED | NOT_REVIEWED | NOT_RUN | NOT_COMMITTED | Hold |
-| ROB-MECH-025 | Engineering calculations covering every load case | 009, 022 | UNASSIGNED | BLOCKED | NOT_REVIEWED | NOT_RUN | NOT_COMMITTED | Hold |
-| ROB-MECH-026 | Mass properties report and interference and clearance check | 022 | UNASSIGNED | BLOCKED | NOT_REVIEWED | NOT_RUN | NOT_COMMITTED | Hold |
-| ROB-MECH-027 | ROB-M2 design review and completion record | 022 to 026 | UNASSIGNED | BLOCKED | NOT_REVIEWED | NOT_RUN | NOT_COMMITTED | Hold |
+| ROB-MECH-022 | Part and assembly CAD | 021 | UNASSIGNED | NOT_STARTED | NOT_REVIEWED | NOT_RUN | NOT_COMMITTED | Digital CAD permitted under D-255; no fabrication or assembly authorization |
+| ROB-MECH-023 | Drawings with tolerances | 022 | UNASSIGNED | NOT_STARTED | NOT_REVIEWED | NOT_RUN | NOT_COMMITTED | Design-review drawings only; manufacturing release remains prohibited without separate authorization |
+| ROB-MECH-024 | Bill of materials with unique part identifiers | 022 | UNASSIGNED | NOT_STARTED | NOT_REVIEWED | NOT_RUN | NOT_COMMITTED | Draft engineering BOM only; no supplier commitment, quote, purchase or procurement |
+| ROB-MECH-025 | Engineering calculations covering every load case | 009, 022 | UNASSIGNED | NOT_STARTED | NOT_REVIEWED | NOT_RUN | NOT_COMMITTED | Analytical work permitted under D-255; assumptions and input maturity must be traceable |
+| ROB-MECH-026 | Mass properties report and interference and clearance check | 022 | UNASSIGNED | NOT_STARTED | NOT_REVIEWED | NOT_RUN | NOT_COMMITTED | CAD-derived mass properties and digital clearance analysis permitted under D-255 |
+| ROB-MECH-027 | ROB-M2 design review and completion record | 022 to 026 | UNASSIGNED | NOT_STARTED | NOT_REVIEWED | NOT_RUN | NOT_COMMITTED | Digital design review only; no design freeze or manufacturing release |
 
 ### 3.5 ROB-M3 Fabrication readiness (all BLOCKED by the mechanical hold and procurement authority)
 
