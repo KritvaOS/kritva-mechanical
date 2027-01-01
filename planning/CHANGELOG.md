@@ -8,7 +8,7 @@
 | Status | PROPOSED |
 | Owner | Dinesh (program owner) |
 | Reviewer / Approver | Dinesh |
-| Version | 0.1.9 |
+| Version | 0.1.10 |
 | Last Updated | 2027-01-01 |
 | Authority | EVIDENCE for changes to this repository's planning baseline (role, not approval). Append only. |
 | Related Tasks / Milestones | All tasks and milestones |
@@ -112,6 +112,7 @@ This is the change record for the plan, not the program's change record. Nothing
 | CL-042 | 2027-01-01 | Task / status reporting | Recorded ROB-MECH-006 as IMPLEMENTED and SYNCED: the status source was registered by kritva-program pull request #364, merge `061c7b132e32251d660090a29e0db593e4b1fce5` (head `a8422dea0f985de5193aac8d94869a9dc6a1f4c2`; pull-request CI runs: unit-tests 53103056815, status 53103056812, secret-scan 53103056823, commit-message-check 53103056873). On that merge, `make verify` passed and the program consolidation shows `ROB_MECH` with source state OK and 54 tasks reported at `8a050ae6a24141b3a2387eca6057f239baa71b03`. Replaced stale mechanical-hold wording for digital work with the D-255 condition, and stale "source not registered" text in the README, register and milestone plan | Source registration merged; older wording contradicted D-255 | No baseline, weight, approval, credit or gate change. Procurement, manufacturing release, fabrication, assembly and physical testing stay gated; V2-M6 stays on HOLD. The program task-inventory pin must move after this merges | Program decision D-256 (owner) | Pending |
 | CL-043 | 2027-01-01 | Milestone / task / criteria | Moved the feasibility study (ROB-MECH-044 to 052) and the Rev6 corrections (053, 054) to ROB-M0; made task 007 depend on 052; decided milestone open decision 8; set 044 to 046 to IN_PROGRESS; registered ROB-MECH-055 (PLANNING_ONLY) for the original Rev6 package, with AC-055-01 to 04 (criteria 0.1.3); added ROB-M0 exit criterion 6. The shortlist rule (two dual-arm and two legged, or a documented shortfall) is unchanged | The study has to finish before ROB-A0 is defined, and the Rev6 work had no task. A study split across ROB-M0 and ROB-M1 would have been circular | No baseline, weight, approval, credit or gate change; no completion or authorization is backdated. The program task-inventory pin and ROB-MECH-055 inventory entry must follow in kritva-program. V2-M6 stays on HOLD | Owner, in chat, 2027-01-01: "Agree with your plan" | Pending |
 | CL-044 | 2027-01-01 | Task | Named the owners of ROB-MECH-044 (AmDeep), 045 (Divagar) and 046 (Nishant). Added text copies of the INTERN-02 and INTERN-03 submissions from the owner's Drive under `feasibility/interns/`, with source checksums. CAD meshes and the stress-analysis image are not included | The work existed only outside the repository | No acceptance, baseline, weight, credit or gate change | Owner, in chat, 2027-01-01 | Pending |
+| CL-045 | 2027-01-01 | Task | Added text copies of the INTERN-01 engineering update and BOM cost tracker (13 December) from the owner's Drive under `feasibility/interns/INTERN-01/submissions/`, with source checksums. Decks and preliminary CAD drafts are not included | The work existed only outside the repository | No acceptance, baseline, weight, credit or gate change | Owner, in chat, 2027-01-01 | Pending |
 
 ## 5. Open items carried from the planning set
 

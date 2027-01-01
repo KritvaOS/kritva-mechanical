@@ -8,7 +8,7 @@
 | Status | PROPOSED, PLANNING_ONLY (the `ROB-MECH` prefix and workstream `ROB_MECH` are registered in kritva-program by D-249, 2026-12-29; no task is baselined, weighted or credited) |
 | Owner | Dinesh (program owner) |
 | Reviewer / Approver | Dinesh; independent mechanical reviewer not yet identified (program decision PD-007 pending) |
-| Version | 0.1.6 |
+| Version | 0.1.7 |
 | Last Updated | 2027-01-01 |
 | Authority | AUTHORITATIVE for this repository's local task records (role, not approval). INPUT to `status/status.json` once that exists. Not the program baseline. |
 | Related Tasks / Milestones | ROB-MECH-001 to ROB-MECH-055; ROB-M0 to ROB-M5; alignment batch B3 |
@@ -129,7 +129,7 @@ Tasks 043 to 052 cover the dual-arm versus legged comparative feasibility study 
 | ID | Task | Depends on | Owner | Execution | Review | Acceptance | Git | Notes |
 |---|---|---|---|---|---|---|---|---|
 | ROB-MECH-043 | Establish the feasibility study baseline documentation package | none | UNASSIGNED | IMPLEMENTED | NOT_REVIEWED | NOT_RUN | NOT_COMMITTED | ROB-M0. Study plan, assignments, guidelines, criteria, registers, templates, review records and concept stubs under `feasibility/`; implemented, not accepted. Paper study only; D-003 stays in effect. |
-| ROB-MECH-044 | Complete INTERN-01 concept feasibility assessments (DA-01, QR-02, DA-04, QR-04) | 043 | AmDeep | IN_PROGRESS | NOT_REVIEWED | NOT_RUN | COMMITTED | ROB-M0. Paper assessments in `feasibility/concepts/`; no CAD or BOM. |
+| ROB-MECH-044 | Complete INTERN-01 concept feasibility assessments (DA-01, QR-02, DA-04, QR-04) | 043 | AmDeep | IN_PROGRESS | NOT_REVIEWED | NOT_RUN | COMMITTED | ROB-M0. Paper assessments in `feasibility/concepts/`; no CAD or BOM. Submissions: [INTERN-01](../feasibility/interns/INTERN-01/submissions/README.md). |
 | ROB-MECH-045 | Complete INTERN-02 concept feasibility assessments (QR-01, DA-02, DA-03, QR-05) | 043 | Divagar | IN_PROGRESS | NOT_REVIEWED | NOT_RUN | COMMITTED | ROB-M0. Paper assessments in `feasibility/concepts/`; no CAD or BOM. Submissions: [INTERN-02](../feasibility/interns/INTERN-02/submissions/README.md). |
 | ROB-MECH-046 | Complete INTERN-03 concept feasibility assessments (DA-05, QR-03, DA-06, QR-06) | 043 | Nishant | IN_PROGRESS | NOT_REVIEWED | NOT_RUN | COMMITTED | ROB-M0. Paper assessments in `feasibility/concepts/`; no CAD or BOM. Submissions, including the QR-03 report missing at the 2026-11-28 review: [INTERN-03](../feasibility/interns/INTERN-03/submissions/README.md). Not reviewed. |
 | ROB-MECH-047 | Complete the CP2 architecture review | 044 to 046 | UNASSIGNED | NOT_STARTED | NOT_REVIEWED | NOT_RUN | NOT_COMMITTED | ROB-M0. Record in `feasibility/reviews/CP2_ARCHITECTURE_REVIEW.md`. |
