@@ -288,7 +288,7 @@ Each change is one entry in `CHANGELOG.md` with the date, what changed, why, and
 | ROB-M0 | NOT_STARTED | NOT_REVIEWED | Needs registration of workstream and prefix |
 | ROB-M1 | NOT_STARTED | NOT_REVIEWED | CAD skeleton permitted under D-255; task and design prerequisites remain |
 | ROB-M2 | NOT_STARTED | NOT_REVIEWED | Digital design permitted under D-255; awaiting prerequisites and review |
-| ROB-M3 | NOT_STARTED | NOT_REVIEWED | Blocked by hold and procurement authority |
+| ROB-M3 | NOT_STARTED | NOT_REVIEWED | Procurement and fabrication remain separately gated |
 | ROB-M4 | NOT_STARTED | NOT_REVIEWED | Blocked by fabrication authority and safety gates |
 | ROB-M5 | NOT_STARTED | NOT_REVIEWED | Blocked by fixture and safety review |
 
