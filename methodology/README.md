@@ -27,6 +27,38 @@ Model licences: a repository-level licence file exists in both repositories (`mo
 
 What is still missing: owner-cleared task registration and a recorded approval, independent clean-environment reproduction, a controlled tool-version upgrade comparison, FreeCAD, ParaView rendering, thermal and kinematics studies, cross-machine tolerances, and the owner answers in section 8.
 
+## Local test and validation (for reviewers)
+
+Goal: reproduce the results on a clean Ubuntu 24.04 (x86_64) machine. Until someone does this and reports back, the workflow counts as "validated on one machine" only (status matrix above).
+
+**Prerequisites.** Git, internet access to github.com and PyPI, sudo rights for the system packages, about 5 GB of free disk (models cache 1.8 GB, virtual environment 1.8 GB, results 0.9 GB) and 8 GB of RAM. Python 3.11 or newer with `venv`. The author ran everything on Python 3.13; the default `python3` of Ubuntu 24.04 is 3.12, which is **untested**, so please note your version.
+
+**Commands** (from a fresh clone, on this PR's branch):
+
+```bash
+git clone https://github.com/KritvaOS/kritva-mechanical.git && cd kritva-mechanical
+git checkout claude/project-thread-ysjd6n
+sudo apt-get update
+sudo apt-get install -y python3-venv calculix-ccx libglu1-mesa libxrender1 libxcursor1 libxft2 libxinerama1 libfontconfig1
+bash methodology/workflows/setup.sh          # venv + pinned packages + version check, about 15 s to 2 min
+bash methodology/workflows/run_all.sh        # fetch models, CAD checks, 5 FEA cases, about 10 min
+bash methodology/workflows/validate.sh       # checks and baseline comparison, a few seconds
+```
+
+Run `setup.sh` without sudo, so the virtual environment belongs to you. Run `validate.sh` only after `run_all.sh` finished.
+
+**Expected output.**
+
+| Command | Last line on success |
+|---|---|
+| `setup.sh` | `setup OK (platform: ..., python: ...)` after five `ok` lines for gmsh, cadquery, meshio, numpy and CalculiX 2.21 |
+| `run_all.sh` | `run_all OK -> .../results/latest` |
+| `validate.sh` | `VALIDATION PASSED` after 51 lines starting with `ok` (CAD, beam, arm, leg, modal, baseline) |
+
+**Reading a result.** Exit code 0 means everything passed; any line starting with `FAIL` names the failed check and the script exits non-zero. Two kinds of failure matter: a *physical check* (equilibrium, convergence, beam or frequency against the closed form) points to a broken pipeline or tool; a *baseline comparison* (`... max rel diff ... (tol ...)`) points to a numerical difference against `regression/baseline/`, for example from another CalculiX or Gmsh build. Lines starting with `note` (tool versions differ) or `warn` (mesh size changed) are information, not failures. Small differences on a different machine are expected and are exactly what the tolerances in `regression/tolerances.yaml` are meant to judge.
+
+**Reporting.** Comment on the PR with: `uname -a`, `python3 -V`, the output of `setup.sh`, the full output of `validate.sh`, the wall-clock time of `run_all.sh`, and any `FAIL` or `note` lines with the first error message if a script stopped. Do not edit baselines or tolerances to make a run pass; send the numbers instead.
+
 ## 0. Blocking question: the mechanical hold
 
 `AGENTS.md` and `docs/CAD_WORKFLOW.md` (section 2) state that mechanical work is on HOLD under program decision D-003. `docs/CAD_WORKFLOW.md` also says no CAD application may be used to create geometry, including training or demonstration geometry, and lists "FEA and CAD-based simulation" as HOLD. `planning/CHANGELOG.md` records that D-249 (2026-12-29) lifted the blanket hold for digital and analytical engineering only, and that the repository wording has not yet been updated.
