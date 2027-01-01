@@ -36,7 +36,7 @@ A passing automated check is not a review. The program's report-only pull reques
 | Planning or governance documents | 3, 4, 5, 6 |
 | Requirements, load cases, interface tables | 3, 4, 5, 6, 7 |
 | Calculations, studies, mass budget | 3, 4, 5, 6, 8 |
-| CAD, drawings, BOM (after the hold is reopened) | 3, 4, 5, 8, 9 |
+| CAD, design-review drawings, draft BOM (D-255 digital scope) | 3, 4, 5, 8, 9 |
 | Manufacturing, procurement, inspection or assembly documents | 3, 4, 5, 9, 10 |
 | Anything involving hazards, assembly or physical operation | 3, 4, 10, 11 |
 | Test procedures, results and evidence | 3, 4, 11, 12 |
@@ -66,7 +66,7 @@ A passing automated check is not a review. The program's report-only pull reques
 - [ ] Program phases P0 to P8 and the actuator A0, A1, A2 lifecycle keep their meaning and are not renamed or reinterpreted.
 - [ ] Hardware version and milestone association is not added to the status file unless the approved schema allows it.
 - [ ] Milestones are described as accepted for planning and adjustable, not as program baseline entries, and carry no weight or credit.
-- [ ] The mechanical hold (decision D-003) is respected: no CAD, BOM, quote, procurement, fabrication, assembly or prototype content appears without a recorded owner decision reopening robot mechanical work.
+- [ ] D-255 is respected: CAD, calculations, simulation, design-review drawings and draft BOMs are limited to registered, owner-cleared digital tasks; manufacturing release, quotes, procurement, fabrication, assembly, prototype and physical testing have separate written authorization and qualified-review requirements.
 - [ ] The actuator hold lift (decision D-052) is not read as covering the robot mechanical scope.
 - [ ] No approval, decision, review or test result is stated that is not recorded and linked.
 - [ ] Dates are absent or labelled PROPOSED.
@@ -114,7 +114,7 @@ A passing automated check is not a review. The program's report-only pull reques
 - [ ] The mass budget and centre-of-mass figures agree with the BOM and CAD where those exist.
 - [ ] Stage 2 only: CAD opens and exports without errors, units and datums are valid, interference and clearance checks ran over the range of motion, and revision identifiers or checksums are recorded.
 
-## 9. Design, manufacturing and procurement (after the hold is reopened)
+## 9. Digital design (D-255) and separately gated manufacturing/procurement
 
 - [ ] The owner's decision reopening robot mechanical work is cited and recorded in kritva-program.
 - [ ] Every BOM line has a unique identifier and a drawing or purchase specification; quantities agree with the assembly.
