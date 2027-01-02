@@ -1,0 +1,10 @@
+# Solver and pipeline verification on a case with a closed-form answer.
+# Steel handbook values (E = 210 GPa, nu = 0.3) are textbook constants, not Kritva design values.
+id: beam_validation
+geometry: {source: generated_box, size_mm: [100, 10, 10]}   # L, width (y), height (z)
+material: {name: steel_textbook, E_MPa: 210000, nu: 0.3, status: TEXTBOOK_CONSTANT}
+mesh: {h_list: [4.0, 2.5, 1.5]}
+bc:
+  fixed: {axis: x, side: min, depth: 0.001}
+  load: {axis: x, side: max, depth: 0.001, direction: [0, 0, -1], total_N: 100.0}
+analytic: {type: euler_bernoulli_cantilever_tip}

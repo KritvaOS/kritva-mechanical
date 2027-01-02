@@ -1,0 +1,25 @@
+{
+  "case_id": "so101_upper_arm_modal",
+  "tool_versions": {
+    "calculix": "2.21",
+    "gmsh": "5.0.0",
+    "meshio": "5.3.5",
+    "numpy": "2.5.5",
+    "python": "3.13.18",
+    "platform": "Linux-6.18.44-fc-v5796-x86_64-with-glibc2.39"
+  },
+  "finest": {
+    "h_mm": 4.0,
+    "n_nodes": 92980,
+    "n_elements": 55448,
+    "quality_minSICN_min": 0.016361639833068226,
+    "frequencies_Hz": [
+      292.7308,
+      581.0094,
+      741.3391,
+      1375.147,
+      1662.615,
+      1707.295
+    ]
+  }
+}

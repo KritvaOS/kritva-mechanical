@@ -1,0 +1,22 @@
+{
+  "case_id": "so101_upper_arm",
+  "tool_versions": {
+    "calculix": "2.21",
+    "gmsh": "5.0.0",
+    "meshio": "5.3.5",
+    "numpy": "2.5.5",
+    "python": "3.13.18",
+    "platform": "Linux-6.18.44-fc-v5796-x86_64-with-glibc2.39"
+  },
+  "finest": {
+    "h_mm": 3.0,
+    "n_nodes": 112134,
+    "n_elements": 67169,
+    "quality_minSICN_min": 0.03405964853502776,
+    "equilibrium_rel_err": 2.8894478631968924e-08,
+    "load_patch_mean_disp_mm": 0.09199298951690822,
+    "compliance_Nmm": 0.9199298951690822,
+    "max_disp_mm": 0.09506902433635454,
+    "vm_p99_integration_pt_MPa": 0.5756381561188426
+  }
+}
