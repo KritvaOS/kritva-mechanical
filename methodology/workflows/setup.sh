@@ -16,7 +16,7 @@ command -v python3 >/dev/null || { echo "ERROR: python3 not found. Install Pytho
 python3 -c 'import sys; sys.exit(0 if sys.version_info >= (3, 11) else 1)' \
   || { echo "ERROR: Python 3.11+ required, found $(python3 -V)." >&2; exit 1; }
 [[ -d "$VENV" ]] || python3 -m venv "$VENV"
-"$VENV/bin/pip" install -q -r "$ROOT/toolchain/requirements.txt"
+"$VENV/bin/pip" install -q --timeout 120 --retries 10 -r "$ROOT/toolchain/requirements.txt"
 
 if ! command -v ccx >/dev/null; then
   echo "ERROR: CalculiX 'ccx' not found. Manual step: sudo apt-get install calculix-ccx (or rerun with --install-system as root)." >&2

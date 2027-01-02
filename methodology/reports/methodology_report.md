@@ -6,8 +6,8 @@ Status: DRAFT. Produced by a Claude session for Intern1.
 |---|---|
 | Implemented | Yes |
 | Validated on one machine by its own checks | Yes |
-| Independently reproduced | **No** (completion criterion 5 of the brief is not met; no upgrade comparison done either) |
-| Owner-authorised | **No** (no registered task, no recorded approval; see `README.md` section 0) |
+| Independently reproduced | Partly: a run on the owner's machine on 2027-01-02 (Ubuntu 24.04, Python 3.12.3) passed all 51 checks; whether that meets the brief's criterion 5 is the owner's call. No tool-version upgrade comparison yet. |
+| Owner-authorised | Recorded in PR #123 (task ROB-MECH-056), not yet merged |
 | Accepted | No |
 
 This study authorises no Kritva geometry, manufacturing, fabrication or physical testing.

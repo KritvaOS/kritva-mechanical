@@ -17,8 +17,8 @@ These statuses are kept separate on purpose.
 |---|---|---|
 | Implemented | Yes | Scripts, cases, baselines and an interim report are in this PR (`workflows/`, `simulation/`, `regression/`, `reports/`). |
 | Validated (own checks, one machine) | Yes | `validate.sh` passes 51 checks; a second run on the same machine matched the baseline; beam results match closed-form answers. This shows the pipeline works, not that the part models are accurate. |
-| Independently reproduced | No | No second person or machine has run it. No tool-version upgrade comparison has been done. |
-| Owner-authorised | **No** | No task is registered in `planning/TASKS.md`, and the owner's approval of a third-party model study is not recorded. The requester's instruction to move between phases without approval gates was about workflow pacing. It does not waive task registration (`CONTRIBUTING.md`) or owner authorisation. |
+| Independently reproduced | Partly | On 2027-01-02 another Claude agent ran it on the owner's machine (Ubuntu 24.04, Python 3.12.3, fresh clone of `e6baf27`): `validate.sh` passed with 51 checks and a negative check failed as intended (PR comment). Whether this satisfies AC-056-04 ("a person other than the author") is the owner's decision. Identical results show repeatability only, since the same pinned wheels were installed. No tool-version upgrade comparison (AC-056-05) has been done. |
+| Owner-authorised | Recorded, not merged | Task ROB-MECH-056 and the owner authorisation (D-255 activity limits) are recorded in PR #123, which is still open. Until it merges, `planning/TASKS.md` on `main` has no task 056. Commits here still say `Tasks: None` for that reason and will carry `Tasks: ROB-MECH-056` afterwards. |
 | Accepted | No | Nothing here is reviewed or accepted. |
 
 Coverage of the three models: two have a full CAD-to-mesh-to-solve path (SO-ARM101 upper arm with static and modal analysis, ODRI lower leg with static analysis). The ODRI biped assembly is a **CAD-only diversity check** (import, inspection, STEP round trip). It is not a validation of the full workflow.
@@ -59,11 +59,13 @@ Run `setup.sh` without sudo, so the virtual environment belongs to you. Run `val
 
 **Reporting.** Comment on the PR with: `uname -a`, `python3 -V`, the output of `setup.sh`, the full output of `validate.sh`, the wall-clock time of `run_all.sh`, and any `FAIL` or `note` lines with the first error message if a script stopped. Do not edit baselines or tolerances to make a run pass; send the numbers instead.
 
-## 0. Blocking question: the mechanical hold
+## 0. Authorisation and hold context
 
-`AGENTS.md` and `docs/CAD_WORKFLOW.md` (section 2) state that mechanical work is on HOLD under program decision D-003. `docs/CAD_WORKFLOW.md` also says no CAD application may be used to create geometry, including training or demonstration geometry, and lists "FEA and CAD-based simulation" as HOLD. `planning/CHANGELOG.md` records that D-249 (2026-12-29) lifted the blanket hold for digital and analytical engineering only, and that the repository wording has not yet been updated.
+Program decision D-255 (2027-01-01) clarifies that robot-level CAD, assemblies, engineering calculations, FEA and modal simulation, design-review drawings and draft BOMs are permitted digital engineering **under registered, owner-cleared tasks** (see `planning/TASKS.md` note 6 and `planning/CHANGELOG.md` CL-041). It supersedes the earlier reading in this document, which described the D-003 hold and the D-249 lift. Procurement, manufacturing release, fabrication, prototype assembly and physical testing stay separately gated, and V2-M6 stays on HOLD. Some older wording in `docs/CAD_WORKFLOW.md` may still describe the hold.
 
-This study uses a **third-party open model, not Kritva robot geometry**, so we read it as a tooling and methodology exercise. That reading was ours. On 2027-01-01 Intern1 relayed in the project thread that the owner has approved a third-party model study. That approval is second-hand: no owner message, decision record or changelog entry is linked here, and it does not cover Kritva robot geometry or any other held work. The implementation in this PR was run before that approval was recorded, so it must be treated as **unauthorised until the owner registers a task and records the approval** (question 1 and 2 in section 8). The commits use `Tasks: None (docs: ...)` because no task exists; `CONTRIBUTING.md` says work matching no task needs one added first.
+This study uses **third-party open models only, not Kritva robot geometry**. Its task, ROB-MECH-056 (PLANNING_ONLY, no program weight), and the owner's authorisation are recorded in PR #123, which is open. Until #123 merges, treat the work in this PR as not yet authorised on `main`. The commits use `Tasks: None (docs: ...)` for that reason. This study authorises no Kritva geometry, manufacturing, fabrication or physical testing.
+
+Earlier in this thread the implementation was run before a task existed, based on a relayed approval, and the owner's review correctly pointed out that the requester's instruction to move between phases did not waive task registration.
 
 ## 1. Understanding of the objective
 
@@ -85,6 +87,8 @@ This study uses a **third-party open model, not Kritva robot geometry**, so we r
 **Multi-model validation objective (proposed).** Please assess whether the complete workflow can be exercised on **at least two and preferably three distinct third-party mechanical models**, subject to the hold and licence approvals in section 0. The intent is to validate that the methodology generalises beyond one convenient example, not to increase the scope of Kritva robot design. Prefer models with different characteristics: (a) a single structural link or bracket, (b) a joint or actuator subassembly, and (c) a small robotic arm or limb assembly. If three suitable, licensed models cannot be found, explain the limitation and propose the smallest credible alternative. Do not create or modify Kritva robot geometry.
 
 ## 2. Candidate toolchain and preliminary assessment
+
+**Outcome (see `toolchain/tool_evaluation.md`).** Used: CadQuery (instead of FreeCAD), Gmsh, CalculiX, meshio. Not evaluated: FreeCAD (no apt candidate in the reference environment), Elmer, OpenFOAM, Chrono, ParaView rendering. The assessment table below is the original desk assessment.
 
 This is a desk assessment. Licences and capabilities below are from our general knowledge and public documentation, not yet verified against each tool's current release. Phase 0 (section 9) verifies each row and records the source and date in `toolchain/tool_evaluation.md`. Versions are not chosen here.
 
@@ -119,15 +123,15 @@ This is a desk assessment. Licences and capabilities below are from our general 
 7. Needs a plausible modification (for example a bracket or link) that makes the workflow non-trivial.
 8. Loads and boundary conditions are easy to justify, so the result can be checked by hand.
 
-**Candidates.** These are candidates only. None is verified to the standard of criterion 1. This session could only read repository pages through a cached web fetch, could not read the LICENSE files or commit hashes, and could not read repositories outside `kritva-mechanical` with the GitHub tool. Phase 0 must verify them from a clone.
+**Candidates and outcome.** Licence files and STEP contents were read from clones on 2027-01-01 (`models/model_sources.yaml`).
 
-| # | Model | URL | Licence seen (unverified) | Notes |
-|---|---|---|---|---|
-| A | SO-ARM100 / SO-101 low-cost robot arm (TheRobotStudio) | https://github.com/TheRobotStudio/SO-ARM100 | Repository page shows Apache-2.0. Does not say whether it covers CAD. | `STEP/` and `STL/` folders reported. About 6-DOF arm, printed links. Good fit for link/bracket static and modal study. Need to check that the STEP files are the designer's own and whether third-party servo models inside carry other terms. |
-| B | Open Dynamic Robot Initiative actuator module and leg | https://github.com/open-dynamic-robot-initiative/open_robot_actuator_hardware | Page shows BSD-3-Clause (Max Planck Gesellschaft and New York University, 2019-2021). No separate CAD licence stated. | Relevant to Kritva's actuator theme. Page lists STL and PDF drawings, and no STEP was seen, which may fail criterion 3. Possibly useful for the kinematics study only. |
-| C | One or two alternatives to be chosen in phase 0 | to be found | to be verified | Preferably CERN-OHL, CC-BY or Apache with STEP provided. |
+| # | Model | Repository licence file | Outcome |
+|---|---|---|---|
+| A | SO-ARM101 upper arm (TheRobotStudio/SO-ARM100) | Apache-2.0, does not separate hardware from software | Used: static and modal FEA. STEP files exist. Whether the licence covers the CAD files is **open**. |
+| B | ODRI lower leg and biped assembly (open_robot_actuator_hardware) | BSD-3-Clause, no separate CAD licence, copyright years differ between LICENSE and README | Used: lower leg static FEA; biped assembly CAD-only check. STEP files exist (an earlier draft of this document wrongly said none). CAD licence coverage is **open**. |
+| C | Other alternatives | not screened | Not used. Two models with a full path plus one CAD-only model were enough for this round. |
 
-**Recommendation.** Start phase 0 by screening A, B and at least one additional candidate, with the aim of selecting two or three models that provide complementary complexity and geometry coverage. Do not assume that the three candidates above will all qualify: B may fail the STEP requirement, and each model's CAD-specific licence must be verified. Record the selected model set, rejected candidates and reasons in `models/model_sources.yaml`. For each selected model, record attribution, licence evidence, source commit and SHA-256. If only two models pass, proceed with two only after documenting why a third suitable model could not be verified.
+**Outcome vs criteria.** Criteria 1 and 3 were met by all used files. Criterion 2 is met by download-only handling. Criterion 4 (licence covers CAD) is **not established** and stays an open question for the upstream authors and the owner. Model files are not committed or redistributed.
 
 **Redistribution policy.** If the licence allows it, commit the unmodified original under `models/original/` with its LICENSE and a NOTICE. If it is unclear, commit only the download URL, commit hash and SHA-256 and let `setup.sh` fetch it. Modified derivatives carry the same licence and a change log.
 
@@ -137,40 +141,36 @@ This is a desk assessment. Licences and capabilities below are from our general 
 
 ## 4. Proposed folder layout
 
-This follows the brief, with the changes noted below. Nothing is created in this PR except this file.
+This is the layout as implemented (it differs from the brief's layout in the ways noted below).
 
 ```text
 methodology/
-  README.md                    this proposal, later the entry point
+  README.md                    proposal, status, local test instructions
+  .gitignore                   .venv, models/cache, results/*
   toolchain/
-    tool_evaluation.md         per-tool assessment, with sources and dates
-    tool_versions.yaml         pinned versions, checksums, install method
-    installation/              per-OS manual steps, container recipe
+    tool_evaluation.md  tool_versions.yaml  requirements.txt
   models/
-    README.md
-    model_sources.yaml         URL, commit, licence, SHA-256, attribution
-    original/                  only if redistribution is allowed
-  cad/        scripts/         inspect, modify, export STEP/STL
-  meshing/    scripts/         Gmsh scripts, mesh quality report
-  simulation/
-    structural/                decks, materials, loads, expected results
-    modal/                     modal cases and frequency results
-    thermal/                   optional
-    dynamics/                  optional, multibody
+    README.md  model_sources.yaml   (cache/ is git-ignored)
+  cad/scripts/inspect_step.py
+  simulation/structural/
+    cases/*.yaml               static and modal cases
+    scripts/run_case.py        Gmsh mesh + CalculiX + metrics (meshing lives here)
   workflows/
-    setup.sh  run_all.sh  validate.sh  (+ a shared lib.sh)
+    setup.sh  fetch_models.sh  run_all.sh  validate.sh
+    lib/  check_versions.py  fetch_models.py  validate.py
   regression/
-    baseline/                  accepted metrics JSON with tool versions
-    tolerances.yaml
-    compare.py
-  results/                     README only; outputs are generated, git-ignored
-  reports/
-    methodology_report.md
+    baseline/  tolerances.yaml  compare.py
+  results/README.md            outputs are git-ignored
+  reports/methodology_report.md
 ```
+
+Not implemented from the earlier proposal: a separate `meshing/` script folder, `simulation/thermal` and `dynamics`, `toolchain/installation/` (container recipe), and `models/original/`.
 
 Changes from the brief: a `regression/` folder for section 6 of the brief, and generated outputs are git-ignored, with only small baseline metrics committed. Large binaries (`.frd`, `.msh`, `.FCStd`) stay out of git unless the owner wants an artefact convention (open item in `planning/CHANGELOG.md`, item 6).
 
 ## 5. Script plan
+
+**Implemented vs planned.** The scripts below are implemented except where noted: there is no container image (setup uses a Python virtual environment plus apt packages), CAD preparation, meshing and solving are stages inside `run_case.py` and not separate commands, and `run_all.sh` runs fixed cases and does not take a model ID yet.
 
 Shell scripts should explicitly use Bash (for example, `#!/usr/bin/env bash` with `set -euo pipefail`) or use strictly POSIX-compatible syntax; `pipefail` is not POSIX shell. Python scripts use Python 3. All scripts print the tool versions they use.
 
@@ -221,14 +221,14 @@ These numbers are placeholders. They are set after running the baseline at least
 
 ## 8. Open questions for the owner
 
-1. **Hold.** Status: approval of a third-party model study was relayed by Intern1 on 2027-01-01, not seen directly. Still open: where the owner records it (decision reference or changelog entry), and which wording in `docs/CAD_WORKFLOW.md` should change so that it no longer says all FEA and CAD work is on hold.
-2. **Task and milestone.** Should a `ROB-MECH-NNN` task and milestone be added? We made none, and the changelog needs an entry if so.
+1. **Hold and authorisation.** Superseded by D-255 and the task 056 record in PR #123 (open). Remaining: update `docs/CAD_WORKFLOW.md` wording if the owner wants it. Earlier status: approval of a third-party model study was relayed by Intern1 on 2027-01-01, not seen directly. Still open: where the owner records it (decision reference or changelog entry), and which wording in `docs/CAD_WORKFLOW.md` should change so that it no longer says all FEA and CAD work is on hold.
+2. **Task and milestone.** Answered in PR #123: ROB-MECH-056, ROB-M0, PLANNING_ONLY. Open until it merges.
 3. **Model set.** Can the contributor running this workflow screen and, if licensing and file-format checks pass, validate the workflow on at least two and preferably three distinct third-party mechanical models (for example a link/bracket, a joint/actuator subassembly and a small arm/limb assembly)? If three are not feasible, what prevents it, and what two-model coverage is achievable?
 4. **Model choice.** Is the SO-ARM100 family acceptable as one candidate, or does Kritva prefer an actuator or leg model closer to its platform?
 5. **Model fallback.** If no suitable model has a clear licence on its CAD files, is a download-only approach acceptable?
 6. **Tool scoring.** Reuse the weights and pass/fail checks proposed in `docs/CAD_WORKFLOW.md` section 5?
 7. **Gates.** Should `validate.sh` be wired into the `make` gates, and is CI for it wanted (governance files are owner-controlled)?
-8. **Execution environment.** Is a container (Docker or Podman) acceptable as the reference install, and what is the reference OS?
+8. **Execution environment.** The implemented reference is Ubuntu 24.04 with a Python virtual environment and apt packages (Python 3.13 and 3.12 both ran). Is a container also wanted?
 9. **Repository visibility.** GitHub reports the repository as public while the README says visibility is undecided. Redistributing third-party model files in a public repository has licence consequences.
 10. **Artefact storage.** Where do large results go (Git LFS, releases, none)?
 11. **Reviewer.** Who is the independent reviewer for the results (the repository has an open reviewer role)?
@@ -239,15 +239,17 @@ Each phase ends with a review. The next starts only after approval.
 
 | Phase | Content | Exit |
 |---|---|---|
-| 0. Align and verify (no hold work) | Owner answers section 8. Verify licences and CAD-file coverage for multiple candidate models and each candidate tool from source clones. Fill `tool_evaluation.md` and `model_sources.yaml`; select two models minimum, three preferred, with complementary complexity. | Owner approves the hold interpretation, model set and toolchain. |
+| 0. Align and verify | Owner answers section 8. Verify licences and CAD-file coverage for multiple candidate models and each candidate tool from source clones. Fill `tool_evaluation.md` and `model_sources.yaml`; select two models minimum, three preferred, with complementary complexity. | Owner approves the hold interpretation, model set and toolchain. |
 | 1. Environment and CAD | Container and `setup.sh`. For each selected model: fetch pinned source, inspect, import, check units/geometry, and perform only permitted third-party model modifications. Check STEP round-trip and assembly structure. | Clean environment works, and the CAD/import/export checks pass for at least two models. |
 | 2. Mesh and structural FEA | Run Gmsh meshing and quality checks on each selected model where applicable. Complete at least one defensible CalculiX structural case with hand/analytic sanity check and mesh convergence; repeat the structural path on a second model where practical. | At least two models pass the agreed CAD-to-mesh workflow; at least one completes validated structural FEA. Any coverage gap is explained. |
 | 3. Modal and optional analyses | Complete modal analysis on at least one suitable model; add thermal or dynamics only where a defensible use case and inputs exist. | Modal results pass documented sanity checks, or the limitation is recorded with evidence. |
 | 4. Cross-model regression | Record per-model baselines and tolerances; run `compare.py`; repeat the workflow on a clean machine/container. Exercise an upgrade of at least one tool and report cross-model differences. | Model-by-model validation matrix and upgrade comparison are documented. |
 | 5. Report and independent reproduction | Produce `methodology_report.md` with selected/rejected models, licence evidence, workflow results, limitations and reproduction instructions. Have an independent contributor reproduce the agreed tests. | At least two models demonstrate the workflow; three are preferred. Completion criteria in section 1 are met or remaining gaps are explicitly accepted by the owner. |
 
-Status: phases 0 to 4 have a first implementation (see the status matrix and the report); phase 5 is partly done. Authorisation is still open (section 0). The two-model minimum and three-model preference are proposed validation targets, not permission to begin work or to bypass any licence, task-registration or mechanical-hold requirement.
+Implementation status against these phases: phase 0 done except owner answers to section 8; phase 1 done (no container); phase 2 done for two models (the third is CAD-only); phase 3 modal done on the arm and the beam, thermal and kinematics not done; phase 4 baselines done, but no cross-machine tolerance derivation and no tool-upgrade rehearsal (AC-056-05 open); phase 5 report is interim and the independent reproduction is partial (see the status matrix).
+
+Status: phases 0 to 4 have a first implementation (see the status matrix and the report); phase 5 is partly done. Authorisation is recorded in PR #123 (open). The two-model minimum and three-model preference are proposed validation targets, not permission to begin work or to bypass any licence, task-registration or mechanical-hold requirement.
 
 ## 10. What this PR does not do
 
-It does not change any planning, governance or kritva-program record, and adds no Kritva robot geometry. The tool and model assessments in sections 2 and 3 are the original desk assessment, updated where the status update says so.
+It does not change any planning, governance or kritva-program record (task registration is PR #123), adds no Kritva robot geometry, and authorises no manufacturing, fabrication or physical testing. Sections 2 and 3 started as a desk assessment and now carry the outcome notes above.
