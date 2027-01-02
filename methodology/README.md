@@ -2,8 +2,8 @@
 
 | Property | Value |
 |---|---|
-| Document type | Proposal for alignment, plus an unauthorised-pending first implementation of the workflow |
-| Status | See the status matrix below. Implemented and self-validated on one machine; NOT owner-authorised, NOT independently reproduced, NOT accepted. |
+| Document type | Proposal plus the first implementation of the workflow (task ROB-MECH-056, PLANNING_ONLY) |
+| Status | See the status matrix below. Implemented, self-validated, authorised within limits (third-party models only), one independent run on the owner's machine; upgrade comparison open; NOT accepted. |
 | Scope of this change | This proposal, a first implementation of the workflow on third-party models, and an interim report. No Kritva robot geometry. |
 | Licence | Apache License 2.0, as the rest of the repository |
 
