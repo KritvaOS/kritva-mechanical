@@ -4,7 +4,7 @@
 # Exit 0 only if every required check passes.
 set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-PY="${METHODOLOGY_VENV:-$ROOT/.venv}/bin/python"   # override to rehearse a tool upgrade
+PY="${METHODOLOGY_VENV:-$ROOT/.venv}/bin/python"   # override to rehearse a tool-version change
 OUT="$ROOT/results/${RUN_ID:-latest}"
 [[ -d "$OUT" ]] || { echo "ERROR: no results in $OUT. Run workflows/run_all.sh first." >&2; exit 1; }
 rc=0

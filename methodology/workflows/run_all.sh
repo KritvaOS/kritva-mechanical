@@ -3,7 +3,7 @@
 # Usage: run_all.sh [--skip-fetch]      RUN_ID=name to choose the results folder (default: latest)
 set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-PY="${METHODOLOGY_VENV:-$ROOT/.venv}/bin/python"   # override to rehearse a tool upgrade
+PY="${METHODOLOGY_VENV:-$ROOT/.venv}/bin/python"   # override to rehearse a tool-version change
 [[ -x "$PY" ]] || { echo "ERROR: run workflows/setup.sh first." >&2; exit 1; }
 OUT="$ROOT/results/${RUN_ID:-latest}"
 rm -rf "$OUT"; mkdir -p "$OUT/cad" "$OUT/structural"

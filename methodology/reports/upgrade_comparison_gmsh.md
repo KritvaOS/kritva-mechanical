@@ -1,6 +1,6 @@
-# Tool-version change rehearsal: Gmsh 5.0.0 to 4.15.2 (AC-056-05)
+# Tool-version change rehearsal: Gmsh 5.0.0 to 4.15.2, a downgrade (AC-056-05)
 
-Date: 2027-01-02. Run by a Claude session for Intern1 on the reference machine (Ubuntu 24.04 x86_64, Python 3.13). Status: a single controlled change, run once; not independently reproduced.
+Date: 2027-01-02. Run by a Claude session for Intern1 on the reference machine (Ubuntu 24.04 x86_64, Python 3.13). Status: a single controlled change to an older Gmsh release. It is a version-change rehearsal, not an upgrade to a newer version; the file name and the `upgrade_gmsh4152` run ID are kept as they were first recorded. The run was repeated once on the owner's machine (Ubuntu 24.04, Python 3.12.3, 2 January 2027) with the same element counts, 51 `ok` lines and the same largest difference (9.96e-4), as reported on pull request 126. The baselines and tolerances were not changed.
 
 ## Method
 
@@ -33,4 +33,4 @@ The largest relative differences across all compared metrics were about 1e-3 (ma
 - The pipeline detects a tool change (it reported the version difference) and the results stayed within tolerance with wide margin, so the starting tolerances look conservative for a Gmsh change. They have not been tested against a CalculiX change, a different platform's numerics or a larger version jump.
 - Mesh statistics moved by under 1 % in element count. The minimum quality of the arm modal mesh halved to 0.008, close to the 0.005 floor in `regression/tolerances.yaml`. A later Gmsh release could cross that floor without any change in the physical results, so the floor may need revisiting when the meshes are cleaned up.
 - CalculiX was not changed, because the Ubuntu package provides one version. A CalculiX change remains untested.
-- One rehearsal on one machine is evidence for the method, not a tolerance derivation.
+- One rehearsal, repeated on a second machine, is evidence for the method, not a tolerance derivation. Cross-machine tolerances are still to be derived.
