@@ -616,7 +616,7 @@
   "generated_step_envelope_mm": {
     "X_forward": 620.0,
     "Y_left": 520.0,
-    "Z_up": 819.5
+    "Z_up": 815.0
   },
   "envelope_source": "Measured by importing the exported STEP assembly in CadQuery; static union bounding box, not a drawing dimension or verified target.",
   "scope_exclusions": [

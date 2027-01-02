@@ -18,17 +18,17 @@ All dimensions above remain concept targets unless explicitly accepted in the pr
 |---|---:|---|
 | X | 620.0 mm | Forward / body length direction |
 | Y | 520.0 mm | Left / lateral direction |
-| Z | 819.5 mm | Up / height direction |
+| Z | 815.0 mm | Up / height direction |
 
 **Measurement method:** exported STEP was re-imported with CadQuery; the bounding box of the resulting assembly union was read. This is a reproducible software measurement of this geometry only. It is not a conformance check and not a native source measurement from Amar's Rev3 file.
 
-**Envelope reconciliation:** Model X=620 mm and Y=520 mm match the printed leg-extended plan target. Z=819.5 mm is generated static geometry only; no concept vertical target exists. The depicted 4×M5 + 2×Ø5 mm body mounting pattern is not treated as a released mounting interface.
+**Envelope reconciliation:** Model X=620 mm and Y=520 mm match the printed leg-extended plan target. Z=815.0 mm is generated static geometry only; no concept vertical target exists. The depicted 4×M5 + 2×Ø5 mm body mounting pattern is not treated as a released mounting interface.
 
 ## 3. Parametric assembly contents
 
 central body; internal tray reservation; four long-leg assemblies; stacked hip joint envelopes with covers; thigh/shank members; knee envelopes; replaceable foot pad volumes; optional sensor pod reservation.
 
-Not modelled: the hip carriers that the joint register names (`FL_HIP_CARRIER` and so on, finding REV6-Q-04).
+Not modelled: the hip carriers that the joint register names (`FL_HIP_CARRIER` and so on, finding REV6-Q-04). The legs touch the body only through overlapping solids (findings REV6-I-04 and REV6-Q-03). No leg-to-body mounting interface, fastener or load path is modelled, so the single connected group reported by the STEP checks is geometric contact, not a validated mount.
 
 The full named component list and conceptual maturity are in `REV6_DESIGN/PART_REGISTER.csv`. Geometry is a simplified envelope model. Joint/actuator spheres, bosses and cylinders are placeholders to reserve assembly space and visualize likely load-path locations; they are not actuator products or engineered joints.
 
@@ -36,7 +36,9 @@ The full named component list and conceptual maturity are in `REV6_DESIGN/PART_R
 
 12 revolute placeholders: HAA, HFE, KFE per FL/FR/RL/RR leg; ankle/foot actuation excluded from baseline.
 
-See `REV6_JOINT_FRAME_REGISTER.csv` for origin and axis vectors. All values are provisional visualization conventions. Zero pose, allowable range, sign, axis frame, hard stops, gear ratio, torque/speed, duty and thermal ratings require owner/source-controlled confirmation. The STEP is not kinematically constrained; it is a static assembly of solids.
+Frame and signs, decided by the owner on 2026-12-31: the front is +X and left is +Y, so FL is (+X, +Y), FR (+X, −Y), RL (−X, +Y) and RR (−X, −Y). Joint axes point the same way on the left and right: +X for HAA and +Y for HFE and KFE. One positive command therefore turns the left and right joints in the same direction.
+
+See `REV6_JOINT_FRAME_REGISTER.csv` for origin and axis vectors. All other values are provisional visualization conventions. Zero pose, allowable range, hard stops, gear ratio, torque/speed, duty and thermal ratings require owner/source-controlled confirmation. The STEP is not kinematically constrained; it is a static assembly of solids.
 
 ## 4A. Parametric joint-cartridge detail
 

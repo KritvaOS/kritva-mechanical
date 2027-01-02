@@ -13,7 +13,7 @@ This folder contains the parametric assembly and its supporting design records.
 
 ## Key results
 
-- Static STEP bounds: X=520.0, Y=480.0, Z=476.5 mm.
+- Static STEP bounds: X=520.0, Y=480.0, Z=477.5 mm.
 - Joint ranges, materials, fits, actuator products, load ratings and manufacturing definitions remain unresolved.
 - This static assembly is not kinematically constrained and does not contain motion/collision validation.
 

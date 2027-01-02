@@ -1,0 +1,8 @@
+# Unchanged models at b5428f58c01bf71f08e3549790ac47fbe9d33349, rebuilt in a scratch copy with tools/rev6/build_all_cad.py (exit 0, 2026-12-31T11:59:33Z)
+# cmd: compare_rebuild.py <submitted> <rebuilt> QR-02 logs/data/QR-02.json <rebuilt json from step_check.py>
+QR-02 parts 78 submitted, 78 rebuilt; all rebuilt solids valid True
+  overall size [520.0, 480.0, 476.5] submitted, [520.0, 480.0, 476.5] rebuilt
+  largest difference: bounding box 0 mm, centre 0 mm, volume 0 relative, symmetric difference 4.06e-16 relative
+  STEP hash equal: False (not required: the STEP carries an export time)
+  RESULT: same geometry
+# exit: 0

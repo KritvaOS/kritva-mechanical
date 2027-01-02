@@ -1,0 +1,8 @@
+# Unchanged models at b5428f58c01bf71f08e3549790ac47fbe9d33349, rebuilt in a scratch copy with tools/rev6/build_all_cad.py (exit 0, 2026-12-31T11:59:33Z)
+# cmd: compare_rebuild.py <submitted> <rebuilt> DA-01 logs/data/DA-01.json <rebuilt json from step_check.py>
+DA-01 parts 44 submitted, 44 rebuilt; all rebuilt solids valid True
+  overall size [300.0, 910.0, 400.0] submitted, [300.0, 910.0, 400.0] rebuilt
+  largest difference: bounding box 0 mm, centre 0 mm, volume 0 relative, symmetric difference 4.98e-16 relative
+  STEP hash equal: False (not required: the STEP carries an export time)
+  RESULT: same geometry
+# exit: 0
