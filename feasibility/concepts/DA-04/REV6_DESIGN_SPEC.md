@@ -22,7 +22,7 @@ All dimensions above remain concept targets unless explicitly accepted in the pr
 
 **Measurement method:** exported STEP was re-imported with CadQuery; the bounding box of the resulting assembly union was read. This is a reproducible software measurement of this geometry only. It is not a conformance check and not a native source measurement from Amar's Rev3 file.
 
-**Envelope reconciliation:** Model X=674 mm, Y=1,320 mm, Z=1,200 mm. The base is 500 mm wide (Y) and 600 mm long (X), and the wheels reach 37 mm beyond each end of it. The torso is 400 mm wide (Y). If Y is the arm-to-arm full outboard span, it is 120 mm above the 1,200 mm width target. The two drive channels represent left and right wheel pairs across four physical wheel placeholders. Drive topology, wheel pairing, caster/idler role and contact plane remain owner inputs.
+**Envelope reconciliation:** Model X=674 mm, Y=1,320 mm, Z=1,200 mm. The base is 500 mm wide (Y) and 600 mm long (X), and the wheels reach 37 mm beyond each end of it. The wheel track (440 mm) and wheelbase (530 mm) follow from the base size and the submitted wheel insets; no drive or stability requirement sets them and stability is not assessed. The shoulders touch the torso only by overlapping it: no shoulder mounting interface or load path is modelled (REV6-N-03). Details are in `verification/REV6/corrections/ROB-MECH-053/DISPOSITIONS.md`. The torso is 400 mm wide (Y). If Y is the arm-to-arm full outboard span, it is 120 mm above the 1,200 mm width target. The two drive channels represent left and right wheel pairs across four physical wheel placeholders. Drive topology, wheel pairing, caster/idler role and contact plane remain owner inputs.
 
 ## 3. Parametric assembly contents
 

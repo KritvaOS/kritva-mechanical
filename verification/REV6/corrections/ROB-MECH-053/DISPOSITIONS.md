@@ -71,10 +71,10 @@ Overall length changes from 300 to 250 mm on DA-01 and from 574 to 674 mm on DA-
 
 Points for the reviewer:
 
-- The DA-04 wheel track is now 440 mm (it was 540 mm) and the wheelbase 530 mm (it was 430 mm). This changes side stability. No stability check was made.
-- The DA-04 wheels reach 37 mm beyond each end of the 600 mm base, as they did before the turn. The submitted configuration quotes 610 mm for that direction in the Rev3 view, so the wheel positions are worth checking when the drive is defined.
+- The DA-04 wheel track, wheelbase and wheel overhang are explained in [DA-01 and DA-04 items from the owner review](#da-01-and-da-04-items-from-the-owner-review).
 - For DA-01 the same record quotes 250 mm, which matches the turned base.
 - With one axis direction for both arms, a right wrist that rolls would have its output shaft on the opposite side from its positive axis. Issue 97 asks for mirrored right wrists. Both points belong to decision 3.
+
 ## Geometric connectivity is not a mechanical mount
 
 `connectivity.py` counts solids whose surfaces touch or overlap within 0.01 mm. It checks geometric contact only. It does not check mating faces, fasteners, a defined mounting interface or a load path.
@@ -82,6 +82,39 @@ Points for the reviewer:
 In QR-02 and QR-04 each leg joins the body only because solids overlap: the thighs start inside the solid body (REV6-I-04), the hip motor cases overlap each other (REV6-Q-03), and no hip carrier is modelled (REV6-Q-04). No leg-to-body mounting interface or load path is modelled, so "one connected group" must not be read as a validated attachment. REV6-Q-03, REV6-Q-04 and REV6-I-04 stay open, and this change moves no leg or body geometry to close them.
 
 The corrected orientation (+X front, +Y left), the joint register corrections and the corrected flange-hole pattern are kept as they are.
+
+## DA-01 and DA-04 items from the owner review
+
+Added 2 January 2027 in answer to the owner's review of pull request 106. No geometry changes here. Mounting geometry, actuator data and stability inputs do not exist yet, so none is invented; the affected findings stay open.
+
+### DA-01: three connected groups
+
+`connectivity.py` finds three groups: the left arm (16 solids), the right arm (16 solids) and the base, enclosure, cover, mast and camera (5 solids). Each upper arm is 42.0 mm from `DA01-003_TOP_COVER` ([log](logs/arms/connectivity_DA-01.log)). No shoulder mount is modelled. Disposition: **open, not resolved in this pull request**. A mount needs the shoulder position and overall width (decision 8) and actuator mounting datums (REV6-I-06). AC-053-04 asks for one connected assembly for DA-01, so it is **not met**. Closing the gap with a block would make the check pass without a mount, which is why it is not done.
+
+### DA-04: shoulders attached by overlap
+
+DA-04 is one connected group, but the arms join the torso only by overlapping it. The shoulder yaw centres are at Y = ±200 mm, on the side faces of the 400 mm wide torso, so half of each joint sits inside the torso. Per side, the torso overlaps the shoulder yaw gearcase by 28,438.9 mm³, the output flange by 4,904.6 mm³ and the bearing cartridge by 2,987.3 mm³ ([log](logs/arms/step_check_DA-04.log)). There is no shoulder mounting interface, fastener or load path. Disposition: **open** under REV6-N-03, after decision 4 (DA-04 arm layout and shoulder spacing) and REV6-I-06. The one-group result is geometric contact, not an attachment.
+
+### Wrist joint axes (four rows)
+
+`registers_vs_step.py` reports DIFFERENT AXIS for DA-01 `L_WRIST` and `R_WRIST` (CH03, CH06) and DA-04 `L_WRIST_PITCH` and `R_WRIST_PITCH` (CH04, CH08) ([DA-01](logs/arms/registers_vs_step_DA-01.log), [DA-04](logs/arms/registers_vs_step_DA-04.log)). The registers give +X, a pitch axis, which agrees with the channel names and with the concept READMEs (DA-04 wrist: pitch; DA-01: "rotation / pitch" on the concept sheet, pitch on the cross-section). The CAD output shafts point along the arm, +Y, which is a roll. No sign is opposite. The axes are not changed here because decision 3 (wrist pitch or roll) is open and issue 97 asks for mirrored right wrists, which decision 2 does not give. REV6-A-01 stays **open**. If decision 3 chooses mirrored wrists, the right-wrist register axes set to +X under decision 2 must be revisited.
+
+### DA-04 wheel track: design basis
+
+| Quantity | Submitted model | This pull request | Source |
+|---|---|---|---|
+| Base, X by Y | 500 by 600 mm | 600 by 500 mm | DA-04 README: 500 mm wide by 600 mm long (CONCEPT_TARGET); decision 1 puts the length along X |
+| Wheel centres | (±215, ±270) mm | (±265, ±220) mm | Insets kept from the submitted model: 35 mm from the chassis end, 30 mm from the chassis side |
+| Track (Y) | 540 mm | 440 mm | 500 − 2 × 30 mm |
+| Wheelbase (X) | 430 mm | 530 mm | 600 − 2 × 35 mm |
+
+The 540 mm track was a consequence of the base being turned 90° (REV6-N-01), not a design value. The 440 mm track follows from the 500 mm base width in the README and the submitted wheel insets. No drive, wheel or stability requirement sets the track: the insets, the 144 mm wheel diameter and the 42 mm width are unsourced placeholders ("assumptions / TBD"). The narrower track reduces side support and the longer wheelbase increases fore-aft support. Stability was **not assessed**: it needs the mass, centre of mass and wheel data that REV6-I-06 and REV6-V-04 wait for.
+
+### DA-04 wheel overhang
+
+With 72 mm radius wheels centred at X = ±265 mm, the wheels reach X = ±337 mm, 37 mm beyond each end of the 600 mm base, as they did before the turn (then ±287 mm against a ±250 mm base). The overall length is therefore 674 mm, not 600 mm; the submitted configuration quotes 610 mm for the Rev3 view, with its axis not established. Side to side the wheels span Y = 199 to 241 mm, inside the ±250 mm chassis, and each wheel envelope overlaps the chassis block by 214,305.5 mm³ ([log](logs/arms/step_check_DA-04.log)): no wheel opening, axle or wheel mount is modelled.
+
+Implications, for when the drive is defined (interface DA-04-IF-01, TBD): the wheels are the first contact at the front and rear; clearance, doorway and footprint checks must use 674 mm, not 600 mm; the 600 mm base target is met by the chassis but not by the overall length; and the wheel-to-chassis load path is not modelled. None of this is a stability or strength result.
 
 ## Dispositions
 
@@ -95,15 +128,15 @@ A finding becomes Fixed only when its correction is merged with evidence. Critic
 | REV6-Q-05 | Low | Corrected on all four assemblies | Merge. The real actuator interface replaces the pattern later |
 | REV6-V-02 | Low | Done: all four unchanged models rebuild to the submitted geometry | Merge of the evidence |
 | REV6-Q-01 | High | Corrected. Not Verified | Merge, then the independent check. The CIB-16 load schedule needs no edit |
-| REV6-N-01 | High | Corrected. Not Verified | Merge, then the independent check |
+| REV6-N-01 | High | Corrected. Not Verified | Merge, then the independent check. Track, wheelbase and overhang follow from the turn; stability not assessed |
 | REV6-N-02 | Medium | Corrected | Merge. The owner confirms the enclosure orientation in the review |
 | REV6-V-03 | Medium | Frame of all four robots confirmed by the owner (decision 1) | Merge of this record. The Rev3 native files are still not available |
 | REV6-Q-02 | High | Corrected. Not Verified | Merge, then the independent check |
 | REV6-A-02 | High | Corrected. Not Verified | Merge, then the independent check. Shoulder yaw already pointed the same way on both arms |
-| REV6-A-01 | High | Open, waits for decision 3 | Align all four wrist axes |
+| REV6-A-01 | High | Open, waits for decision 3 | Align all four wrist axes. The CAD wrists turn about the arm (+Y, roll); the registers and channel names give pitch about +X |
 | REV6-N-04 | High | Open, waits for decision 4 | Link lengths, joint order and part names |
 | REV6-N-05 | Medium | Open, waits for decision 4 | Shoulder spacing |
-| REV6-N-03 | High | Partly corrected: DA-04 torso support and DA-01 mast | Shoulder mounts on both, after decisions 4 and 8. The DA-01 arms are still 42 mm clear of the cover. The DA-04 shoulders now touch the torso only by overlapping it |
+| REV6-N-03 | High | Open, waits for decisions 4 and 8. Placeholders only: the DA-04 torso support and the longer DA-01 mast fill measured gaps | Shoulder mounts on both, and a torso support with section, material and fasteners. The DA-01 arms are 42 mm clear of the cover (three connected groups). The DA-04 shoulders touch the torso only by overlapping it |
 | REV6-I-04 | High | Open, waits for decision 5 | Hip datums, hip openings and leg-to-body mounts. The thighs still start inside the body |
 | REV6-Q-03 | Medium | Open, waits for decision 5 | Hip joint spacing: the hip motor cases still overlap. Final check needs REV6-I-06 |
 | REV6-I-05 | Medium | Open, waits for decision 6 | Limits also need the actuator and clearance data |
@@ -129,7 +162,7 @@ Tools are listed in [TOOLCHAIN.txt](TOOLCHAIN.txt). The scripts in [scripts](scr
 | Register checks (`check_registers.py`), first version | 8 of 11 fail at the reference commit, all 11 pass after pull request 104 | [before](logs/01_check_registers_before.log), [after](logs/02_check_registers_after.log), [signs then](logs/03_registers_vs_step_after.log) |
 | Baseline rebuild (REV6-V-02), before any model changed | All 262 parts of the four assemblies have the same geometry as the submitted STEP: no difference in bounding box, centre or volume, and none above rounding error when the shapes are subtracted | [rebuild](logs/rebuild) |
 | QR-02 and QR-04, corrected | All solids valid. Source and STEP agree. 24 of 24 joints agree in axis and sign, and every label matches its position. One connected group each, from overlapping solids only: not a mount or load path (see above). 0 of 96 holes break a flange edge. FreeCAD re-import gives the same counts and sizes | [quadrupeds](logs/quadrupeds) |
-| DA-01 and DA-04, corrected | All solids valid. Source and STEP agree. 10 of 14 arm joints agree in axis and sign, none has an opposite sign, and the 4 wrists still differ in axis. DA-04 is one connected group, and DA-01 is three because its arms have no mounts. 0 of 56 holes break a flange edge. FreeCAD re-import gives the same counts and sizes | [arms](logs/arms) |
+| DA-01 and DA-04, corrected | All solids valid. Source and STEP agree. 10 of 14 arm joints agree in axis and sign, none has an opposite sign, and the 4 wrists still differ in axis. DA-04 is one connected group only because the shoulders overlap the torso and the wheels overlap the chassis, which is not a mount. DA-01 is three because its arms have no mounts (AC-053-04 not met). 0 of 56 holes break a flange edge. FreeCAD re-import gives the same counts and sizes | [arms](logs/arms) |
 | Register checks, extended with leg positions and left and right axes | 12 of 17 fail at the reference commit, all 17 pass now | [now](logs/arms/check_registers.log) |
 
 [data](data) holds the `step_check.py` measurements of the four corrected models.

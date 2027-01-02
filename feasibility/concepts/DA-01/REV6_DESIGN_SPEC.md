@@ -22,7 +22,7 @@ All dimensions above remain concept targets unless explicitly accepted in the pr
 
 **Measurement method:** exported STEP was re-imported with CadQuery; the bounding box of the resulting assembly union was read. This is a reproducible software measurement of this geometry only. It is not a conformance check and not a native source measurement from Amar's Rev3 file.
 
-**Envelope reconciliation:** Model axes follow X forward, Y left, Z up. The base is 300 mm wide (Y) and 250 mm deep (X). Overall arm span is Y=910 mm, 210 mm larger than the 700 mm concept target. The target requires owner clarification: whether 700 mm is shoulder-to-shoulder, total reach, or full outboard envelope. Current model places shoulder centres at Y=±105 mm and tool datums at Y=±455 mm.
+**Envelope reconciliation:** Model axes follow X forward, Y left, Z up. The base is 300 mm wide (Y) and 250 mm deep (X). Overall arm span is Y=910 mm, 210 mm larger than the 700 mm concept target. The target requires owner clarification: whether 700 mm is shoulder-to-shoulder, total reach, or full outboard envelope. Current model places shoulder centres at Y=±105 mm and tool datums at Y=±455 mm. The arms are not attached: each upper arm is 42 mm from the top cover and no shoulder mount is modelled, so the assembly is three separate connected groups (REV6-N-03, open).
 
 ## 3. Parametric assembly contents
 
