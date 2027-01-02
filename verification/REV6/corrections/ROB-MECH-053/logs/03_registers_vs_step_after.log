@@ -1,0 +1,55 @@
+# cmd: python3 -I verification/REV6/logs/scripts/registers_vs_step.py <repo_root> <concept> verification/REV6/logs/data/<concept>.json
+# Joint lines only. OPPOSITE SIGN and DIFFERENT AXIS remain: they wait for owner decisions (see DISPOSITIONS.md).
+# The script has no wheel modules, so it still says that the two drive rows match no joint module. Log 02 checks them.
+DA-01 joints in register 6 joint modules in STEP 6
+  L_SHOULDER        CH01 origin [0.0, 105.0, 292.0] register axis [0.0, 0.0, 1.0] STEP output shaft [0.0, 0.0, 1.0] -> AGREE; label L/L position left; chain BASE->L_UPPER_ARM
+  L_ELBOW           CH02 origin [0.0, 255.0, 292.0] register axis [1.0, 0.0, 0.0] STEP output shaft [1.0, 0.0, 0.0] -> AGREE; label L/L position left; chain L_UPPER_ARM->L_FOREARM
+  L_WRIST           CH03 origin [0.0, 405.0, 292.0] register axis [1.0, 0.0, 0.0] STEP output shaft [-0.0, 1.0, 0.0] -> DIFFERENT AXIS; label L/L position left; chain L_FOREARM->L_TOOL
+  R_SHOULDER        CH04 origin [0.0, -105.0, 292.0] register axis [0.0, 0.0, 1.0] STEP output shaft [0.0, 0.0, 1.0] -> AGREE; label R/R position right; chain BASE->R_UPPER_ARM
+  R_ELBOW           CH05 origin [0.0, -255.0, 292.0] register axis [-1.0, 0.0, 0.0] STEP output shaft [1.0, 0.0, 0.0] -> OPPOSITE SIGN; label R/R position right; chain R_UPPER_ARM->R_FOREARM
+  R_WRIST           CH06 origin [0.0, -405.0, 292.0] register axis [-1.0, 0.0, 0.0] STEP output shaft [-0.0, 1.0, 0.0] -> DIFFERENT AXIS; label R/R position right; chain R_FOREARM->R_TOOL
+  modules without a register row: []
+  parents never defined as a child (excluding root): ['BASE']
+DA-04 joints in register 10 joint modules in STEP 8
+  L_SHOULDER_YAW    CH01 origin [0.0, 200.0, 800.0] register axis [0.0, 0.0, 1.0] STEP output shaft [0.0, 0.0, 1.0] -> AGREE; label L/L position left; chain TORSO->L_SHOULDER
+  L_SHOULDER_PITCH  CH02 origin [0.0, 400.0, 800.0] register axis [1.0, 0.0, 0.0] STEP output shaft [1.0, 0.0, 0.0] -> AGREE; label L/L position left; chain L_SHOULDER->L_UPPER_ARM
+  L_ELBOW_PITCH     CH03 origin [0.0, 600.0, 800.0] register axis [1.0, 0.0, 0.0] STEP output shaft [1.0, 0.0, 0.0] -> AGREE; label L/L position left; chain L_UPPER_ARM->L_FOREARM
+  L_WRIST_PITCH     CH04 origin [0.0, 620.0, 800.0] register axis [1.0, 0.0, 0.0] STEP output shaft [-0.0, 1.0, 0.0] -> DIFFERENT AXIS; label L/L position left; chain L_FOREARM->L_TOOL
+  R_SHOULDER_YAW    CH05 origin [0.0, -200.0, 800.0] register axis [0.0, 0.0, 1.0] STEP output shaft [0.0, 0.0, 1.0] -> AGREE; label R/R position right; chain TORSO->R_SHOULDER
+  R_SHOULDER_PITCH  CH06 origin [0.0, -400.0, 800.0] register axis [-1.0, 0.0, 0.0] STEP output shaft [1.0, 0.0, 0.0] -> OPPOSITE SIGN; label R/R position right; chain R_SHOULDER->R_UPPER_ARM
+  R_ELBOW_PITCH     CH07 origin [0.0, -600.0, 800.0] register axis [-1.0, 0.0, 0.0] STEP output shaft [1.0, 0.0, 0.0] -> OPPOSITE SIGN; label R/R position right; chain R_UPPER_ARM->R_FOREARM
+  R_WRIST_PITCH     CH08 origin [0.0, -620.0, 800.0] register axis [-1.0, 0.0, 0.0] STEP output shaft [-0.0, 1.0, 0.0] -> DIFFERENT AXIS; label R/R position right; chain R_FOREARM->R_TOOL
+  BASE_LEFT_DRIVE: origin [0.0, 270.0, 72.0] matches no joint module (nearest DA04-L-J1_SHOULDER_YAW at 731.4 mm)
+  BASE_RIGHT_DRIVE: origin [0.0, -270.0, 72.0] matches no joint module (nearest DA04-R-J1_SHOULDER_YAW at 731.4 mm)
+  modules without a register row: []
+  parents never defined as a child (excluding root): ['CHASSIS', 'TORSO']
+QR-02 joints in register 12 joint modules in STEP 12
+  FL_HAA            CH01 origin [-140.0, 100.0, 390.0] register axis [1.0, 0.0, 0.0] STEP output shaft [1.0, 0.0, 0.0] -> AGREE; label FL/FL position rear-left; chain BODY->FL_HIP_CARRIER
+  FL_HFE            CH02 origin [-140.0, 100.0, 360.0] register axis [0.0, 1.0, 0.0] STEP output shaft [0.0, 1.0, 0.0] -> AGREE; label FL/FL position rear-left; chain FL_HIP_CARRIER->FL_THIGH
+  FL_KFE            CH03 origin [-180.0, 140.0, 205.0] register axis [0.0, 1.0, 0.0] STEP output shaft [0.0, 1.0, 0.0] -> AGREE; label FL/FL position rear-left; chain FL_THIGH->FL_SHANK
+  FR_HAA            CH04 origin [140.0, 100.0, 390.0] register axis [1.0, 0.0, 0.0] STEP output shaft [1.0, 0.0, 0.0] -> AGREE; label FR/FR position front-left; chain BODY->FR_HIP_CARRIER
+  FR_HFE            CH05 origin [140.0, 100.0, 360.0] register axis [0.0, 1.0, 0.0] STEP output shaft [0.0, 1.0, 0.0] -> AGREE; label FR/FR position front-left; chain FR_HIP_CARRIER->FR_THIGH
+  FR_KFE            CH06 origin [180.0, 140.0, 205.0] register axis [0.0, 1.0, 0.0] STEP output shaft [0.0, 1.0, 0.0] -> AGREE; label FR/FR position front-left; chain FR_THIGH->FR_SHANK
+  RL_HAA            CH07 origin [-140.0, -100.0, 390.0] register axis [1.0, 0.0, 0.0] STEP output shaft [1.0, 0.0, 0.0] -> AGREE; label RL/RL position rear-right; chain BODY->RL_HIP_CARRIER
+  RL_HFE            CH08 origin [-140.0, -100.0, 360.0] register axis [0.0, -1.0, 0.0] STEP output shaft [0.0, 1.0, 0.0] -> OPPOSITE SIGN; label RL/RL position rear-right; chain RL_HIP_CARRIER->RL_THIGH
+  RL_KFE            CH09 origin [-180.0, -140.0, 205.0] register axis [0.0, -1.0, 0.0] STEP output shaft [0.0, 1.0, 0.0] -> OPPOSITE SIGN; label RL/RL position rear-right; chain RL_THIGH->RL_SHANK
+  RR_HAA            CH10 origin [140.0, -100.0, 390.0] register axis [1.0, 0.0, 0.0] STEP output shaft [1.0, 0.0, 0.0] -> AGREE; label RR/RR position front-right; chain BODY->RR_HIP_CARRIER
+  RR_HFE            CH11 origin [140.0, -100.0, 360.0] register axis [0.0, -1.0, 0.0] STEP output shaft [0.0, 1.0, 0.0] -> OPPOSITE SIGN; label RR/RR position front-right; chain RR_HIP_CARRIER->RR_THIGH
+  RR_KFE            CH12 origin [180.0, -140.0, 205.0] register axis [0.0, -1.0, 0.0] STEP output shaft [0.0, 1.0, 0.0] -> OPPOSITE SIGN; label RR/RR position front-right; chain RR_THIGH->RR_SHANK
+  modules without a register row: []
+  parents never defined as a child (excluding root): ['BODY']
+QR-04 joints in register 12 joint modules in STEP 12
+  FL_HAA            CH01 origin [-170.0, 100.0, 630.0] register axis [1.0, 0.0, 0.0] STEP output shaft [1.0, 0.0, 0.0] -> AGREE; label FL/FL position rear-left; chain BODY->FL_HIP_CARRIER
+  FL_HFE            CH02 origin [-170.0, 100.0, 600.0] register axis [0.0, 1.0, 0.0] STEP output shaft [0.0, 1.0, 0.0] -> AGREE; label FL/FL position rear-left; chain FL_HIP_CARRIER->FL_THIGH
+  FL_KFE            CH03 origin [-225.0, 170.0, 300.0] register axis [0.0, 1.0, 0.0] STEP output shaft [0.0, 1.0, 0.0] -> AGREE; label FL/FL position rear-left; chain FL_THIGH->FL_SHANK
+  FR_HAA            CH04 origin [170.0, 100.0, 630.0] register axis [1.0, 0.0, 0.0] STEP output shaft [1.0, 0.0, 0.0] -> AGREE; label FR/FR position front-left; chain BODY->FR_HIP_CARRIER
+  FR_HFE            CH05 origin [170.0, 100.0, 600.0] register axis [0.0, 1.0, 0.0] STEP output shaft [0.0, 1.0, 0.0] -> AGREE; label FR/FR position front-left; chain FR_HIP_CARRIER->FR_THIGH
+  FR_KFE            CH06 origin [225.0, 170.0, 300.0] register axis [0.0, 1.0, 0.0] STEP output shaft [0.0, 1.0, 0.0] -> AGREE; label FR/FR position front-left; chain FR_THIGH->FR_SHANK
+  RL_HAA            CH07 origin [-170.0, -100.0, 630.0] register axis [1.0, 0.0, 0.0] STEP output shaft [1.0, 0.0, 0.0] -> AGREE; label RL/RL position rear-right; chain BODY->RL_HIP_CARRIER
+  RL_HFE            CH08 origin [-170.0, -100.0, 600.0] register axis [0.0, -1.0, 0.0] STEP output shaft [0.0, 1.0, 0.0] -> OPPOSITE SIGN; label RL/RL position rear-right; chain RL_HIP_CARRIER->RL_THIGH
+  RL_KFE            CH09 origin [-225.0, -170.0, 300.0] register axis [0.0, -1.0, 0.0] STEP output shaft [0.0, 1.0, 0.0] -> OPPOSITE SIGN; label RL/RL position rear-right; chain RL_THIGH->RL_SHANK
+  RR_HAA            CH10 origin [170.0, -100.0, 630.0] register axis [1.0, 0.0, 0.0] STEP output shaft [1.0, 0.0, 0.0] -> AGREE; label RR/RR position front-right; chain BODY->RR_HIP_CARRIER
+  RR_HFE            CH11 origin [170.0, -100.0, 600.0] register axis [0.0, -1.0, 0.0] STEP output shaft [0.0, 1.0, 0.0] -> OPPOSITE SIGN; label RR/RR position front-right; chain RR_HIP_CARRIER->RR_THIGH
+  RR_KFE            CH12 origin [225.0, -170.0, 300.0] register axis [0.0, -1.0, 0.0] STEP output shaft [0.0, 1.0, 0.0] -> OPPOSITE SIGN; label RR/RR position front-right; chain RR_THIGH->RR_SHANK
+  modules without a register row: []
+  parents never defined as a child (excluding root): ['BODY']

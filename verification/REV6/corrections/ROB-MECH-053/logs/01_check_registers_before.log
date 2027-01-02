@@ -1,0 +1,16 @@
+# Run at the reference commit b5428f58c01bf71f08e3549790ac47fbe9d33349, before the corrections (expected to fail)
+# cmd: python3 -I check_registers.py <repo_root>
+# Python 3.13.18
+PASS QR-02: 12 joints, no child link repeated
+FAIL QR-02: parent links that no row defines: ['BODY', 'HIP_CARRIER'] (expected ['BODY'])
+FAIL QR-02: 4 of 12 child links reached from BODY
+FAIL QR-02: joints whose links are not named for their own leg: ['FL_HFE', 'FR_HFE', 'RL_HFE', 'RR_HFE']
+PASS QR-04: 12 joints, no child link repeated
+FAIL QR-04: parent links that no row defines: ['BODY', 'HIP_CARRIER'] (expected ['BODY'])
+FAIL QR-04: 4 of 12 child links reached from BODY
+FAIL QR-04: joints whose links are not named for their own leg: ['FL_HFE', 'FR_HFE', 'RL_HFE', 'RR_HFE']
+PASS DA-04: STEP is the file that was measured
+FAIL DA-04 BASE_LEFT_DRIVE: origin [-215.0, 270.0, 72.0], wheel centres [[-215.0, 270.0, 72.0], [215.0, 270.0, 72.0]]
+FAIL DA-04 BASE_RIGHT_DRIVE: origin [215.0, -270.0, 72.0], wheel centres [[-215.0, -270.0, 72.0], [215.0, -270.0, 72.0]]
+RESULT: 8 failed
+# exit: 1
