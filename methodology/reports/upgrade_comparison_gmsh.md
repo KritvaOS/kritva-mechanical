@@ -1,6 +1,6 @@
 # Tool-version change rehearsal: Gmsh 5.0.0 to 4.15.2, a downgrade (AC-056-05)
 
-Date: 2027-01-02. Run by a Claude session for Intern1 on the reference machine (Ubuntu 24.04 x86_64, Python 3.13). Status: a single controlled change to an older Gmsh release. It is a version-change rehearsal, not an upgrade to a newer version; the file name and the `upgrade_gmsh4152` run ID are kept as they were first recorded. The run was repeated once on the owner's machine (Ubuntu 24.04, Python 3.12.3, 2 January 2027) with the same element counts, 51 `ok` lines and the same largest difference (9.96e-4), as reported on pull request 126. The baselines and tolerances were not changed.
+Date: 2027-01-02. Run by a Claude session for Intern1 on the reference machine (Ubuntu 24.04 x86_64, Python 3.13). Status: a single controlled change to an older Gmsh release. It is a version-change rehearsal, not an upgrade to a newer version; the file name and the `upgrade_gmsh4152` run ID are kept as they were first recorded. The run was repeated once on the owner's machine (Ubuntu 24.04, Python 3.12.3, 2 January 2027) with the same element counts, 51 `ok` lines and the same largest difference (9.96e-4), as recorded in the description of pull request 126. The baselines and tolerances were not changed.
 
 ## Method
 
