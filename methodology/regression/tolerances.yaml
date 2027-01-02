@@ -1,0 +1,17 @@
+# Regression tolerances, applied to the finest mesh of each case. STARTING VALUES
+# set from the observed mesh-convergence spread of the first runs; they must be re-derived
+# from runs on at least two machines before they are relied on (README section 6).
+relative:            # |new - baseline| / |baseline| must not exceed
+  load_patch_mean_disp_mm: 0.01
+  max_disp_mm: 0.01
+  compliance_Nmm: 0.01
+  vm_p99_integration_pt_MPa: 0.05
+  frequencies_Hz: 0.01          # every listed mode
+  volume_mm3: 0.001
+absolute:
+  equilibrium_rel_err: 1.0e-4   # new value must be below this
+floor:
+  quality_minSICN_min: 0.005    # new value must be above this
+warn_relative:                  # reported, never failing
+  n_elements: 0.05
+  n_nodes: 0.05

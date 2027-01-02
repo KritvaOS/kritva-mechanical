@@ -19,7 +19,7 @@
 
 ## Hold and safety
 
-- [ ] This change does not start CAD, BOM, quotes, procurement, fabrication, prototype or physical test work under the mechanical hold
+- [ ] Any CAD, calculations, simulation, design-review drawings or draft BOM changes are within a registered, owner-cleared task under D-255; no manufacturing release, quote, procurement, fabrication, prototype, assembly or physical test is implied
 - [ ] Values taken from another repository name its owner, revision and maturity
 - [ ] No open safety gate is closed or implied closed
 

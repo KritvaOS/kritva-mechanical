@@ -58,7 +58,7 @@ Task: ROB-MECH-007
 
 **Header.** `type(scope): summary`. The type is one of `feat`, `fix`, `docs`, `refactor`, `test`, `build`, `ci`, `chore`, `perf`, `revert`, `security`. The scope is lower case and free-form. The summary is at most 90 characters, starts with a lower-case verb in the imperative and has no trailing full stop. The trailing `[TASK-ID]` is optional and not enforced; if present it must be one of the footer IDs and cannot be used with `Tasks: None`.
 
-**Scopes in use here (PROPOSED):** `mechanical` is the default scope for a robot-level change that fits no narrower area. Narrower scopes are `planning`, `governance`, `docs`, `repo`, `security`, `requirements`, `architecture`, `interface`, `calc`, `status`, `verification`, `ci`, and, only after the hold is reopened, `cad`, `drawings`, `bom`, `assembly`, `manufacturing` and `results`. A scope that names an actuator area (`actuator-s`, `actuator-m`, `actuator-l`, `actuator-embedded`, `actuator`) is used only for interface work that consumes that repository's data, as in `feat(actuator-m): ...`; the task ID is still one from this repository's register.
+**Scopes in use here (PROPOSED):** `mechanical` is the default scope for a robot-level change that fits no narrower area. Narrower scopes are `planning`, `governance`, `docs`, `repo`, `security`, `requirements`, `architecture`, `interface`, `calc`, `status`, `verification`, `ci`, and `cad`, `drawings`, `bom` and `results` for digital engineering under D-255; `assembly` and `manufacturing` remain separately gated. A scope that names an actuator area (`actuator-s`, `actuator-m`, `actuator-l`, `actuator-embedded`, `actuator`) is used only for interface work that consumes that repository's data, as in `feat(actuator-m): ...`; the task ID is still one from this repository's register.
 
 **Footer.** Exactly one line, `Task:` or `Tasks:`, with one or more comma-separated IDs, each upper-case segments joined by hyphens (`Tasks: ROB-MECH-007, ROB-MECH-008`). The ID must exist in [TASKS.md](TASKS.md) before the commit.
 
@@ -118,7 +118,7 @@ Check required datums and configured dimensional limits.
 Task: ROB-MECH-004
 ```
 
-The last example has the shape of the program's own illustration (`test(mechanical): add frame dimensional sanity checks` with a `Task:` footer). The task ID in any real commit must be the one in [TASKS.md](TASKS.md) that the commit implements. Dimensional checks themselves are stage 2 checks in [SANITY_PLAN.md](../verification/SANITY_PLAN.md) and wait for the hold to be reopened; the example shows the format, not permitted work today.
+The last example has the shape of the program's own illustration (`test(mechanical): add frame dimensional sanity checks` with a `Task:` footer). The task ID in any real commit must be the one in [TASKS.md](TASKS.md) that the commit implements. Dimensional checks themselves are stage 2 checks in [SANITY_PLAN.md](../verification/SANITY_PLAN.md) and are permitted under D-255 when their task prerequisites are met; the example shows the format, not a claim that the task is complete.
 
 ### Invalid examples
 
@@ -126,7 +126,7 @@ The last example has the shape of the program's own illustration (`test(mechanic
 |---|---|
 | `update docs` | No type, no scope, no footer |
 | `docs(planning): fix typo` with no footer | Missing `Task:` footer |
-| `feat(cad): add frame skeleton` with `Tasks: None (cleanup)` | `Tasks: None` is only for docs or chore commits; also CAD is blocked by the hold |
+| `feat(cad): add frame skeleton` with `Tasks: None (cleanup)` | `Tasks: None` is only for docs or chore commits; a CAD change must cite its registered task and comply with D-255 |
 | `docs: add plan` with two footer lines | More than one task footer |
 | `docs: add plan [ROB-MECH-007]` with `Task: ROB-MECH-008` | The subject ID is not one of the footer IDs |
 | A message ending in `Claude-Session: ...` | AI-session trailers are rejected |
@@ -136,7 +136,7 @@ The last example has the shape of the program's own illustration (`test(mechanic
 
 Follow these steps for every change. Today the checks in steps 4 and 5 are only partly available (section 11).
 
-1. **Pick the task.** Confirm it exists in [TASKS.md](TASKS.md), is not BLOCKED, and its dependencies are done. If it is BLOCKED by the hold, stop: do not do the work.
+1. **Pick the task.** Confirm it exists in [TASKS.md](TASKS.md), is not BLOCKED, and its dependencies are done. If it is BLOCKED, stop: do not do the work until the controlling owner decision and task status are updated.
 2. **Confirm the criteria.** Read the task's criteria in [ACCEPTANCE_CRITERIA.md](ACCEPTANCE_CRITERIA.md) and know what evidence is needed and of which type.
 3. **Branch.** Create a branch from an up-to-date `main` (section 3).
 4. **Implement.** One logical change at a time. Keep unrelated changes out.
@@ -181,7 +181,7 @@ Every pull request goes through these stages in order. The program's report-only
 | Size | Small enough to review against the checklist in one sitting; split larger work by task |
 | Draft | Open as draft until the checks pass and the description is complete |
 | Evidence | Link the CI run IDs and the evidence files; use commit SHAs, never branch names |
-| Hold | A pull request that touches a hold-controlled path (`cad/`, `bom/`, `drawings/`, `assembly/`, `releases/`, procurement files) cites the recorded owner decision reopening robot mechanical work, or is closed |
+| Hold | A pull request touching `cad/`, `bom/` or `drawings/` cites D-255 and a registered, owner-cleared task; `assembly/`, `releases/` and procurement paths require their separate written authorization, or the pull request is closed |
 
 ## 7. Required checks and approvals
 
@@ -200,7 +200,7 @@ Approvals made before the head commit changed are stale and are not accepted. Wi
 
 ## 8. CAD and binary design artifacts
 
-Mechanical CAD is blocked by the hold, and no CAD or binary file is committed until the hold allows it and the convention from task ROB-MECH-019 is decided. When that happens:
+Robot-level CAD is permitted under D-255, but only after the task prerequisites and the convention from ROB-MECH-019 are satisfied. Manufacturing release and physical work remain separately gated. When committing digital CAD:
 
 - the review evidence records the revision identifier or checksum of each file;
 - a successful merge is not design approval: the approval is the recorded design review against the commit;
@@ -227,7 +227,7 @@ Mechanical CAD is blocked by the hold, and no CAD or binary file is committed un
 | Merge with a failing required check, or add an allowlist entry to silence one | Checks exist to block |
 | Edit generated files by hand | They are rebuilt from their inputs |
 | Commit secrets, credentials, production data or personal data | Cannot be made safe afterwards |
-| Commit CAD, BOM, procurement or fabrication content while the hold is open | Mechanical hold, decision D-003 |
+| Commit procurement, fabrication, assembly or manufacturing-release content without separate authorization | D-003 as clarified by D-255; physical execution remains gated |
 | Describe a commit, merge or tag as acceptance | Acceptance is decided separately |
 
 ## 11. Commands

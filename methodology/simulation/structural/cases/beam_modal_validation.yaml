@@ -1,0 +1,10 @@
+# Modal verification: first bending frequency of a cantilever, Euler-Bernoulli:
+# f1 = (1.8751^2 / (2 pi L^2)) * sqrt(E I / (rho A)); units N, mm, tonne, s.
+# Steel textbook constants (rho 7.85e-9 t/mm3), not Kritva values.
+id: beam_modal_validation
+geometry: {source: generated_box, size_mm: [100, 10, 10]}
+material: {name: steel_textbook, E_MPa: 210000, nu: 0.3, density_t_mm3: 7.85e-9, status: TEXTBOOK_CONSTANT}
+mesh: {h_list: [3.0, 2.0]}
+bc:
+  fixed: {axis: x, side: min, depth: 0.001}
+modal: {n_modes: 6}   # analytic f1 is computed in run_case.py (about 835.5 Hz)

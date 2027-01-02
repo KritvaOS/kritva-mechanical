@@ -1,0 +1,8 @@
+# Model 2: Open Dynamic Robot Initiative lower leg structure. ILLUSTRATIVE boundary conditions (1 N keeps the response linear: this thin-walled part is flexible).
+id: odri_lower_leg
+geometry: {source: model, model_id: odri_lower_leg_base, path: ODRI/mechanics/foot_contact_switch_v1/step_files/lower_leg_structure_base.STEP}
+material: {name: generic_PLA_placeholder, E_MPa: 3500, nu: 0.36, status: ILLUSTRATIVE_PLACEHOLDER_NOT_MEASURED}
+mesh: {h_list: [5.0, 3.5, 2.5]}
+bc:
+  fixed: {axis: z, side: min, depth: 3.0}
+  load: {axis: z, side: max, depth: 3.0, direction: [1, 0, 0], total_N: 1.0}

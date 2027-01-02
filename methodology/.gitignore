@@ -1,0 +1,6 @@
+# Generated or downloaded; never committed (see methodology/README.md section 4)
+.venv/
+models/cache/
+results/*
+!results/README.md
+__pycache__/

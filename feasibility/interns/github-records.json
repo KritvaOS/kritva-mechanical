@@ -1,0 +1,180 @@
+{
+  "as_of": "2027-01-01",
+  "concepts": {
+    "DA-01": {
+      "merged_prs": [
+        18,
+        53,
+        57,
+        72,
+        118
+      ],
+      "open_prs": [
+        93,
+        95,
+        106
+      ],
+      "open_issues": [
+        96,
+        97,
+        100,
+        107
+      ]
+    },
+    "QR-02": {
+      "merged_prs": [
+        18,
+        53,
+        57,
+        72,
+        118
+      ],
+      "open_prs": [
+        93,
+        95,
+        104,
+        105
+      ],
+      "open_issues": [
+        96,
+        98,
+        100,
+        107
+      ]
+    },
+    "DA-04": {
+      "merged_prs": [
+        18,
+        53,
+        57,
+        72,
+        118
+      ],
+      "open_prs": [
+        93,
+        95,
+        104,
+        106
+      ],
+      "open_issues": [
+        96,
+        97,
+        100,
+        107
+      ]
+    },
+    "QR-04": {
+      "merged_prs": [
+        18,
+        53,
+        57,
+        72,
+        118
+      ],
+      "open_prs": [
+        93,
+        95,
+        104,
+        105
+      ],
+      "open_issues": [
+        96,
+        98,
+        100,
+        107
+      ]
+    },
+    "QR-01": {
+      "merged_prs": [
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        116
+      ],
+      "open_prs": [],
+      "open_issues": []
+    },
+    "DA-02": {
+      "merged_prs": [
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        116
+      ],
+      "open_prs": [],
+      "open_issues": []
+    },
+    "DA-03": {
+      "merged_prs": [
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        116
+      ],
+      "open_prs": [],
+      "open_issues": []
+    },
+    "QR-05": {
+      "merged_prs": [
+        116
+      ],
+      "open_prs": [],
+      "open_issues": []
+    },
+    "DA-05": {
+      "merged_prs": [
+        116
+      ],
+      "open_prs": [],
+      "open_issues": []
+    },
+    "QR-03": {
+      "merged_prs": [
+        116
+      ],
+      "open_prs": [],
+      "open_issues": []
+    },
+    "DA-06": {
+      "merged_prs": [
+        116
+      ],
+      "open_prs": [],
+      "open_issues": []
+    },
+    "QR-06": {
+      "merged_prs": [
+        116
+      ],
+      "open_prs": [],
+      "open_issues": []
+    }
+  },
+  "notes": {
+    "INTERN-01": [
+      "#93 is by AmDeep. #95, #104, #105 and #106 were opened by the owner.",
+      "KMECH-CIB-16 (Rev6 signal board) is not one of the concepts and is not for fabrication: open pull requests #93, #95, #104; open issues #99, #100; open item INT1-08."
+    ],
+    "INTERN-02": [
+      "Closed without merging, so not on main: #54, #55, #60, #61, #62 (QR-05) and #63, #71 (DA-02 calculations). See INT2-13 and INT2-14."
+    ],
+    "INTERN-03": [
+      "#116 is the owner's import of submissions. Merged does not mean reviewed."
+    ]
+  }
+}
