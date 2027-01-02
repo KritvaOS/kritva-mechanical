@@ -57,7 +57,7 @@ All static runs satisfy force equilibrium (reaction equals load within 5e-7). Th
 - Mesh quality on the two real parts is low in places (minimum SICN 0.016 to 0.05, many small features). Solves and convergence were fine, but a cleaner mesh, for example after defeaturing, is a later improvement.
 - Curved second-order elements failed in CalculiX on the arm, so straight-sided tet10 is used. Stresses near curved surfaces are less accurate.
 - Material data and loads are placeholders. The arm and leg results must not be quoted as strength or stiffness of the real parts.
-- Tolerances in `regression/tolerances.yaml` are starting values taken from one machine, and have not yet been checked across machines or tool versions. No tool upgrade rehearsal has been done.
+- Tolerances in `regression/tolerances.yaml` are starting values taken from one machine, and have not yet been checked across machines. One Gmsh version change (5.0.0 to 4.15.2) stayed within tolerance by a wide margin (`upgrade_comparison_gmsh.md`); a CalculiX change has not been tried.
 - Not done: FreeCAD (not installable through apt in this environment), ParaView rendering, Elmer thermal, OpenFOAM, Project Chrono kinematics, CI wiring, and independent reproduction.
 - The SO101 full assembly STEP imported with one invalid solid, which is why it was not used. The cause was not investigated.
 
