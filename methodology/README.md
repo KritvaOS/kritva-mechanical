@@ -25,13 +25,13 @@ Coverage of the three models: two have a full CAD-to-mesh-to-solve path (SO-ARM1
 
 Model licences: a repository-level licence file exists in both repositories (`models/model_sources.yaml`), but it is **not established** that each licence covers every CAD file. The SO-ARM100 Apache-2.0 file does not separate hardware from software, and the ODRI repository has no separate CAD licence. Treat CAD licensing as an open question for the upstream authors and the owner. No model file is committed or redistributed here.
 
-What is still missing: owner-cleared task registration and a recorded approval, independent clean-environment reproduction, a controlled tool-version upgrade comparison, FreeCAD, ParaView rendering, thermal and kinematics studies, cross-machine tolerances, and the owner answers in section 8.
+What is still missing: a controlled tool-version upgrade comparison (AC-056-05), the owner's ruling on whether the owner-machine run meets AC-056-04, confirmation that each model licence covers its CAD files, FreeCAD, ParaView rendering, thermal and kinematics studies, cross-machine tolerances, and the owner answers in section 8.
 
 ## Local test and validation (for reviewers)
 
-Goal: reproduce the results on a clean Ubuntu 24.04 (x86_64) machine. Until someone does this and reports back, the workflow counts as "validated on one machine" only (status matrix above).
+Goal: reproduce the results on a clean Ubuntu 24.04 (x86_64) machine. One such run exists (owner's machine, 2027-01-02, Python 3.12.3, passed); more runs on other machines are welcome, because they are what tests the regression tolerances (status matrix above).
 
-**Prerequisites.** Git, internet access to github.com and PyPI, sudo rights for the system packages, about 5 GB of free disk (models cache 1.8 GB, virtual environment 1.8 GB, results 0.9 GB) and 8 GB of RAM. Python 3.11 or newer with `venv`. The author ran everything on Python 3.13; the default `python3` of Ubuntu 24.04 is 3.12, which is **untested**, so please note your version.
+**Prerequisites.** Git, internet access to github.com and PyPI, sudo rights for the system packages, about 5 GB of free disk (models cache 1.8 GB, virtual environment 1.8 GB, results 0.9 GB) and 8 GB of RAM. Python 3.11 or newer with `venv`. The author ran everything on Python 3.13; the default `python3` of Ubuntu 24.04 is 3.12, and a run on 3.12.3 also passed. Please note your version.
 
 **Commands** (from a fresh clone of `main`):
 
@@ -62,7 +62,7 @@ The same three steps are available as `make -C methodology setup`, `make -C meth
 
 Program decision D-255 (2027-01-01) clarifies that robot-level CAD, assemblies, engineering calculations, FEA and modal simulation, design-review drawings and draft BOMs are permitted digital engineering **under registered, owner-cleared tasks** (see `planning/TASKS.md` note 6 and `planning/CHANGELOG.md` CL-041). It supersedes the earlier reading in this document, which described the D-003 hold and the D-249 lift. Procurement, manufacturing release, fabrication, prototype assembly and physical testing stay separately gated, and V2-M6 stays on HOLD. Some older wording in `docs/CAD_WORKFLOW.md` may still describe the hold.
 
-This study uses **third-party open models only, not Kritva robot geometry**. Its task, ROB-MECH-056 (PLANNING_ONLY, no program weight), and the owner's authorisation are recorded in PR #123, which is open. PR #123 has merged, so the task is registered on `main`; earlier commits of this study carry `Tasks: None` because the task did not exist yet. This study authorises no Kritva geometry, manufacturing, fabrication or physical testing.
+This study uses **third-party open models only, not Kritva robot geometry**. Its task, ROB-MECH-056 (PLANNING_ONLY, no program weight), and the owner's authorisation are recorded in PR #123, which has merged, so the task is registered on `main`; earlier commits of this study carry `Tasks: None` because the task did not exist yet. This study authorises no Kritva geometry, manufacturing, fabrication or physical testing.
 
 Earlier in this thread the implementation was run before a task existed, based on a relayed approval, and the owner's review correctly pointed out that the requester's instruction to move between phases did not waive task registration.
 
