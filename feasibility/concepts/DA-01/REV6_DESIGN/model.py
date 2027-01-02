@@ -58,8 +58,10 @@ def make_joint(asm, parts, center, radius=28, axis='Y', name='JOINT'):
     if axis=='X': u,v=Vector(0,1,0),Vector(0,0,1)
     elif axis=='Y': u,v=Vector(1,0,0),Vector(0,0,1)
     else: u,v=Vector(1,0,0),Vector(0,1,0)
+    # Visual pattern centred between the bore (0.25 R) and the flange edge (0.84 R), so no hole breaks an edge.
+    hole_offset=radius*(0.25+0.84)/2/2**0.5
     for idx,(su,sv) in enumerate([(1,1),(-1,1),(-1,-1),(1,-1)],1):
-        hole_ctr=face_center.add(u.multiply(su*radius*0.57)).add(v.multiply(sv*radius*0.57))
+        hole_ctr=face_center.add(u.multiply(su*hole_offset)).add(v.multiply(sv*hole_offset))
         hole=cylinder_axis(tuple(hole_ctr.toTuple()),radius*0.075,radius*0.18,axis)
         flange=flange.cut(hole)
     add(asm,parts,flange,name+'_OUTPUT_FLANGE','output flange envelope','Four-hole visual pattern only; bolt circle, thread, edge distance and fastener are TBD.')
@@ -75,11 +77,13 @@ def add_block(asm,parts, dims, center, name, kind='housing', note=''):
 def build_da01():
     asm=cq.Assembly(name='DA-01_Fixed_Tabletop_Dual_Arm')
     parts=[]
-    add_block(asm,parts,(300,250,12),(0,0,12/2),'DA01-001_BASE_PLATE','base plate','CONCEPT_TARGET plan envelope; thickness is assumed for visual layout only.')
-    add_block(asm,parts,(240,190,215),(0,0,12+215/2),'DA01-002_CENTRAL_ENCLOSURE','central enclosure','Concept electronics volume; internal board and thermal package not defined.')
-    add_block(asm,parts,(230,180,8),(0,0,12+215+4),'DA01-003_TOP_COVER','cover','Concept cover surface; fasteners and access not defined.')
+    # Front is +X and left is +Y (D-192; confirmed by the owner 2026-12-31).
+    # Base target: 300 mm wide (Y) x 250 mm deep (X). The enclosure and cover keep their 30 and 35 mm margins to it.
+    add_block(asm,parts,(250,300,12),(0,0,12/2),'DA01-001_BASE_PLATE','base plate','CONCEPT_TARGET plan envelope; thickness is assumed for visual layout only.')
+    add_block(asm,parts,(190,240,215),(0,0,12+215/2),'DA01-002_CENTRAL_ENCLOSURE','central enclosure','Concept electronics volume; internal board and thermal package not defined.')
+    add_block(asm,parts,(180,230,8),(0,0,12+215+4),'DA01-003_TOP_COVER','cover','Concept cover surface; fasteners and access not defined.')
     # Electronics reservation only, deliberately not a PCB mounting pattern.
-    add_block(asm,parts,(150,100,18),(0,0,12+65),'DA01-004_ELECTRONICS_RESERVATION','reservation only','Illustrative volume; not a board outline or mounting interface.')
+    add_block(asm,parts,(100,150,18),(0,0,12+65),'DA01-004_ELECTRONICS_RESERVATION','reservation only','Illustrative volume; not a board outline or mounting interface.')
     shoulder_z=292
     for side,sgn in [('L',1),('R',-1)]:
         y0=sgn*105
@@ -93,7 +97,7 @@ def build_da01():
         add_block(asm,parts,(45,30,28),(0,sgn*420,shoulder_z),f'DA01-{side}-TOOL_FLANGE','tool flange','Placeholder; gripper interface unresolved.')
         add_block(asm,parts,(65,40,42),(0,sgn*435,shoulder_z),f'DA01-{side}-OPTIONAL_GRIPPER','optional end-effector','Optional illustrative volume; reach datum at 350 mm from shoulder is the tool tip; gripper body not an approved part.')
     # Optional sensor mast.
-    add_block(asm,parts,(22,22,80),(0,0,340),'DA01-OPTIONAL-MAST','optional mast','Optional, artwork-level configuration.')
+    add_block(asm,parts,(22,22,145),(0,0,307.5),'DA01-OPTIONAL-MAST','optional mast','Optional, artwork-level configuration. Stands on the top cover; section and fixing TBD.')
     add_block(asm,parts,(70,48,20),(0,0,390),'DA01-OPTIONAL-CAMERA','optional camera','Placeholder sensor envelope; top at 400 mm; no model selected.')
     return asm,parts
 

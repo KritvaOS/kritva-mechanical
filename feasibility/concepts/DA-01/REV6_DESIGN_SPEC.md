@@ -16,13 +16,13 @@ All dimensions above remain concept targets unless explicitly accepted in the pr
 
 | Axis | Bounding dimension | Coordinate interpretation |
 |---|---:|---|
-| X | 300.0 mm | Forward / body length direction |
+| X | 250.0 mm | Forward / body length direction |
 | Y | 910.0 mm | Left / lateral direction |
 | Z | 400.0 mm | Up / height direction |
 
 **Measurement method:** exported STEP was re-imported with CadQuery; the bounding box of the resulting assembly union was read. This is a reproducible software measurement of this geometry only. It is not a conformance check and not a native source measurement from Amar's Rev3 file.
 
-**Envelope reconciliation:** Model axes follow X forward, Y left, Z up. Overall arm span is Y=910 mm, 210 mm larger than the 700 mm concept target. The target requires owner clarification: whether 700 mm is shoulder-to-shoulder, total reach, or full outboard envelope. Current model places shoulder centres at Y=±105 mm and tool datums at Y=±455 mm.
+**Envelope reconciliation:** Model axes follow X forward, Y left, Z up. The base is 300 mm wide (Y) and 250 mm deep (X). Overall arm span is Y=910 mm, 210 mm larger than the 700 mm concept target. The target requires owner clarification: whether 700 mm is shoulder-to-shoulder, total reach, or full outboard envelope. Current model places shoulder centres at Y=±105 mm and tool datums at Y=±455 mm. The arms are not attached: each upper arm is 42 mm from the top cover and no shoulder mount is modelled, so the assembly is three separate connected groups (REV6-N-03, open).
 
 ## 3. Parametric assembly contents
 
@@ -34,7 +34,9 @@ The full named component list and conceptual maturity are in `REV6_DESIGN/PART_R
 
 6 baseline revolute placeholders: shoulder yaw, elbow pitch, wrist pitch per arm. 2 optional gripper channels; not part of baseline.
 
-See `REV6_JOINT_FRAME_REGISTER.csv` for origin and axis vectors. All values are provisional visualization conventions. Zero pose, allowable range, sign, axis frame, hard stops, gear ratio, torque/speed, duty and thermal ratings require owner/source-controlled confirmation. The STEP is not kinematically constrained; it is a static assembly of solids.
+Frame and signs, decided by the owner on 2026-12-31: the front is +X and left is +Y. Joint axes point the same way on the left and right arms, so one positive command turns both arms' joints in the same direction and a mirrored pose needs opposite commands. The wrist motion, pitch or roll, is not decided: the register says pitch (X) and the model shows a roll axis (Y).
+
+See `REV6_JOINT_FRAME_REGISTER.csv` for origin and axis vectors. All other values are provisional visualization conventions. Zero pose, allowable range, hard stops, gear ratio, torque/speed, duty and thermal ratings require owner/source-controlled confirmation. The STEP is not kinematically constrained; it is a static assembly of solids.
 
 ## 4A. Parametric joint-cartridge detail
 

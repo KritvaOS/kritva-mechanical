@@ -354,7 +354,7 @@
       "geometry": "concept solid",
       "material": "TBD_OWNER",
       "manufacturing": "NOT_DEFINED",
-      "note": "Optional, artwork-level configuration."
+      "note": "Optional, artwork-level configuration. Stands on the top cover; section and fixing TBD."
     },
     {
       "part_id": "DA01-OPTIONAL-CAMERA",
@@ -366,7 +366,7 @@
     }
   ],
   "generated_step_envelope_mm": {
-    "X_forward": 300.0,
+    "X_forward": 250.0,
     "Y_left": 910.0,
     "Z_up": 400.0
   },

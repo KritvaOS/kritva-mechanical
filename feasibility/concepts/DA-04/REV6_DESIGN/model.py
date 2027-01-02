@@ -58,8 +58,10 @@ def make_joint(asm, parts, center, radius=28, axis='Y', name='JOINT'):
     if axis=='X': u,v=Vector(0,1,0),Vector(0,0,1)
     elif axis=='Y': u,v=Vector(1,0,0),Vector(0,0,1)
     else: u,v=Vector(1,0,0),Vector(0,1,0)
+    # Visual pattern centred between the bore (0.25 R) and the flange edge (0.84 R), so no hole breaks an edge.
+    hole_offset=radius*(0.25+0.84)/2/2**0.5
     for idx,(su,sv) in enumerate([(1,1),(-1,1),(-1,-1),(1,-1)],1):
-        hole_ctr=face_center.add(u.multiply(su*radius*0.57)).add(v.multiply(sv*radius*0.57))
+        hole_ctr=face_center.add(u.multiply(su*hole_offset)).add(v.multiply(sv*hole_offset))
         hole=cylinder_axis(tuple(hole_ctr.toTuple()),radius*0.075,radius*0.18,axis)
         flange=flange.cut(hole)
     add(asm,parts,flange,name+'_OUTPUT_FLANGE','output flange envelope','Four-hole visual pattern only; bolt circle, thread, edge distance and fastener are TBD.')
@@ -75,19 +77,24 @@ def add_block(asm,parts, dims, center, name, kind='housing', note=''):
 def build_da04():
     asm=cq.Assembly(name='DA-04_Humanoid_Mobile_Dual_Arm')
     parts=[]
+    # Front is +X and left is +Y (D-192; confirmed by the owner 2026-12-31).
+    # Base target: 500 mm wide (Y) x 600 mm long (X). Wheels, drive ends and bays keep their distance
+    # from the chassis ends and sides; plates and torso swap X and Y.
     # 4-wheel chassis; two drive groups (left and right) shown as external drive envelopes.
-    add_block(asm,parts,(500,600,120),(0,0,145),'DA04-001_MOBILE_CHASSIS','mobile chassis','CONCEPT_TARGET base plan 500 × 600 mm; height/placement assumed for visualization.')
-    add_block(asm,parts,(440,520,10),(0,0,210),'DA04-002_UPPER_DECK','chassis deck','Deck interface not dimensionally released.')
+    add_block(asm,parts,(600,500,120),(0,0,145),'DA04-001_MOBILE_CHASSIS','mobile chassis','CONCEPT_TARGET base plan 500 × 600 mm; height/placement assumed for visualization.')
+    add_block(asm,parts,(520,440,10),(0,0,210),'DA04-002_UPPER_DECK','chassis deck','Deck interface not dimensionally released.')
     for sx in [-1,1]:
         # Two wheels per side, shared left/right drive channels. Wheel axis along global Y.
         for fx in [-1,1]:
-            x=fx*215; y=sx*270; z=72
+            x=fx*265; y=sx*220; z=72
             wheel=cylinder_axis((x,y,z),72,42,'Y')
             add(asm,parts,wheel,f'DA04-WHEEL-{"L" if sx>0 else "R"}-{"F" if fx>0 else "R"}','wheel envelope','Diameter, width, tread, bearing and load rating are assumptions / TBD.')
             add_block(asm,parts,(90,68,75),(x,y-sx*30,z),f'DA04-DRIVE-END-{sx}-{fx}','drive end envelope','Four wheels grouped into two side drive channels; exact motor/gearbox data TBD.')
-        add_block(asm,parts,(250,100,85),(0,sx*205,150),f'DA04-{sx}-SIDE_DRIVE_BAY','drive bay','Two drive channels total; braking and feedback interfaces TBD.')
-    add_block(asm,parts,(400,250,650),(0,0,610),'DA04-003_TORSO','torso assembly','Concept torso width 400 mm; vertical placement is an assumed neutral arrangement.')
-    add_block(asm,parts,(330,205,18),(0,0,278),'DA04-004_TORSO_BASE_PLATE','torso base plate','Interface to mobile chassis is provisional.')
+        add_block(asm,parts,(250,100,85),(0,sx*155,150),f'DA04-{sx}-SIDE_DRIVE_BAY','drive bay','Two drive channels total; braking and feedback interfaces TBD.')
+    add_block(asm,parts,(250,400,650),(0,0,610),'DA04-003_TORSO','torso assembly','Concept torso width 400 mm; vertical placement is an assumed neutral arrangement.')
+    add_block(asm,parts,(205,330,18),(0,0,278),'DA04-004_TORSO_BASE_PLATE','torso base plate','Interface to mobile chassis is provisional.')
+    # Fills the gap between the deck (z=215) and the torso base plate (z=269) on the plate footprint.
+    add_block(asm,parts,(205,330,54),(0,0,242),'DA04-007_TORSO_SUPPORT','torso support envelope','Placeholder for the load path from torso to chassis; section, material, fasteners and strength TBD.')
     # fixed head / no pan.
     add_block(asm,parts,(180,160,70),(0,0,970),'DA04-005_NECK_FIXED','fixed neck','Head pan DOF excluded from current study baseline.')
     add_block(asm,parts,(180,160,180),(0,0,1090),'DA04-006_FIXED_HEAD','fixed head housing','Top at 1180 mm; sensor package optional / unresolved.')

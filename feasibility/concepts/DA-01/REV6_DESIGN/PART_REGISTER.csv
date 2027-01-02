@@ -41,5 +41,5 @@ DA01-R-J3_WRIST_OUTPUT_FLANGE,output flange envelope,concept solid,TBD_OWNER,NOT
 DA01-R-J3_WRIST_OUTPUT_SHAFT,output shaft envelope,concept solid,TBD_OWNER,NOT_DEFINED,"Scaled shaft placeholder; spline/key, fit, material and allowable torque TBD."
 DA01-R-TOOL_FLANGE,tool flange,concept solid,TBD_OWNER,NOT_DEFINED,Placeholder; gripper interface unresolved.
 DA01-R-OPTIONAL_GRIPPER,optional end-effector,concept solid,TBD_OWNER,NOT_DEFINED,Optional illustrative volume; reach datum at 350 mm from shoulder is the tool tip; gripper body not an approved part.
-DA01-OPTIONAL-MAST,optional mast,concept solid,TBD_OWNER,NOT_DEFINED,"Optional, artwork-level configuration."
+DA01-OPTIONAL-MAST,optional mast,concept solid,TBD_OWNER,NOT_DEFINED,"Optional, artwork-level configuration. Stands on the top cover; section and fixing TBD."
 DA01-OPTIONAL-CAMERA,optional camera,concept solid,TBD_OWNER,NOT_DEFINED,Placeholder sensor envelope; top at 400 mm; no model selected.

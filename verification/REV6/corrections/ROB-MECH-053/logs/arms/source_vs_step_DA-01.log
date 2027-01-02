@@ -1,0 +1,4 @@
+# cmd: source_vs_step.py <repo_root> DA-01   (script unchanged from verification/REV6/logs/scripts)
+DA-01 source parts 44 STEP parts 44 names equal True max rel volume diff 4.71e-14 max bbox diff mm 0.0000
+  outside tolerance (0.01% volume, 0.02 mm bbox): 0
+# exit: 0

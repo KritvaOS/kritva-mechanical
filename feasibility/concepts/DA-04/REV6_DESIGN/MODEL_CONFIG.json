@@ -125,6 +125,14 @@
       "note": "Interface to mobile chassis is provisional."
     },
     {
+      "part_id": "DA04-007_TORSO_SUPPORT",
+      "type": "torso support envelope",
+      "geometry": "concept solid",
+      "material": "TBD_OWNER",
+      "manufacturing": "NOT_DEFINED",
+      "note": "Placeholder for the load path from torso to chassis; section, material, fasteners and strength TBD."
+    },
+    {
       "part_id": "DA04-005_NECK_FIXED",
       "type": "fixed neck",
       "geometry": "concept solid",
@@ -534,7 +542,7 @@
     }
   ],
   "generated_step_envelope_mm": {
-    "X_forward": 574.0,
+    "X_forward": 674.0,
     "Y_left": 1320.0,
     "Z_up": 1200.0
   },
@@ -547,5 +555,5 @@
     "No collision/swept-volume or cable-sweep proof",
     "No structural FEA, fatigue, thermal, EMC or physical test evidence"
   ],
-  "part_count": 65
+  "part_count": 66
 }

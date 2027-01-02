@@ -1,0 +1,41 @@
+item,field,before,after
+DA04--1-SIDE_DRIVE_BAY,centre_mm,0 x -205 x 150,0 x -155 x 150
+DA04-001_MOBILE_CHASSIS,size_mm,500 x 600 x 120,600 x 500 x 120
+DA04-002_UPPER_DECK,size_mm,440 x 520 x 10,520 x 440 x 10
+DA04-003_TORSO,size_mm,400 x 250 x 650,250 x 400 x 650
+DA04-004_TORSO_BASE_PLATE,size_mm,330 x 205 x 18,205 x 330 x 18
+DA04-007_TORSO_SUPPORT,part,absent,present
+DA04-1-SIDE_DRIVE_BAY,centre_mm,0 x 205 x 150,0 x 155 x 150
+DA04-DRIVE-END--1--1,centre_mm,-215 x -240 x 72,-265 x -190 x 72
+DA04-DRIVE-END--1-1,centre_mm,215 x -240 x 72,265 x -190 x 72
+DA04-DRIVE-END-1--1,centre_mm,-215 x 240 x 72,-265 x 190 x 72
+DA04-DRIVE-END-1-1,centre_mm,215 x 240 x 72,265 x 190 x 72
+DA04-L-J1_SHOULDER_YAW_OUTPUT_FLANGE,hole_edge_ratio,1.0489,0.7381
+DA04-L-J2_SHOULDER_PITCH_OUTPUT_FLANGE,hole_edge_ratio,1.0489,0.7381
+DA04-L-J3_ELBOW_PITCH_OUTPUT_FLANGE,hole_edge_ratio,1.0489,0.7381
+DA04-L-J4_WRIST_PITCH_OUTPUT_FLANGE,hole_edge_ratio,1.0489,0.7381
+DA04-R-J1_SHOULDER_YAW_OUTPUT_FLANGE,hole_edge_ratio,1.0489,0.7381
+DA04-R-J2_SHOULDER_PITCH_OUTPUT_FLANGE,hole_edge_ratio,1.0489,0.7381
+DA04-R-J3_ELBOW_PITCH_OUTPUT_FLANGE,hole_edge_ratio,1.0489,0.7381
+DA04-R-J4_WRIST_PITCH_OUTPUT_FLANGE,hole_edge_ratio,1.0489,0.7381
+DA04-WHEEL-L-F,centre_mm,215 x 270 x 72,265 x 220 x 72
+DA04-WHEEL-L-R,centre_mm,-215 x 270 x 72,-265 x 220 x 72
+DA04-WHEEL-R-F,centre_mm,215 x -270 x 72,265 x -220 x 72
+DA04-WHEEL-R-R,centre_mm,-215 x -270 x 72,-265 x -220 x 72
+register BASE_LEFT_DRIVE,origin_x_mm,-215,0
+register BASE_LEFT_DRIVE,origin_y_mm,270,220
+register BASE_LEFT_DRIVE,assumption_note,One drive channel represents front/rear wheels on left side; wheel coupling and sign TBD.,One drive channel represents front/rear wheels on left side; origin is the midpoint of the two wheel centres; wheel coupling and sign TBD.
+register BASE_RIGHT_DRIVE,origin_x_mm,215,0
+register BASE_RIGHT_DRIVE,origin_y_mm,-270,-220
+register BASE_RIGHT_DRIVE,assumption_note,One drive channel represents front/rear wheels on right side; wheel coupling and sign TBD.,One drive channel represents front/rear wheels on right side; origin is the midpoint of the two wheel centres; wheel coupling and sign TBD.
+register L_ELBOW_PITCH,assumption_note,"Provisional mirrored arm axis; joint frame, range and motion direction require owner review.",Axis points the same way on both arms (owner decision 2026-12-31); joint zero and range require owner review.
+register L_SHOULDER_PITCH,assumption_note,"Provisional mirrored arm axis; joint frame, range and motion direction require owner review.",Axis points the same way on both arms (owner decision 2026-12-31); joint zero and range require owner review.
+register L_SHOULDER_YAW,assumption_note,"Provisional mirrored arm axis; joint frame, range and motion direction require owner review.",Axis points the same way on both arms (owner decision 2026-12-31); joint zero and range require owner review.
+register L_WRIST_PITCH,assumption_note,"Provisional mirrored arm axis; joint frame, range and motion direction require owner review.","Axis points the same way on both arms (owner decision 2026-12-31); wrist motion, pitch or roll, is not decided; joint zero and range require owner review."
+register R_ELBOW_PITCH,axis_x,-1,1
+register R_ELBOW_PITCH,assumption_note,"Provisional mirrored arm axis; joint frame, range and motion direction require owner review.",Axis points the same way on both arms (owner decision 2026-12-31); joint zero and range require owner review.
+register R_SHOULDER_PITCH,axis_x,-1,1
+register R_SHOULDER_PITCH,assumption_note,"Provisional mirrored arm axis; joint frame, range and motion direction require owner review.",Axis points the same way on both arms (owner decision 2026-12-31); joint zero and range require owner review.
+register R_SHOULDER_YAW,assumption_note,"Provisional mirrored arm axis; joint frame, range and motion direction require owner review.",Axis points the same way on both arms (owner decision 2026-12-31); joint zero and range require owner review.
+register R_WRIST_PITCH,axis_x,-1,1
+register R_WRIST_PITCH,assumption_note,"Provisional mirrored arm axis; joint frame, range and motion direction require owner review.","Axis points the same way on both arms (owner decision 2026-12-31); wrist motion, pitch or roll, is not decided; joint zero and range require owner review."
