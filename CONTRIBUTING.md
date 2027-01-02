@@ -1,6 +1,6 @@
 # Contributing to kritva-mechanical
 
-Thank you for helping. This repository is planning-first: the robot mechanical hold in `kritva-program` is still in force, so work here today is planning, documents and tooling, not CAD, procurement or fabrication.
+Thank you for helping. Under kritva-program D-249 and its clarification D-255, controlled robot-level digital mechanical engineering may proceed on registered, owner-cleared tasks, including CAD, calculations and simulation. Procurement, manufacturing release, fabrication, prototype assembly and physical testing remain separately gated.
 
 ## Before you start
 

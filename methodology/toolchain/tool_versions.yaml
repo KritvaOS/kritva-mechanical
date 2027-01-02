@@ -1,0 +1,16 @@
+# Tool versions the workflow was developed and validated with (2027-01-01).
+# setup.sh checks these. Change them only through the upgrade procedure (README section 6).
+reference_platform: "Ubuntu 24.04 (x86_64), Python 3.13"
+system_tools:
+  calculix_ccx: {version: "2.21", install: "apt-get install calculix-ccx (Ubuntu 24.04 package 2.21-1)", licence: "GPL-2.0-or-later"}
+  system_libs:  {install: "apt-get install libglu1-mesa libxrender1 libxcursor1 libxft2 libxinerama1 libfontconfig1", note: "needed by the gmsh Python wheel"}
+python_packages: "pinned in toolchain/requirements.txt"
+python_tools:
+  gmsh:     {version: "5.0.0",   licence: "GPL-2.0-or-later with linking exception"}
+  cadquery: {version: "2.8.0",   licence: "Apache-2.0", kernel: "OpenCASCADE via cadquery-ocp 7.9.3.1.1 (LGPL-2.1 with exception)"}
+  meshio:   {version: "5.3.5",   licence: "MIT"}
+  numpy:    {version: "2.5.5",   licence: "BSD-3-Clause"}
+not_yet_used:
+  freecad: "No candidate in the Ubuntu 24.04 apt index of the reference environment; not evaluated. See tool_evaluation.md."
+  paraview: "Available in apt (5.11.2); results are exported as .vtu for it but it was not run."
+  elmer_openfoam_chrono: "Not evaluated yet."

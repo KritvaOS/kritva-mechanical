@@ -16,6 +16,7 @@
 .PHONY: help check lint test-unit test-integration test-regression test docs-check acceptance test-tools
 .PHONY: preflight preflight-commits hooks-install preflight-hook-on preflight-hook-off
 .PHONY: git_sync q3-env-check q3-test
+.PHONY: matrix matrix-check matrix-owner-on
 
 help:
 > @echo "Standard gates (all NOT_IMPLEMENTED today, each fails):"
@@ -24,6 +25,7 @@ help:
 > @echo "Implemented helper:"
 > @echo "  make test-tools         unit tests for the vendored commit-format checker and these gates"
 > @echo "  make q3-env-check       verify the pre-provisioned Q3 Python environment"
+> @echo "  make matrix             owner only: regenerate the intern concept matrix (first: make matrix-owner-on)"
 > @echo "  make q3-test            activate .venv-qualification and run Q3 contract tests"
 > @echo "  make preflight          run before a push: commit-format check of this branch, then the unit tests"
 > @echo "  make hooks-install      git hooks for this clone: a bad commit message is rejected at commit time"
@@ -77,7 +79,7 @@ q3-test:
 # These are helpers, not standard gates. PREFLIGHT_BASE is the branch the commits are compared
 # with; run "git fetch origin" first.
 PREFLIGHT_BASE ?= origin/main
-PREFLIGHT_STEPS := preflight-commits test-tools
+PREFLIGHT_STEPS := preflight-commits matrix-check test-tools
 
 preflight:
 > @fail=""; \
@@ -91,7 +93,16 @@ preflight:
 >   echo "[preflight] Fix these, then run make preflight again. CI would reject this push."; \
 >   exit 1; \
 > fi; \
-> echo "[preflight] Passed: commit format, unit tests. Not run: secret-scan (CI), link check, check_readme.py, manual checks in AGENTS.md."
+> echo "[preflight] Passed: commit format, intern matrix, unit tests. Not run: secret-scan (CI), link check, check_readme.py, manual checks in AGENTS.md."
+
+matrix-owner-on:
+> git config kritva.matrixOwner true
+
+matrix:
+> python3 scripts/status/gen_intern_matrix.py --write
+
+matrix-check:
+> @python3 scripts/status/gen_intern_matrix.py --check
 
 preflight-commits:
 > @git rev-parse --verify --quiet "$(PREFLIGHT_BASE)^{commit}" >/dev/null || { echo "[preflight-commits] $(PREFLIGHT_BASE) not found. Run: git fetch origin"; exit 2; }
@@ -102,9 +113,10 @@ preflight-commits:
 > rm -f "$$ids"; exit $$rc
 
 hooks-install:
-> @chmod +x .githooks/commit-msg .githooks/pre-push
+> @chmod +x .githooks/commit-msg .githooks/pre-commit .githooks/pre-push
 > git config core.hooksPath .githooks
 > @echo "[hooks] core.hooksPath set to .githooks."
+> @echo "[hooks] pre-commit regenerates the intern matrix in an owner clone only."
 > @echo "[hooks] commit-msg rejects a commit message that breaks the commit format; pre-push runs make preflight."
 > @echo "[hooks] Skip once with --no-verify. Turn the pre-push check off with: make preflight-hook-off"
 

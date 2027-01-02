@@ -1,0 +1,10 @@
+# Model 1 (primary): SO-ARM101 upper arm link. ILLUSTRATIVE boundary conditions:
+# the fixed patch stands in for the shoulder joint and the 10 N patch load for a tip load.
+# Results are methodology evidence only, not design values.
+id: so101_upper_arm
+geometry: {source: model, model_id: so101_upper_arm, path: SO-ARM100/STEP/SO101/Upper_arm_SO101.step}
+material: {name: generic_PLA_placeholder, E_MPa: 3500, nu: 0.36, status: ILLUSTRATIVE_PLACEHOLDER_NOT_MEASURED}
+mesh: {h_list: [6.0, 4.0, 3.0]}
+bc:
+  fixed: {axis: x, side: min, depth: 3.0}
+  load: {axis: x, side: max, depth: 3.0, direction: [0, 1, 0], total_N: 10.0}
