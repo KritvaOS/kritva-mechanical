@@ -1,0 +1,32 @@
+# Third-party models used by the methodology study. Repository-level licence files were read from a
+# clone of each repository on 2027-01-01. Whether each licence covers every CAD file is UNRESOLVED (by a Claude session working for the requester;
+# not yet independently reviewed). None of these is Kritva robot geometry.
+repositories:
+  - id: so_arm100
+    name: "Standard Open SO-100 & SO-101 Arms"
+    url: https://github.com/TheRobotStudio/SO-ARM100.git
+    cache_dir: SO-ARM100
+    commit: 141aea7bcac2744d92998e30268c413202a56f96
+    licence: Apache-2.0
+    licence_evidence: "LICENSE at repository root is the Apache License 2.0 text; README and CITATION.cff ask for citation. The licence file does not distinguish hardware from software. Whether it covers the published STEP files is UNRESOLVED and needs the upstream authors or the owner; the files are used download-only for analysis."
+    attribution: "Rob Knight, Pepijn Kooijmans, Remi Cadene, Simon Alibert and contributors (TheRobotStudio / Hugging Face). Cite per CITATION.cff."
+    restrictions: "Vendor servo models in the same STEP folder (for example STS3215) may be third-party; they are NOT used here."
+    redistribution: "Download-only. Files are fetched at the pinned commit; none is committed."
+    files:
+      - {path: STEP/SO101/Upper_arm_SO101.step, role: "model 1, structural FEA", sha256: efa19a6dd2ccb459248500c76629cfa840630e7e15d9e146394d31da1525dd61}
+  - id: odri_actuator_hardware
+    name: "Open Dynamic Robot Initiative: open_robot_actuator_hardware"
+    url: https://github.com/open-dynamic-robot-initiative/open_robot_actuator_hardware.git
+    cache_dir: ODRI
+    commit: 66af1522b4fba0ec4a1d7790e66f5e4652208d30
+    licence: BSD-3-Clause
+    licence_evidence: "LICENSE at repository root (BSD 3-Clause, copyright line 2019, New York University and Max Planck Gesellschaft); README says 'Copyright (c) 2019-2021'. The years differ between the two files. No separate CAD licence found."
+    attribution: "Jonathan Fiene, Thomas Flayols, Felix Grimminger; New York University and Max Planck Gesellschaft. BSD-3 requires keeping the copyright notice and licence text with redistributed copies."
+    restrictions: "BSD-3 clause 3: do not use the names of the copyright holders to endorse derived products."
+    redistribution: "Download-only. Files are fetched at the pinned commit; none is committed."
+    files:
+      - {path: mechanics/foot_contact_switch_v1/step_files/lower_leg_structure_base.STEP, role: "model 2, structural FEA", sha256: 47a20c48fa1434f470af34d0187ee32686e892d595b03198785f6f2a9b14f11c}
+      - {path: mechanics/biped_6dof_v1/cad_files/STEP/biped_6dof_v1.STEP, role: "model 3, CAD-only assembly check", sha256: b5018637f72dce223c2b4dccebe5d01c362c455ec6c7bd1ff14ffcce854643fa}
+considered_and_not_used:
+  - {what: "SO-ARM100 'SO101 Assembly.step'", reason: "Contains vendor servo geometry of unclear terms and one invalid solid after OpenCASCADE import (see reports)."}
+  - {what: "ODRI actuator_module_v1 STEP parts", reason: "Parts are too small (under 1 cm3) to give a useful structural case."}

@@ -1,0 +1,14 @@
+{
+  "odri_biped_assembly.json": {
+    "volume_mm3": 674162.6857872665,
+    "n_solids": 355
+  },
+  "odri_lower_leg.json": {
+    "volume_mm3": 17365.864403620893,
+    "n_solids": 1
+  },
+  "so101_upper_arm.json": {
+    "volume_mm3": 117417.0736861034,
+    "n_solids": 1
+  }
+}

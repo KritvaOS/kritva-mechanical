@@ -1,0 +1,22 @@
+{
+  "case_id": "odri_lower_leg",
+  "tool_versions": {
+    "calculix": "2.21",
+    "gmsh": "5.0.0",
+    "meshio": "5.3.5",
+    "numpy": "2.5.5",
+    "python": "3.13.18",
+    "platform": "Linux-6.18.44-fc-v5796-x86_64-with-glibc2.39"
+  },
+  "finest": {
+    "h_mm": 2.5,
+    "n_nodes": 325328,
+    "n_elements": 188975,
+    "quality_minSICN_min": 0.045332505628549916,
+    "equilibrium_rel_err": 4.538679996279882e-07,
+    "load_patch_mean_disp_mm": 2.136858404535763,
+    "compliance_Nmm": 2.136858404535763,
+    "max_disp_mm": 2.1635118977571444,
+    "vm_p99_integration_pt_MPa": 2.0614560128920973
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "case_id": "beam_validation",
+  "tool_versions": {
+    "calculix": "2.21",
+    "gmsh": "5.0.0",
+    "meshio": "5.3.5",
+    "numpy": "2.5.5",
+    "python": "3.13.18",
+    "platform": "Linux-6.18.44-fc-v5796-x86_64-with-glibc2.39"
+  },
+  "finest": {
+    "h_mm": 1.5,
+    "n_nodes": 24086,
+    "n_elements": 14625,
+    "quality_minSICN_min": 0.3035088882577725,
+    "equilibrium_rel_err": 6.060000004026734e-08,
+    "load_patch_mean_disp_mm": 0.1905626758490566,
+    "compliance_Nmm": 19.056267584905658,
+    "max_disp_mm": 0.1911332410202424,
+    "vm_p99_integration_pt_MPa": 51.949613001058864
+  }
+}

@@ -3,7 +3,7 @@
 Status: preliminary, unvalidated design data. NOT FOR FABRICATION, POWER-UP OR CONNECTION.
 Date: 31 December 2026
 Prepared by: Claude, who also prepared the findings and made these corrections. This is not an independent check.
-Reference commit: `b5428f58c01bf71f08e3549790ac47fbe9d33349` (pull request 95), named by the owner as a reference for the corrections only. It is not merged, accepted or approved.
+Reference commit: `b5428f58c01bf71f08e3549790ac47fbe9d33349` (pull request 95), named by the owner as the reference for the corrections. It was merged on 2 January 2027 (merge commit `102ac2b`) as a preliminary, unvalidated baseline. Merging it accepts no design and closes no finding.
 
 All 20 findings assigned to ROB-MECH-053 were compared again with the files at the reference commit, and each one still holds. Contacts, overlaps and STEP dimensions were not measured again: they come from the 28 December logs, and the four STEP files still have the hashes recorded there. Severity and wording stay as in [DEFECT_REGISTER.md](../../DEFECT_REGISTER.md), and that file is not edited here.
 

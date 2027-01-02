@@ -1,0 +1,9 @@
+# Modal analysis of model 1, clamped at the shoulder end. ILLUSTRATIVE: the density is a
+# generic PLA placeholder (1.24e-9 t/mm3 = 1240 kg/m3), not a measured value.
+id: so101_upper_arm_modal
+geometry: {source: model, model_id: so101_upper_arm, path: SO-ARM100/STEP/SO101/Upper_arm_SO101.step}
+material: {name: generic_PLA_placeholder, E_MPa: 3500, nu: 0.36, density_t_mm3: 1.24e-9, status: ILLUSTRATIVE_PLACEHOLDER_NOT_MEASURED}
+mesh: {h_list: [6.0, 4.0]}
+bc:
+  fixed: {axis: x, side: min, depth: 3.0}
+modal: {n_modes: 6}

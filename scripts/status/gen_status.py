@@ -41,7 +41,7 @@ SCHEMA_PATH = HERE / "status.schema.json"
 TASKS_PATH = "planning/TASKS.md"
 STATUS_PATH = "status/status.json"
 
-# PROPOSED until the owner registers them in kritva-program (planning/REGISTRATION_PROPOSAL.md).
+# Registered in kritva-program by D-249; status-source registration is tracked separately by ROB-MECH-006.
 WORKSTREAM_ID = "ROB_MECH"
 REPO = "KritvaOS/kritva-mechanical"
 
