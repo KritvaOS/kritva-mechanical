@@ -19,7 +19,7 @@
 | Status Reporting | Report published and source registered in kritva-program (D-249, D-256; see section 10); informational only, no credit. Intern work: [intern status](feasibility/interns/STATUS.md) and [concept matrix](feasibility/interns/MATRIX.md), not reviewed or accepted |
 | License | [LICENSE](LICENSE) (Apache License 2.0) |
 
-**Current state in one line:** this repository contains planning documents only. No CAD, drawing, BOM, calculation, fixture, firmware or physical hardware exists here, and nothing in it authorises procurement, fabrication, assembly or physical testing.
+**Current state in one line:** this repository contains planning documents and, under [methodology/](methodology/README.md), a scripted open-source mechanical workflow (CAD inspection, meshing, static and modal FEA, regression checks) run on third-party models only (task ROB-MECH-056). No Kritva robot CAD, drawing, BOM, calculation, fixture, firmware or physical hardware exists here, and nothing in it authorises procurement, fabrication, assembly or physical testing.
 
 ## 1. Purpose and Scope
 
@@ -82,6 +82,7 @@ Not yet defined. No robot-level architecture document exists. The first architec
 | [planning/GIT_COMMIT_STEP.md](planning/GIT_COMMIT_STEP.md) | AUTHORITATIVE for branch and commit sequence once adopted; status: PROPOSED | The branch, commit and pull request sequence |
 | [planning/CHANGELOG.md](planning/CHANGELOG.md) | EVIDENCE, append only; status: PROPOSED | How the plan itself has changed and why |
 | [reviews/2026-10-28-external-review-chatgpt.md](reviews/2026-10-28-external-review-chatgpt.md) | EVIDENCE of an advisory external review; status: DRAFT, dispositions pending | What the external reviewer found and how each finding maps to the plan |
+| [methodology/README.md](methodology/README.md) | EVIDENCE and working method for task ROB-MECH-056 (PLANNING_ONLY); status: implemented, self-validated, one independent run on the owner machine, not accepted | How the open-source mechanical workflow is set up, run and validated, and what it does not show (third-party models only, placeholder loads) |
 | [feasibility/README.md](feasibility/README.md) | EVIDENCE of a proposed paper-only comparative feasibility study (6 dual-arm and 6 legged concepts, tasks ROB-MECH-043 to 052); status: PROPOSED, nothing assessed yet; concept artwork indexed in [docs/images/ARTWORK_INDEX.md](docs/images/ARTWORK_INDEX.md) | What the study covers, who owns which concept, and its checkpoints |
 | [Program acceptance standard](https://github.com/KritvaOS/kritva-program/blob/main/v2/planning/ACCEPTANCE_STANDARD.md) | PROPOSED standard in kritva-program (current link; the program record controls) | Task definition of done, test gates, commit format, tags, required files |
 | [Program agent instructions](https://github.com/KritvaOS/kritva-program/blob/main/AGENTS.md) | AUTHORITATIVE for kritva-program agents (current link) | What agents must not change without an owner decision |
@@ -103,6 +104,7 @@ The files named in the first four rows exist today (the planning and verificatio
 | [.github/PULL_REQUEST_TEMPLATE.md](.github/PULL_REQUEST_TEMPLATE.md) | Pull request checklist | INPUT; IMPLEMENTED as a draft (PROPOSED) | Yes |
 | [planning/](planning/) | Milestones, task register, acceptance criteria, review checklist, commit procedure, changelog. Layout follows the ChatGPT planning session; the program standard places `ACCEPTANCE_CRITERIA.md` at the repository root, a deviation the owner chose on 2026-10-28 and recorded in the changelog | MIXED; IMPLEMENTED as drafts (PROPOSED) | Yes |
 | [verification/](verification/) | Sanity plan and regression plan (plans only; no check is implemented). Later test procedures | MIXED; plans IMPLEMENTED as drafts (PROPOSED), checks NOT YET IMPLEMENTED | Yes |
+| [methodology/](methodology/README.md) | Open-source mechanical workflow on third-party models: pinned toolchain, model manifest, setup, fetch, run and validate scripts, structural and modal cases, regression baselines, interim report (task ROB-MECH-056, PLANNING_ONLY). Not Kritva geometry. Its own `cad/` and `results/` subfolders are unrelated to the robot `cad/` and `results/` rows below | MIXED; IMPLEMENTED, not accepted; generated outputs and downloaded models are git-ignored | Yes |
 | [reviews/](reviews/) | Recorded external and independent reviews with finding dispositions | EVIDENCE; IMPLEMENTED (one advisory review recorded) | Append only |
 | [feasibility/](feasibility/) | Paper-only feasibility study: study plan, intern assignments, design guidelines, evaluation criteria, registers, templates, 12 concept READMEs (artwork-based, v0.3.0) and checkpoint review records. No CAD, BOM, quote or procurement | MIXED; IMPLEMENTED as drafts (PROPOSED), assessments NOT YET STARTED | Yes (interns edit only their concept folders) |
 | `requirements/` | Robot-level mechanical requirements and load cases | AUTHORITATIVE once approved; NOT YET IMPLEMENTED | Yes |
@@ -134,6 +136,7 @@ No toolchain beyond Git and Python 3 is defined. The only commands are the Makef
 |---|---|---|---|
 | Git | Version control | Not yet defined | `git --version` |
 | CAD system | Robot-level modelling | Not yet defined (to be chosen under ROB-M1) | Not yet defined |
+| Methodology toolchain (third-party-model study only, not the robot CAD choice) | CadQuery, Gmsh, CalculiX, meshio | Pinned in [methodology/toolchain/tool_versions.yaml](methodology/toolchain/tool_versions.yaml) | `bash methodology/workflows/setup.sh` |
 
 | Command | Effect | Needs | Preview |
 |---|---|---|---|
@@ -141,6 +144,9 @@ No toolchain beyond Git and Python 3 is defined. The only commands are the Makef
 | `python3 scripts/status/gen_status.py` | prints the status report for `HEAD` (read only) | Git, Python 3 | Not needed |
 | `python3 scripts/status/gen_status.py --write` | writes `status/status.json` from `HEAD` (changes the working tree) | Git, Python 3 | Run without `--write` first |
 | `python3 scripts/status/gen_status.py --check` | verifies `status/status.json`: schema, source commit, regeneration, staleness (read only) | Git, Python 3, full history | Not needed |
+| `bash methodology/workflows/setup.sh` | creates `methodology/.venv` and checks the pinned tool versions (needs the apt packages listed in the [methodology README](methodology/README.md#local-test-and-validation-for-reviewers)) | Python 3.11+, network for pip | Not needed |
+| `bash methodology/workflows/run_all.sh` | fetches the pinned third-party models and runs the CAD, static and modal cases (about 10 minutes; writes git-ignored `methodology/results/`) | Network, about 5 GB disk | Not needed |
+| `bash methodology/workflows/validate.sh` | checks the results against closed-form answers and the committed baselines (exit 0 only if all pass) | A finished `run_all.sh` | Not needed |
 | `make help` | prints the targets (read only) | make | Not needed |
 | `make check` | standard gate: NOT_IMPLEMENTED, fails | make | Not needed |
 | `make lint` | standard gate: NOT_IMPLEMENTED, fails | make | Not needed |
@@ -201,6 +207,7 @@ This repository sends facts only. It never claims program approval or credit, ne
 | Check | Command | Effect | Runs in CI? | Expected |
 |---|---|---|---|---|
 | README structure | `python3 ../kritva-program/scripts/docs/check_readme.py README.md` | check | no | PASS means structure only; not accuracy |
+| Methodology workflow validation | `bash methodology/workflows/validate.sh` | check (read only) | no | `VALIDATION PASSED` for the third-party-model study only; not a standard gate and not evidence about any Kritva design |
 | Sanity checks | Not yet defined | n/a | no | NOT YET IMPLEMENTED |
 | Regression checks | Not yet defined | n/a | no | NOT YET IMPLEMENTED |
 

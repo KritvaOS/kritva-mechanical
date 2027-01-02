@@ -15,10 +15,10 @@ These statuses are kept separate on purpose.
 
 | Status | State | Evidence or gap |
 |---|---|---|
-| Implemented | Yes | Scripts, cases, baselines and an interim report are in this PR (`workflows/`, `simulation/`, `regression/`, `reports/`). |
+| Implemented | Yes | Scripts, cases, baselines and an interim report are merged (`workflows/`, `simulation/`, `regression/`, `reports/`, PR #108). A merge records a change; it does not accept the task. |
 | Validated (own checks, one machine) | Yes | `validate.sh` passes 51 checks; a second run on the same machine matched the baseline; beam results match closed-form answers. This shows the pipeline works, not that the part models are accurate. |
 | Independently reproduced | Partly | On 2027-01-02 another Claude agent ran it on the owner's machine (Ubuntu 24.04, Python 3.12.3, fresh clone of `e6baf27`): `validate.sh` passed with 51 checks and a negative check failed as intended (PR comment). Whether this satisfies AC-056-04 ("a person other than the author") is the owner's decision. Identical results show repeatability only, since the same pinned wheels were installed. No tool-version upgrade comparison (AC-056-05) has been done. |
-| Owner-authorised | Recorded, not merged | Task ROB-MECH-056 and the owner authorisation (D-255 activity limits) are recorded in PR #123, which is still open. Until it merges, `planning/TASKS.md` on `main` has no task 056. Commits here still say `Tasks: None` for that reason and will carry `Tasks: ROB-MECH-056` afterwards. |
+| Owner-authorised | Yes, within limits | Task ROB-MECH-056 (PLANNING_ONLY) is registered in `planning/TASKS.md` (PR #123, merged 2027-01-02) with the owner's authorisation recorded in section 4.7 there, for third-party models only. Commits for this study now carry `Tasks: ROB-MECH-056`. |
 | Accepted | No | Nothing here is reviewed or accepted. |
 
 Coverage of the three models: two have a full CAD-to-mesh-to-solve path (SO-ARM101 upper arm with static and modal analysis, ODRI lower leg with static analysis). The ODRI biped assembly is a **CAD-only diversity check** (import, inspection, STEP round trip). It is not a validation of the full workflow.
@@ -33,11 +33,10 @@ Goal: reproduce the results on a clean Ubuntu 24.04 (x86_64) machine. Until some
 
 **Prerequisites.** Git, internet access to github.com and PyPI, sudo rights for the system packages, about 5 GB of free disk (models cache 1.8 GB, virtual environment 1.8 GB, results 0.9 GB) and 8 GB of RAM. Python 3.11 or newer with `venv`. The author ran everything on Python 3.13; the default `python3` of Ubuntu 24.04 is 3.12, which is **untested**, so please note your version.
 
-**Commands** (from a fresh clone, on this PR's branch):
+**Commands** (from a fresh clone of `main`):
 
 ```bash
 git clone https://github.com/KritvaOS/kritva-mechanical.git && cd kritva-mechanical
-git checkout claude/project-thread-ysjd6n
 sudo apt-get update
 sudo apt-get install -y python3-venv calculix-ccx libglu1-mesa libxrender1 libxcursor1 libxft2 libxinerama1 libfontconfig1
 bash methodology/workflows/setup.sh          # venv + pinned packages + version check, about 15 s to 2 min
@@ -63,7 +62,7 @@ Run `setup.sh` without sudo, so the virtual environment belongs to you. Run `val
 
 Program decision D-255 (2027-01-01) clarifies that robot-level CAD, assemblies, engineering calculations, FEA and modal simulation, design-review drawings and draft BOMs are permitted digital engineering **under registered, owner-cleared tasks** (see `planning/TASKS.md` note 6 and `planning/CHANGELOG.md` CL-041). It supersedes the earlier reading in this document, which described the D-003 hold and the D-249 lift. Procurement, manufacturing release, fabrication, prototype assembly and physical testing stay separately gated, and V2-M6 stays on HOLD. Some older wording in `docs/CAD_WORKFLOW.md` may still describe the hold.
 
-This study uses **third-party open models only, not Kritva robot geometry**. Its task, ROB-MECH-056 (PLANNING_ONLY, no program weight), and the owner's authorisation are recorded in PR #123, which is open. Until #123 merges, treat the work in this PR as not yet authorised on `main`. The commits use `Tasks: None (docs: ...)` for that reason. This study authorises no Kritva geometry, manufacturing, fabrication or physical testing.
+This study uses **third-party open models only, not Kritva robot geometry**. Its task, ROB-MECH-056 (PLANNING_ONLY, no program weight), and the owner's authorisation are recorded in PR #123, which is open. PR #123 has merged, so the task is registered on `main`; earlier commits of this study carry `Tasks: None` because the task did not exist yet. This study authorises no Kritva geometry, manufacturing, fabrication or physical testing.
 
 Earlier in this thread the implementation was run before a task existed, based on a relayed approval, and the owner's review correctly pointed out that the requester's instruction to move between phases did not waive task registration.
 
@@ -221,8 +220,8 @@ These numbers are placeholders. They are set after running the baseline at least
 
 ## 8. Open questions for the owner
 
-1. **Hold and authorisation.** Superseded by D-255 and the task 056 record in PR #123 (open). Remaining: update `docs/CAD_WORKFLOW.md` wording if the owner wants it. Earlier status: approval of a third-party model study was relayed by Intern1 on 2027-01-01, not seen directly. Still open: where the owner records it (decision reference or changelog entry), and which wording in `docs/CAD_WORKFLOW.md` should change so that it no longer says all FEA and CAD work is on hold.
-2. **Task and milestone.** Answered in PR #123: ROB-MECH-056, ROB-M0, PLANNING_ONLY. Open until it merges.
+1. **Hold and authorisation.** Superseded by D-255 and the task 056 record (PR #123, merged). Remaining: update `docs/CAD_WORKFLOW.md` wording if the owner wants it. Earlier status: approval of a third-party model study was relayed by Intern1 on 2027-01-01, not seen directly. Still open: where the owner records it (decision reference or changelog entry), and which wording in `docs/CAD_WORKFLOW.md` should change so that it no longer says all FEA and CAD work is on hold.
+2. **Task and milestone.** Answered: ROB-MECH-056, ROB-M0, PLANNING_ONLY (PR #123, merged).
 3. **Model set.** Can the contributor running this workflow screen and, if licensing and file-format checks pass, validate the workflow on at least two and preferably three distinct third-party mechanical models (for example a link/bracket, a joint/actuator subassembly and a small arm/limb assembly)? If three are not feasible, what prevents it, and what two-model coverage is achievable?
 4. **Model choice.** Is the SO-ARM100 family acceptable as one candidate, or does Kritva prefer an actuator or leg model closer to its platform?
 5. **Model fallback.** If no suitable model has a clear licence on its CAD files, is a download-only approach acceptable?
@@ -248,8 +247,8 @@ Each phase ends with a review. The next starts only after approval.
 
 Implementation status against these phases: phase 0 done except owner answers to section 8; phase 1 done (no container); phase 2 done for two models (the third is CAD-only); phase 3 modal done on the arm and the beam, thermal and kinematics not done; phase 4 baselines done, but no cross-machine tolerance derivation and no tool-upgrade rehearsal (AC-056-05 open); phase 5 report is interim and the independent reproduction is partial (see the status matrix).
 
-Status: phases 0 to 4 have a first implementation (see the status matrix and the report); phase 5 is partly done. Authorisation is recorded in PR #123 (open). The two-model minimum and three-model preference are proposed validation targets, not permission to begin work or to bypass any licence, task-registration or mechanical-hold requirement.
+Status: phases 0 to 4 have a first implementation (see the status matrix and the report); phase 5 is partly done. Authorisation is recorded (task 056, PR #123, merged). The two-model minimum and three-model preference are proposed validation targets, not permission to begin work or to bypass any licence, task-registration or mechanical-hold requirement.
 
-## 10. What this PR does not do
+## 10. What this study does not do
 
-It does not change any planning, governance or kritva-program record (task registration is PR #123), adds no Kritva robot geometry, and authorises no manufacturing, fabrication or physical testing. Sections 2 and 3 started as a desk assessment and now carry the outcome notes above.
+It adds no Kritva robot geometry, and authorises no manufacturing, fabrication or physical testing. Sections 2 and 3 started as a desk assessment and now carry the outcome notes above.
