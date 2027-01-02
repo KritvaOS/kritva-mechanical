@@ -75,6 +75,13 @@ Points for the reviewer:
 - The DA-04 wheels reach 37 mm beyond each end of the 600 mm base, as they did before the turn. The submitted configuration quotes 610 mm for that direction in the Rev3 view, so the wheel positions are worth checking when the drive is defined.
 - For DA-01 the same record quotes 250 mm, which matches the turned base.
 - With one axis direction for both arms, a right wrist that rolls would have its output shaft on the opposite side from its positive axis. Issue 97 asks for mirrored right wrists. Both points belong to decision 3.
+## Geometric connectivity is not a mechanical mount
+
+`connectivity.py` counts solids whose surfaces touch or overlap within 0.01 mm. It checks geometric contact only. It does not check mating faces, fasteners, a defined mounting interface or a load path.
+
+In QR-02 and QR-04 each leg joins the body only because solids overlap: the thighs start inside the solid body (REV6-I-04), the hip motor cases overlap each other (REV6-Q-03), and no hip carrier is modelled (REV6-Q-04). No leg-to-body mounting interface or load path is modelled, so "one connected group" must not be read as a validated attachment. REV6-Q-03, REV6-Q-04 and REV6-I-04 stay open, and this change moves no leg or body geometry to close them.
+
+The corrected orientation (+X front, +Y left), the joint register corrections and the corrected flange-hole pattern are kept as they are.
 
 ## Dispositions
 
@@ -83,7 +90,7 @@ A finding becomes Fixed only when its correction is merged with evidence. Critic
 | Finding | Severity | Disposition | What is left |
 |---|---|---|---|
 | REV6-N-06 | Low | Corrected | Merge |
-| REV6-Q-04 | Medium | Partly corrected: the joint register is one connected chain | A hip carrier in the CAD and part register, after decision 5 |
+| REV6-Q-04 | Medium | Open. Only the register parent names are corrected here, so the joint register is one connected chain; no hip carrier exists in the CAD or the part register | A hip carrier in the CAD and part register, after decision 5 |
 | REV6-Q-06 | Low | Corrected | Merge |
 | REV6-Q-05 | Low | Corrected on all four assemblies | Merge. The real actuator interface replaces the pattern later |
 | REV6-V-02 | Low | Done: all four unchanged models rebuild to the submitted geometry | Merge of the evidence |
@@ -97,8 +104,8 @@ A finding becomes Fixed only when its correction is merged with evidence. Critic
 | REV6-N-04 | High | Open, waits for decision 4 | Link lengths, joint order and part names |
 | REV6-N-05 | Medium | Open, waits for decision 4 | Shoulder spacing |
 | REV6-N-03 | High | Partly corrected: DA-04 torso support and DA-01 mast | Shoulder mounts on both, after decisions 4 and 8. The DA-01 arms are still 42 mm clear of the cover. The DA-04 shoulders now touch the torso only by overlapping it |
-| REV6-I-04 | High | Open, waits for decision 5 | Hip datums, openings and mounts |
-| REV6-Q-03 | Medium | Open, waits for decision 5 | Hip joint spacing. Final check needs REV6-I-06 |
+| REV6-I-04 | High | Open, waits for decision 5 | Hip datums, hip openings and leg-to-body mounts. The thighs still start inside the body |
+| REV6-Q-03 | Medium | Open, waits for decision 5 | Hip joint spacing: the hip motor cases still overlap. Final check needs REV6-I-06 |
 | REV6-I-05 | Medium | Open, waits for decision 6 | Limits also need the actuator and clearance data |
 | REV6-I-06 | High | Blocked by input | Actuators, gearboxes, materials and load cases |
 | REV6-V-04 | Medium | Blocked by input | Motion, strength and thermal checks, after REV6-I-04 to REV6-I-06 |
@@ -121,7 +128,7 @@ Tools are listed in [TOOLCHAIN.txt](TOOLCHAIN.txt). The scripts in [scripts](scr
 |---|---|---|
 | Register checks (`check_registers.py`), first version | 8 of 11 fail at the reference commit, all 11 pass after pull request 104 | [before](logs/01_check_registers_before.log), [after](logs/02_check_registers_after.log), [signs then](logs/03_registers_vs_step_after.log) |
 | Baseline rebuild (REV6-V-02), before any model changed | All 262 parts of the four assemblies have the same geometry as the submitted STEP: no difference in bounding box, centre or volume, and none above rounding error when the shapes are subtracted | [rebuild](logs/rebuild) |
-| QR-02 and QR-04, corrected | All solids valid. Source and STEP agree. 24 of 24 joints agree in axis and sign, and every label matches its position. One connected group each. 0 of 96 holes break a flange edge. FreeCAD re-import gives the same counts and sizes | [quadrupeds](logs/quadrupeds) |
+| QR-02 and QR-04, corrected | All solids valid. Source and STEP agree. 24 of 24 joints agree in axis and sign, and every label matches its position. One connected group each, from overlapping solids only: not a mount or load path (see above). 0 of 96 holes break a flange edge. FreeCAD re-import gives the same counts and sizes | [quadrupeds](logs/quadrupeds) |
 | DA-01 and DA-04, corrected | All solids valid. Source and STEP agree. 10 of 14 arm joints agree in axis and sign, none has an opposite sign, and the 4 wrists still differ in axis. DA-04 is one connected group, and DA-01 is three because its arms have no mounts. 0 of 56 holes break a flange edge. FreeCAD re-import gives the same counts and sizes | [arms](logs/arms) |
 | Register checks, extended with leg positions and left and right axes | 12 of 17 fail at the reference commit, all 17 pass now | [now](logs/arms/check_registers.log) |
 
