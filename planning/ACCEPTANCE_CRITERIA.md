@@ -5,13 +5,13 @@
 | Document ID | KOS-MECH-AC |
 | Repository | `KritvaOS/kritva-mechanical` |
 | Document Type | Specification |
-| Status | PROPOSED (criteria version 0.1.3; version 0.1.0 was accepted as a working planning baseline on 2026-10-28, the 0.1.1 additions for tasks 043 to 052 and the 0.1.2 additions for tasks 053 and 054 and the 0.1.3 addition for task 055 are PROPOSED and not yet accepted; not an approved program acceptance record) |
+| Status | PROPOSED (criteria version 0.1.3; version 0.1.0 was accepted as a working planning baseline on 2026-10-28, the 0.1.1 additions for tasks 043 to 052 and the 0.1.2 additions for tasks 053 and 054 and the 0.1.3 addition for task 055 and the 0.1.4 additions for task 056 are PROPOSED and not yet accepted; not an approved program acceptance record) |
 | Owner | Dinesh (program owner) |
 | Reviewer / Approver | Dinesh; independent mechanical reviewer not yet identified (program decision PD-007 pending) |
-| Version | 0.1.3 |
-| Last Updated | 2026-12-29 |
+| Version | 0.1.4 |
+| Last Updated | 2027-01-02 |
 | Authority | AUTHORITATIVE for this repository's acceptance criteria (role, not approval). Criteria never grant program credit. |
-| Related Tasks / Milestones | ROB-MECH-001 to ROB-MECH-055; ROB-M0 to ROB-M5 |
+| Related Tasks / Milestones | ROB-MECH-001 to ROB-MECH-056; ROB-M0 to ROB-M5 |
 | Related Documents | [TASKS.md](TASKS.md), [MILESTONE.md](MILESTONE.md), [SANITY_PLAN.md](../verification/SANITY_PLAN.md), [REGRESSION_PLAN.md](../verification/REGRESSION_PLAN.md), [REVIEW_CHECKLIST.md](REVIEW_CHECKLIST.md); kritva-program [acceptance standard](https://github.com/KritvaOS/kritva-program/blob/main/v2/planning/ACCEPTANCE_STANDARD.md) and [criteria template](https://github.com/KritvaOS/kritva-program/blob/main/v2/planning/templates/ACCEPTANCE_CRITERIA.template.md) |
 
 ## Purpose
@@ -288,6 +288,18 @@ These criteria cover tasks 053 and 054. They use evidence types S, C and R, and 
 | AC-055-02 | The records name the author and the source commits, and state what authorization covered the work and when | R | NOT_RUN |
 | AC-055-03 | The package is labelled preliminary and unvalidated, the board carries NOT FOR FABRICATION, POWER-UP OR CONNECTION in its records, and open Critical findings are listed as open | S, R | NOT_RUN |
 | AC-055-04 | No study score or ranking gives credit for the CAD or the board | R | NOT_RUN |
+
+### 3.11 Open-source mechanical workflow methodology (PLANNING_ONLY, PROPOSED in version 0.1.4)
+
+| ID | Criterion (testable) | Verified by | Result |
+|---|---|---|---|
+| AC-056-01 | At least two third-party models are fetched at pinned commits with SHA-256 checks, each with recorded attribution and licence evidence; whether each licence covers the CAD files is either established or listed as open; no model file is committed | S, R | NOT_RUN |
+| AC-056-02 | `setup.sh`, `fetch_models.sh`, `run_all.sh` and `validate.sh` run from the documented instructions with pinned tool versions, and `validate.sh` exits non-zero when a result is deliberately altered | S | NOT_RUN |
+| AC-056-03 | At least one structural case passes force equilibrium, a mesh-convergence check and a closed-form comparison; at least two models complete CAD to mesh to solve, or the shortfall is documented | Sim, C | NOT_RUN |
+| AC-056-04 | A person other than the author runs the workflow on a clean machine from the documented instructions and `validate.sh` passes without editing baselines or tolerances; OS, Python version, tool versions and the `validate.sh` output are recorded on the pull request | S | NOT_RUN |
+| AC-056-05 | At least one controlled tool-version change is run and compared against the baseline, and the result is recorded | S | NOT_RUN |
+| AC-056-06 | Placeholder materials and loads are labelled; component results are stated as not design evidence; the implemented, validated, reproduced, authorised and accepted statuses are reported separately; no Kritva robot geometry is used | R | NOT_RUN |
+| AC-056-07 | The methodology README, the report and the pull request description agree with each other and with D-255 | R | NOT_RUN |
 
 ## 4. Milestone acceptance criteria
 

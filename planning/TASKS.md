@@ -8,10 +8,10 @@
 | Status | PROPOSED, PLANNING_ONLY (the `ROB-MECH` prefix and workstream `ROB_MECH` are registered in kritva-program by D-249, 2026-12-29; no task is baselined, weighted or credited) |
 | Owner | Dinesh (program owner) |
 | Reviewer / Approver | Dinesh; independent mechanical reviewer not yet identified (program decision PD-007 pending) |
-| Version | 0.1.7 |
-| Last Updated | 2027-01-01 |
+| Version | 0.1.8 |
+| Last Updated | 2027-01-02 |
 | Authority | AUTHORITATIVE for this repository's local task records (role, not approval). INPUT to `status/status.json` once that exists. Not the program baseline. |
-| Related Tasks / Milestones | ROB-MECH-001 to ROB-MECH-055; ROB-M0 to ROB-M5; alignment batch B3 |
+| Related Tasks / Milestones | ROB-MECH-001 to ROB-MECH-056; ROB-M0 to ROB-M5; alignment batch B3 |
 | Related Documents | [MILESTONE.md](MILESTONE.md), [README.md](../README.md); kritva-program [acceptance standard](https://github.com/KritvaOS/kritva-program/blob/main/v2/planning/ACCEPTANCE_STANDARD.md) |
 
 ## Purpose
@@ -152,6 +152,16 @@ Task 055 records the original package those two correct. It was registered after
 | ROB-MECH-053 | Correct the Rev6 mechanical assemblies (DA-01, DA-04, QR-02, QR-04) | 001 | AmDeep | IN_PROGRESS | NOT_REVIEWED | NOT_RUN | NOT_COMMITTED | PLANNING_ONLY. ROB-M0. Started 2026-12-31 (section 4.6). Issues #97 and #98, the mechanical inputs in #100, and REV6-V-02 and V-04 in #96. Digital work only (D-244, D-249). |
 | ROB-MECH-054 | Correct the Rev6 KMECH-CIB-16 signal board design | 001 | AmDeep | IN_PROGRESS | NOT_REVIEWED | NOT_RUN | NOT_COMMITTED | PLANNING_ONLY. ROB-M0. Started 2026-12-31 (section 4.6). Issue #99, REV6-I-02 in #100, REV6-V-01 in #96, and the CIB-16 load-schedule edit in #98. Digital work only (D-244, D-249). NOT FOR FABRICATION, POWER-UP OR CONNECTION. |
 | ROB-MECH-055 | Record the preliminary Rev6 package (DA-01, DA-04, QR-02, QR-04 and KMECH-CIB-16) as study evidence | 043 | AmDeep | IN_PROGRESS | NOT_REVIEWED | NOT_RUN | COMMITTED | PLANNING_ONLY. ROB-M0. Author AmDeep (pull request #93, `49410b3`); repository layout and validation records in pull request #95 (`b5428f58c01bf71f08e3549790ac47fbe9d33349`), not yet merged. Unvalidated. NOT FOR FABRICATION, POWER-UP OR CONNECTION. |
+
+### 3.10 Open-source mechanical workflow methodology (PLANNING_ONLY; added 2027-01-02)
+
+Task 056 establishes a reproducible, scripted open-source mechanical workflow (CAD inspection, meshing, static and modal FEA, regression checks) and validates it on third-party open models only. It uses no Kritva robot geometry. Workstream `ROB_MECH`, milestone ROB-M0 as methodology evidence. The task is **PLANNING_ONLY**: no program weight, baseline entry or credit.
+
+The task was registered after the work ran: pull request [#108](https://github.com/KritvaOS/kritva-mechanical/pull/108) implemented and ran the workflow on 2027-01-01 before any task covered it. Registration backdates no authorization, completion or credit (section 4.7).
+
+| ID | Task | Depends on | Owner | Execution | Review | Acceptance | Git | Notes |
+|---|---|---|---|---|---|---|---|---|
+| ROB-MECH-056 | Establish and validate a reproducible open-source mechanical workflow on third-party models | 001 | Intern1 | IMPLEMENTED | CHANGES_REQUESTED | NOT_RUN | COMMITTED | PLANNING_ONLY. ROB-M0. Pull request #108 (head `e6baf278f04b27d6822b0ab9e7013112897394c0`), not merged. Third-party models only. Results use placeholder materials and loads and are not design evidence. Owner authorization recorded 2027-01-02 (section 4.7). |
 
 ## 4. Task definitions
 
@@ -302,6 +312,34 @@ The same direction sets these limits. Work is digital and analytical engineering
 | 022 to 026 | ROB-A0 detailed design after ROB-M1 closes. 053 and 054 correct preliminary concept data and release nothing |
 
 **Scope note for the owner.** [MILESTONE.md](MILESTONE.md) section 2 lists electronics as out of scope for this repository, and the README says it does not absorb electrical design. D-244 and the merged proposal place the KMECH-CIB-16 correction here. Task 054 is limited to that board and changes neither statement.
+
+### 4.7 Open-source mechanical workflow methodology (task 056, PLANNING_ONLY)
+
+| Task | Deliverable | Evidence type | Reviewer | Gate |
+|---|---|---|---|---|
+| 056 | `methodology/` with the proposal, pinned toolchain, model manifest (pinned commits, SHA-256, licence evidence), setup, fetch, run and validate scripts, structural and modal cases, regression baselines and tolerances, and a methodology report with a validation matrix | S, C, Sim (labelled), review | Dinesh for the pull request; independent reproduction by a person other than the author | Owner authorization below; D-255 activity limits |
+
+**Objective.** Show that mechanical CAD inspection and analysis can be done with open-source tools in a scripted, version-controlled and reproducible way, and leave a workflow later Kritva tasks can reuse.
+
+**In scope.** Third-party open models fetched at pinned commits and not redistributed; CAD import, inspection and STEP round trip; Gmsh meshing; CalculiX static and modal analysis; closed-form verification cases; regression baselines and tolerances; reproduction on a clean machine; one controlled tool-version upgrade comparison.
+
+**Out of scope.** Kritva robot geometry, design values drawn from the third-party results, material or load values presented as measured, redistribution of model files, manufacturing drawings or release, procurement, spending, fabrication, prototype build, assembly, hardware connection, energization, physical or loaded testing, deployment and design freeze. Changes to the `make` gates or CI workflows are governance changes and need a separate owner decision.
+
+**Owner authorization (2027-01-02).**
+
+| Field | Value |
+|---|---|
+| Decided by | Dinesh (owner), in a Claude Code session, 2027-01-02: "work on #3 and locally validated the workflow and update #1", where item 1 of the review of pull request #108 was registering a task and recording approval of the third-party model study |
+| Scope | Task 056 as defined above: the third-party model study in pull request #108 and its completion under criteria AC-056-01 to AC-056-07 |
+| Covers retroactively | The workflow runs in pull request #108 made on 2027-01-01 before this record. This records the owner's approval of that work; it does not accept it, and no criterion is met by the registration |
+| Still required | Owner review of pull request #108, the criteria in section 3.11 of [ACCEPTANCE_CRITERIA.md](ACCEPTANCE_CRITERIA.md), and kritva-program pinning the merged register before the ID is treated as registered in the program inventory |
+| Not covered | Kritva robot geometry and every activity listed as out of scope above |
+
+**Why this is not a duplicate.**
+
+| Existing task | Difference |
+|---|---|
+| 053 | Corrects Kritva Rev6 CAD. 056 uses only third-party models and produces a reusable workflow, not Kritva design |
 
 ## 5. Dependencies and critical path
 
