@@ -3,7 +3,7 @@
 | Property | Value |
 |---|---|
 | Document type | Proposal plus the first implementation of the workflow (task ROB-MECH-056, PLANNING_ONLY) |
-| Status | See the status matrix below. Implemented, self-validated, authorised within limits (third-party models only), one independent run on the owner's machine; upgrade comparison open; NOT accepted. |
+| Status | See the status matrix below. Implemented, self-validated, authorised within limits (third-party models only), one independent run on the owner's machine; one Gmsh version-change rehearsal; NOT accepted. |
 | Scope of this change | This proposal, a first implementation of the workflow on third-party models, and an interim report. No Kritva robot geometry. |
 | Licence | Apache License 2.0, as the rest of the repository |
 
@@ -17,7 +17,7 @@ These statuses are kept separate on purpose.
 |---|---|---|
 | Implemented | Yes | Scripts, cases, baselines and an interim report are merged (`workflows/`, `simulation/`, `regression/`, `reports/`, PR #108). A merge records a change; it does not accept the task. |
 | Validated (own checks, one machine) | Yes | `validate.sh` passes 51 checks; a second run on the same machine matched the baseline; beam results match closed-form answers. This shows the pipeline works, not that the part models are accurate. |
-| Independently reproduced | Partly | On 2027-01-02 another Claude agent ran it on the owner's machine (Ubuntu 24.04, Python 3.12.3, fresh clone of `e6baf27`): `validate.sh` passed with 51 checks and a negative check failed as intended (PR comment). Whether this satisfies AC-056-04 ("a person other than the author") is the owner's decision. Identical results show repeatability only, since the same pinned wheels were installed. No tool-version upgrade comparison (AC-056-05) has been done. |
+| Independently reproduced | Partly | On 2027-01-02 another Claude agent ran it on the owner's machine (Ubuntu 24.04, Python 3.12.3, fresh clone of `e6baf27`): `validate.sh` passed with 51 checks and a negative check failed as intended (PR comment). Whether this satisfies AC-056-04 ("a person other than the author") is the owner's decision. Identical results show repeatability only, since the same pinned wheels were installed. One tool-version change was rehearsed (Gmsh 5.0.0 to 4.15.2, a downgrade, passed within tolerance; `reports/upgrade_comparison_gmsh.md`); it is a single run, and AC-056-05 is for the owner to judge. |
 | Owner-authorised | Yes, within limits | Task ROB-MECH-056 (PLANNING_ONLY) is registered in `planning/TASKS.md` (PR #123, merged 2027-01-02) with the owner's authorisation recorded in section 4.7 there, for third-party models only. Commits for this study now carry `Tasks: ROB-MECH-056`. |
 | Accepted | No | Nothing here is reviewed or accepted. |
 
@@ -25,7 +25,7 @@ Coverage of the three models: two have a full CAD-to-mesh-to-solve path (SO-ARM1
 
 Model licences: a repository-level licence file exists in both repositories (`models/model_sources.yaml`), but it is **not established** that each licence covers every CAD file. The SO-ARM100 Apache-2.0 file does not separate hardware from software, and the ODRI repository has no separate CAD licence. Treat CAD licensing as an open question for the upstream authors and the owner. No model file is committed or redistributed here.
 
-What is still missing: a controlled tool-version upgrade comparison (AC-056-05), the owner's ruling on whether the owner-machine run meets AC-056-04, confirmation that each model licence covers its CAD files, FreeCAD, ParaView rendering, thermal and kinematics studies, cross-machine tolerances, and the owner answers in section 8.
+What is still missing: a CalculiX version change (one Gmsh change was rehearsed, see `reports/upgrade_comparison_gmsh.md`), the owner's ruling on whether the owner-machine run meets AC-056-04, confirmation that each model licence covers its CAD files, FreeCAD, ParaView rendering, thermal and kinematics studies, cross-machine tolerances, and the owner answers in section 8.
 
 ## Local test and validation (for reviewers)
 
@@ -245,7 +245,7 @@ Each phase ends with a review. The next starts only after approval.
 | 4. Cross-model regression | Record per-model baselines and tolerances; run `compare.py`; repeat the workflow on a clean machine/container. Exercise an upgrade of at least one tool and report cross-model differences. | Model-by-model validation matrix and upgrade comparison are documented. |
 | 5. Report and independent reproduction | Produce `methodology_report.md` with selected/rejected models, licence evidence, workflow results, limitations and reproduction instructions. Have an independent contributor reproduce the agreed tests. | At least two models demonstrate the workflow; three are preferred. Completion criteria in section 1 are met or remaining gaps are explicitly accepted by the owner. |
 
-Implementation status against these phases: phase 0 done except owner answers to section 8; phase 1 done (no container); phase 2 done for two models (the third is CAD-only); phase 3 modal done on the arm and the beam, thermal and kinematics not done; phase 4 baselines done, but no cross-machine tolerance derivation and no tool-upgrade rehearsal (AC-056-05 open); phase 5 report is interim and the independent reproduction is partial (see the status matrix).
+Implementation status against these phases: phase 0 done except owner answers to section 8; phase 1 done (no container); phase 2 done for two models (the third is CAD-only); phase 3 modal done on the arm and the beam, thermal and kinematics not done; phase 4 baselines done and one Gmsh version-change rehearsal (5.0.0 to 4.15.2, a downgrade; `reports/upgrade_comparison_gmsh.md`), but no CalculiX version change and no cross-machine tolerance derivation (AC-056-05 for the owner to judge); phase 5 report is interim and the independent reproduction is partial (see the status matrix).
 
 Status: phases 0 to 4 have a first implementation (see the status matrix and the report); phase 5 is partly done. Authorisation is recorded (task 056, PR #123, merged). The two-model minimum and three-model preference are proposed validation targets, not permission to begin work or to bypass any licence, task-registration or mechanical-hold requirement.
 

@@ -6,7 +6,7 @@ Status: DRAFT. Produced by a Claude session for Intern1.
 |---|---|
 | Implemented | Yes |
 | Validated on one machine by its own checks | Yes |
-| Independently reproduced | Partly: a run on the owner's machine on 2027-01-02 (Ubuntu 24.04, Python 3.12.3) passed all 51 checks; whether that meets the brief's criterion 5 is the owner's call. No tool-version upgrade comparison yet. |
+| Independently reproduced | Partly: a run on the owner's machine on 2027-01-02 (Ubuntu 24.04, Python 3.12.3) passed all 51 checks; whether that meets the brief's criterion 5 is the owner's call. One Gmsh version-change rehearsal passed (`upgrade_comparison_gmsh.md`). |
 | Owner-authorised | Yes, within limits: task ROB-MECH-056 registered (PR #123, merged), third-party models only |
 | Accepted | No |
 
@@ -49,7 +49,7 @@ All static runs satisfy force equilibrium (reaction equals load within 5e-7). Th
 
 **CAD.** All three STEP files declare millimetres, contain valid solids, and survive a STEP export and re-import (volume change below 2e-6, all 355 solids of the assembly kept).
 
-**Reproducibility.** Two complete runs on the same machine gave identical metrics, and `validate.sh` passed on both (51 checks). An altered result (3 % higher displacement) made `validate.sh` fail, so the comparison does detect changes. A second machine has not been tried.
+**Reproducibility.** Two complete runs on the same machine gave identical metrics, and `validate.sh` passed on both (51 checks). An altered result (3 % higher displacement) made `validate.sh` fail, so the comparison does detect changes. A second machine has since been tried: on 2027-01-02 a Claude agent ran the workflow on the owner's machine (Ubuntu 24.04, Python 3.12.3, fresh clone) and `validate.sh` passed all 51 checks with metrics identical to the baseline. Identical results show repeatability with the same pinned wheels, not the spread between tool builds. Whether that run meets the independent-contributor criterion (brief criterion 5, AC-056-04) is the owner's decision.
 
 ## Limitations
 
@@ -57,8 +57,8 @@ All static runs satisfy force equilibrium (reaction equals load within 5e-7). Th
 - Mesh quality on the two real parts is low in places (minimum SICN 0.016 to 0.05, many small features). Solves and convergence were fine, but a cleaner mesh, for example after defeaturing, is a later improvement.
 - Curved second-order elements failed in CalculiX on the arm, so straight-sided tet10 is used. Stresses near curved surfaces are less accurate.
 - Material data and loads are placeholders. The arm and leg results must not be quoted as strength or stiffness of the real parts.
-- Tolerances in `regression/tolerances.yaml` are starting values taken from one machine, and have not yet been checked across machines or tool versions. No tool upgrade rehearsal has been done.
-- Not done: FreeCAD (not installable through apt in this environment), ParaView rendering, Elmer thermal, OpenFOAM, Project Chrono kinematics, CI wiring, and independent reproduction.
+- Tolerances in `regression/tolerances.yaml` are starting values taken from one machine, and have not been derived from cross-machine spread: the one second-machine run matched exactly, which gives no spread to derive them from. One Gmsh version change (5.0.0 to 4.15.2, a downgrade) stayed within tolerance by a wide margin (`upgrade_comparison_gmsh.md`); a CalculiX change has not been tried.
+- Not done: FreeCAD (not installable through apt in this environment), ParaView rendering, Elmer thermal, OpenFOAM, Project Chrono kinematics, CI wiring, a CalculiX version change, and cross-machine tolerance derivation. A reproduction on the owner's machine was completed (see Reproducibility); whether it counts as independent is for the owner to decide.
 - The SO101 full assembly STEP imported with one invalid solid, which is why it was not used. The cause was not investigated.
 
 ## Open items needing the owner
