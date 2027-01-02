@@ -28,7 +28,7 @@ All dimensions above remain concept targets unless explicitly accepted in the pr
 
 central body; internal tray reservation; four long-leg assemblies; stacked hip joint envelopes with covers; thigh/shank members; knee envelopes; replaceable foot pad volumes; optional sensor pod reservation.
 
-Not modelled: the hip carriers that the joint register names (`FL_HIP_CARRIER` and so on, finding REV6-Q-04).
+Not modelled: the hip carriers that the joint register names (`FL_HIP_CARRIER` and so on, finding REV6-Q-04). The legs touch the body only through overlapping solids (findings REV6-I-04 and REV6-Q-03). No leg-to-body mounting interface, fastener or load path is modelled, so the single connected group reported by the STEP checks is geometric contact, not a validated mount.
 
 The full named component list and conceptual maturity are in `REV6_DESIGN/PART_REGISTER.csv`. Geometry is a simplified envelope model. Joint/actuator spheres, bosses and cylinders are placeholders to reserve assembly space and visualize likely load-path locations; they are not actuator products or engineered joints.
 

@@ -54,6 +54,14 @@ The leg names moved to the right positions, and each name kept its channel: CH01
 
 Every changed part position, hole ratio and register field is listed in [changes_QR-02.csv](logs/quadrupeds/changes_QR-02.csv) and [changes_QR-04.csv](logs/quadrupeds/changes_QR-04.csv).
 
+## Geometric connectivity is not a mechanical mount
+
+`connectivity.py` counts solids whose surfaces touch or overlap within 0.01 mm. It checks geometric contact only. It does not check mating faces, fasteners, a defined mounting interface or a load path.
+
+In QR-02 and QR-04 each leg joins the body only because solids overlap: the thighs start inside the solid body (REV6-I-04), the hip motor cases overlap each other (REV6-Q-03), and no hip carrier is modelled (REV6-Q-04). No leg-to-body mounting interface or load path is modelled, so "one connected group" must not be read as a validated attachment. REV6-Q-03, REV6-Q-04 and REV6-I-04 stay open, and this change moves no leg or body geometry to close them.
+
+The corrected orientation (+X front, +Y left), the joint register corrections and the corrected flange-hole pattern are kept as they are.
+
 ## Dispositions
 
 A finding becomes Fixed only when its correction is merged with evidence. Critical and High findings then stay Fixed until a qualified independent mechanical reviewer, who did not make the correction, records a check. That role is open.
@@ -61,7 +69,7 @@ A finding becomes Fixed only when its correction is merged with evidence. Critic
 | Finding | Severity | Disposition | What is left |
 |---|---|---|---|
 | REV6-N-06 | Low | Corrected here | Merge. Recheck if REV6-N-01 moves the wheels |
-| REV6-Q-04 | Medium | Partly corrected here: the joint register is one connected chain | A hip carrier in the CAD and part register, after decision 5 |
+| REV6-Q-04 | Medium | Open. Only the register parent names are corrected here, so the joint register is one connected chain; no hip carrier exists in the CAD or the part register | A hip carrier in the CAD and part register, after decision 5 |
 | REV6-Q-06 | Low | Corrected | Merge |
 | REV6-Q-05 | Low | Corrected on QR-02 and QR-04 | DA-01 and DA-04 |
 | REV6-V-02 | Low | Done: all four unchanged models rebuild to the submitted geometry | Merge of the evidence |
@@ -75,8 +83,8 @@ A finding becomes Fixed only when its correction is merged with evidence. Critic
 | REV6-N-04 | High | Open, waits for decision 4 | Link lengths, joint order and part names |
 | REV6-N-05 | Medium | Open, waits for decision 4 | Shoulder spacing |
 | REV6-N-03 | High | Open, waits for decisions 4 and 8 | Shoulder mounts and torso support. Their size follows from the body orientation and the shoulder positions |
-| REV6-I-04 | High | Open, waits for decision 5 | Hip datums, openings and mounts |
-| REV6-Q-03 | Medium | Open, waits for decision 5 | Hip joint spacing. Final check needs REV6-I-06 |
+| REV6-I-04 | High | Open, waits for decision 5 | Hip datums, hip openings and leg-to-body mounts. The thighs still start inside the body |
+| REV6-Q-03 | Medium | Open, waits for decision 5 | Hip joint spacing: the hip motor cases still overlap. Final check needs REV6-I-06 |
 | REV6-I-05 | Medium | Open, waits for decision 6 | Limits also need the actuator and clearance data |
 | REV6-I-06 | High | Blocked by input | Actuators, gearboxes, materials and load cases |
 | REV6-V-04 | Medium | Blocked by input | Motion, strength and thermal checks, after REV6-I-04 to REV6-I-06 |
@@ -99,6 +107,6 @@ Tools are listed in [TOOLCHAIN.txt](TOOLCHAIN.txt). The scripts in [scripts](scr
 |---|---|---|
 | Register checks (`check_registers.py`) | 8 of 11 fail at the reference commit, all 11 pass after pull request 104 and on the corrected quadrupeds | [before](logs/01_check_registers_before.log), [after](logs/02_check_registers_after.log), [signs then](logs/03_registers_vs_step_after.log) |
 | Baseline rebuild (REV6-V-02), before any model changed | All 262 parts of the four assemblies have the same geometry as the submitted STEP: no difference in bounding box, centre or volume, and none above rounding error when the shapes are subtracted | [rebuild](logs/rebuild) |
-| QR-02 and QR-04, corrected | All solids valid. Source and STEP agree. 24 of 24 joints agree in axis and sign, and every label matches its position. One connected group each. 0 of 96 holes break a flange edge. FreeCAD re-import gives the same counts and sizes | [quadrupeds](logs/quadrupeds) |
+| QR-02 and QR-04, corrected | All solids valid. Source and STEP agree. 24 of 24 joints agree in axis and sign, and every label matches its position. One connected group each, from overlapping solids only: not a mount or load path (see above). 0 of 96 holes break a flange edge. FreeCAD re-import gives the same counts and sizes | [quadrupeds](logs/quadrupeds) |
 
 In both quadrupeds the hip motor cases still overlap (REV6-Q-03) and the thighs still start inside a solid body (REV6-I-04). The single connected group is no proof of a mount: the legs only touch because they overlap the body.
