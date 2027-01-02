@@ -44,7 +44,7 @@ bash methodology/workflows/run_all.sh        # fetch models, CAD checks, 5 FEA c
 bash methodology/workflows/validate.sh       # checks and baseline comparison, a few seconds
 ```
 
-Run `setup.sh` without sudo, so the virtual environment belongs to you. Run `validate.sh` only after `run_all.sh` finished.
+The same three steps are available as `make -C methodology setup`, `make -C methodology run` and `make -C methodology validate` (or `make -C methodology all`; `make -C methodology help` lists them). These targets live in `methodology/Makefile` and are separate from the repository's standard gates. Run `setup.sh` without sudo, so the virtual environment belongs to you. Run `validate.sh` only after `run_all.sh` finished.
 
 **Expected output.**
 

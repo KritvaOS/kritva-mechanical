@@ -147,6 +147,7 @@ No toolchain beyond Git and Python 3 is defined. The only commands are the Makef
 | `bash methodology/workflows/setup.sh` | creates `methodology/.venv` and checks the pinned tool versions (needs the apt packages listed in the [methodology README](methodology/README.md#local-test-and-validation-for-reviewers)) | Python 3.11+, network for pip | Not needed |
 | `bash methodology/workflows/run_all.sh` | fetches the pinned third-party models and runs the CAD, static and modal cases (about 10 minutes; writes git-ignored `methodology/results/`) | Network, about 5 GB disk | Not needed |
 | `bash methodology/workflows/validate.sh` | checks the results against closed-form answers and the committed baselines (exit 0 only if all pass) | A finished `run_all.sh` | Not needed |
+| `make -C methodology help` | lists the same steps as make targets (`setup`, `fetch`, `run`, `validate`, `all`) defined in `methodology/Makefile`; separate from the standard gates below, which stay unchanged | make | Not needed |
 | `make help` | prints the targets (read only) | make | Not needed |
 | `make check` | standard gate: NOT_IMPLEMENTED, fails | make | Not needed |
 | `make lint` | standard gate: NOT_IMPLEMENTED, fails | make | Not needed |
