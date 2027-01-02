@@ -6,7 +6,7 @@ Status: DRAFT. Produced by a Claude session for Intern1.
 |---|---|
 | Implemented | Yes |
 | Validated on one machine by its own checks | Yes |
-| Independently reproduced | Partly: a run on the owner's machine on 2027-01-02 (Ubuntu 24.04, Python 3.12.3) passed all 51 checks; whether that meets the brief's criterion 5 is the owner's call. No tool-version upgrade comparison yet. |
+| Independently reproduced | Partly: a run on the owner's machine on 2027-01-02 (Ubuntu 24.04, Python 3.12.3) passed all 51 checks; whether that meets the brief's criterion 5 is the owner's call. One Gmsh version-change rehearsal passed (`upgrade_comparison_gmsh.md`). |
 | Owner-authorised | Yes, within limits: task ROB-MECH-056 registered (PR #123, merged), third-party models only |
 | Accepted | No |
 
