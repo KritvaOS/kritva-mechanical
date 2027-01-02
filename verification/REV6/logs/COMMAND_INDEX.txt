@@ -1,0 +1,40 @@
+2026-12-28T16:45:38Z exit=0 01_uv_venv.log :: uv venv --python 3.13 <WORK>/venv
+2026-12-28T16:45:45Z exit=0 02_pip_cadquery.log :: uv pip install --python <WORK>/venv/bin/python cadquery==2.8.0
+2026-12-28T16:45:48Z exit=0 03_cadquery_import.log :: <WORK>/venv/bin/python -c import cadquery,OCP,sys;print(sys.version);print('cadquery',cadquery.__version__);print('OCP',getattr(OCP,'__version__','?'))
+2026-12-28T16:46:17Z exit=0 04_apt_update.log :: apt-get update
+2026-12-28T16:47:02Z exit=0 05_freecad_install.log :: mm/bin/micromamba create -y -q -n fc -c conda-forge --override-channels freecad=26.3 python=3.11
+2026-12-28T16:47:02Z exit=0 06_freecad_version.log :: mm/bin/micromamba run -n fc freecadcmd --version
+2026-12-28T16:48:54Z exit=0 07_kicad_configure.log :: cmake -G Ninja -S kicad-src -B kicad-build -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=<WORK>/kicad -DKICAD_SCRIPTING_WXPYTHON=OFF -DKICAD_BUILD_QA_TESTS=OFF -DKICAD_BUILD_I18N=OFF -DKICAD_USE_SENTRY=OFF -DPYTHON_EXECUTABLE=/usr/bin/python3.12 -DCMAKE_CXX_FLAGS=-O1
+2026-12-28T16:50:16Z exit=0 10_step_check_DA-01.log :: venv/bin/python -I scripts/step_check.py <CHECKOUT>/repo DA-01 out/DA-01.json
+2026-12-28T16:50:18Z exit=0 10_step_check_DA-04.log :: venv/bin/python -I scripts/step_check.py <CHECKOUT>/repo DA-04 out/DA-04.json
+2026-12-28T16:50:20Z exit=0 10_step_check_QR-02.log :: venv/bin/python -I scripts/step_check.py <CHECKOUT>/repo QR-02 out/QR-02.json
+2026-12-28T16:50:20Z exit=0 10_step_check_QR-04.log :: venv/bin/python -I scripts/step_check.py <CHECKOUT>/repo QR-04 out/QR-04.json
+2026-12-28T16:51:00Z exit=0 11_source_vs_step_DA-01.log :: python3 -I scripts/source_vs_step.py <CHECKOUT>/repo DA-01 out/DA-01.json
+2026-12-28T16:51:00Z exit=0 12_registers_DA-01.log :: python3 -I scripts/registers_vs_step.py <CHECKOUT>/repo DA-01 out/DA-01.json
+2026-12-28T16:51:00Z exit=0 11_source_vs_step_DA-04.log :: python3 -I scripts/source_vs_step.py <CHECKOUT>/repo DA-04 out/DA-04.json
+2026-12-28T16:51:01Z exit=0 12_registers_DA-04.log :: python3 -I scripts/registers_vs_step.py <CHECKOUT>/repo DA-04 out/DA-04.json
+2026-12-28T16:51:01Z exit=0 11_source_vs_step_QR-02.log :: python3 -I scripts/source_vs_step.py <CHECKOUT>/repo QR-02 out/QR-02.json
+2026-12-28T16:51:01Z exit=0 12_registers_QR-02.log :: python3 -I scripts/registers_vs_step.py <CHECKOUT>/repo QR-02 out/QR-02.json
+2026-12-28T16:51:01Z exit=0 11_source_vs_step_QR-04.log :: python3 -I scripts/source_vs_step.py <CHECKOUT>/repo QR-04 out/QR-04.json
+2026-12-28T16:51:01Z exit=0 12_registers_QR-04.log :: python3 -I scripts/registers_vs_step.py <CHECKOUT>/repo QR-04 out/QR-04.json
+2026-12-28T16:51:06Z exit=0 13_connectivity_QR-02.log :: timeout 250 venv/bin/python -I scripts/connectivity.py <CHECKOUT>/repo QR-02
+2026-12-28T16:51:09Z exit=0 13_connectivity_QR-04.log :: timeout 250 venv/bin/python -I scripts/connectivity.py <CHECKOUT>/repo QR-04
+2026-12-28T16:51:59Z exit=0 13_connectivity_DA-01.log :: timeout 250 venv/bin/python -I scripts/connectivity.py <CHECKOUT>/repo DA-01
+2026-12-28T16:53:05Z exit=0 13_connectivity_DA-04.log :: timeout 250 venv/bin/python -I scripts/connectivity.py <CHECKOUT>/repo DA-04
+2026-12-28T16:54:04Z exit=0 20_board_geometry.log :: venv/bin/python -I scripts/board_check.py <CHECKOUT>/repo/engineering/electrical/KMECH-CIB-16 out/board_geometry.json
+2026-12-28T16:54:04Z exit=2 21_power_budget.log :: python3 -I <CHECKOUT>/repo/engineering/electrical/KMECH-CIB-16/tools/power_budget.py <CHECKOUT>/repo/engineering/electrical/KMECH-CIB-16/ELECTRICAL_LOAD_SCHEDULE_TEMPLATE.csv
+2026-12-28T16:54:20Z exit=0 22_system_maps.log :: python3 -I scripts/system_maps.py <CHECKOUT>/repo
+2026-12-28T16:54:24Z exit=0 14_freecad_step.log :: timeout 200 <TOOLS>/mm/bin/micromamba run -n fc freecadcmd scripts/fc_step.py
+2026-12-28T16:54:59Z exit=0 15_mech_numbers.log :: python3 -I scripts/mech_numbers.py out
+2026-12-28T16:55:37Z exit=0 15_mech_numbers.log :: python3 -I scripts/mech_numbers.py out
+2026-12-28T17:16:49Z exit=0 08_kicad_build.log :: ninja -j5 kicad/kicad-cli pcbnew/_pcbnew.kiface
+2026-12-28T17:16:53Z exit=0 09_kicad_version.log :: <TOOLS>/kicad-build/kicad/kicad-cli version --format about
+2026-12-28T17:17:00Z exit=5 30_drc_control_demo.log :: timeout 120 <TOOLS>/kicad-build/kicad/kicad-cli pcb drc --severity-all --exit-code-violations --format json -o logs/drc/control_ecc83.json scratch/ctl/ecc83/ecc83-pp.kicad_pcb
+2026-12-28T17:17:01Z exit=5 31_drc_as_saved.log :: timeout 200 <TOOLS>/kicad-build/kicad/kicad-cli pcb drc --severity-all --all-track-errors --exit-code-violations --format json -o logs/drc/CIB16_as_saved.json scratch/board/KMECH-CIB-16.kicad_pcb
+2026-12-28T17:17:01Z exit=5 32_drc_as_saved_report.log :: timeout 200 <TOOLS>/kicad-build/kicad/kicad-cli pcb drc --severity-all --all-track-errors --exit-code-violations --format report -o logs/drc/CIB16_as_saved.rpt scratch/board/KMECH-CIB-16.kicad_pcb
+2026-12-28T17:17:02Z exit=5 33_drc_zones_refilled.log :: timeout 200 <TOOLS>/kicad-build/kicad/kicad-cli pcb drc --severity-all --all-track-errors --refill-zones --exit-code-violations --format json -o logs/drc/CIB16_zones_refilled.json scratch/board_refill/KMECH-CIB-16.kicad_pcb
+2026-12-28T17:17:17Z exit=0 34_drc_compare_as_saved.log :: python3 -I scripts/drc_compare.py logs/drc/CIB16_as_saved.json out/board_geometry.json
+2026-12-28T17:17:17Z exit=0 35_drc_compare_refilled.log :: python3 -I scripts/drc_compare.py logs/drc/CIB16_zones_refilled.json out/board_geometry.json
+2026-12-28T17:17:17Z exit=0 36_plot_F.Cu.log :: <TOOLS>/kicad-build/kicad/kicad-cli pcb export svg --mode-single --page-size-mode 0 --exclude-drawing-sheet -l F.Cu,Edge.Cuts -o out/plot/F.Cu.svg scratch/board/KMECH-CIB-16.kicad_pcb
+2026-12-28T17:17:17Z exit=0 36_plot_F.SilkS.log :: <TOOLS>/kicad-build/kicad/kicad-cli pcb export svg --mode-single --page-size-mode 0 --exclude-drawing-sheet -l F.SilkS,Edge.Cuts -o out/plot/F.SilkS.svg scratch/board/KMECH-CIB-16.kicad_pcb
+2026-12-28T17:17:18Z exit=0 36_plot_B.Cu.log :: <TOOLS>/kicad-build/kicad/kicad-cli pcb export svg --mode-single --page-size-mode 0 --exclude-drawing-sheet -l B.Cu,Edge.Cuts -o out/plot/B.Cu.svg scratch/board/KMECH-CIB-16.kicad_pcb

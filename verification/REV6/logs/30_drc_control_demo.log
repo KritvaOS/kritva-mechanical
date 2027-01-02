@@ -1,0 +1,10 @@
+# host: Linux x86_64; Ubuntu 24.04.5 LTS
+# cwd: <WORK>
+# cmd: timeout 120 <TOOLS>/kicad-build/kicad/kicad-cli pcb drc --severity-all --exit-code-violations --format json -o logs/drc/control_ecc83.json scratch/ctl/ecc83/ecc83-pp.kicad_pcb
+# start: 2026-12-28T17:16:59Z
+17:16:59: Error: schema file '<TOOLS>/kicad-build/schemas/api.v1.schema.json' not found
+Found 2 violations
+Found 0 unconnected items
+Saved DRC Report to logs/drc/control_ecc83.json
+# end: 2026-12-28T17:17:00Z
+# exit: 5

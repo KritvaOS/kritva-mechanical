@@ -1,0 +1,43 @@
+# host: Linux x86_64; Ubuntu 24.04.5 LTS
+# cwd: <WORK>
+# cmd: python3 -I scripts/registers_vs_step.py <CHECKOUT>/repo QR-04 out/QR-04.json
+# start: 2026-12-28T16:51:01Z
+QR-04 joints in register 12 joint modules in STEP 12
+  FL_HAA            CH01 origin [-170.0, 100.0, 630.0] register axis [1.0, 0.0, 0.0] STEP output shaft [1.0, 0.0, 0.0] -> AGREE; label FL/FL position rear-left; chain BODY->FL_HIP_CARRIER
+  FL_HFE            CH02 origin [-170.0, 100.0, 600.0] register axis [0.0, 1.0, 0.0] STEP output shaft [0.0, 1.0, 0.0] -> AGREE; label FL/FL position rear-left; chain HIP_CARRIER->FL_THIGH
+  FL_KFE            CH03 origin [-225.0, 170.0, 300.0] register axis [0.0, 1.0, 0.0] STEP output shaft [0.0, 1.0, 0.0] -> AGREE; label FL/FL position rear-left; chain FL_THIGH->FL_SHANK
+  FR_HAA            CH04 origin [170.0, 100.0, 630.0] register axis [1.0, 0.0, 0.0] STEP output shaft [1.0, 0.0, 0.0] -> AGREE; label FR/FR position front-left; chain BODY->FR_HIP_CARRIER
+  FR_HFE            CH05 origin [170.0, 100.0, 600.0] register axis [0.0, 1.0, 0.0] STEP output shaft [0.0, 1.0, 0.0] -> AGREE; label FR/FR position front-left; chain HIP_CARRIER->FR_THIGH
+  FR_KFE            CH06 origin [225.0, 170.0, 300.0] register axis [0.0, 1.0, 0.0] STEP output shaft [0.0, 1.0, 0.0] -> AGREE; label FR/FR position front-left; chain FR_THIGH->FR_SHANK
+  RL_HAA            CH07 origin [-170.0, -100.0, 630.0] register axis [1.0, 0.0, 0.0] STEP output shaft [1.0, 0.0, 0.0] -> AGREE; label RL/RL position rear-right; chain BODY->RL_HIP_CARRIER
+  RL_HFE            CH08 origin [-170.0, -100.0, 600.0] register axis [0.0, -1.0, 0.0] STEP output shaft [0.0, 1.0, 0.0] -> OPPOSITE SIGN; label RL/RL position rear-right; chain HIP_CARRIER->RL_THIGH
+  RL_KFE            CH09 origin [-225.0, -170.0, 300.0] register axis [0.0, -1.0, 0.0] STEP output shaft [0.0, 1.0, 0.0] -> OPPOSITE SIGN; label RL/RL position rear-right; chain RL_THIGH->RL_SHANK
+  RR_HAA            CH10 origin [170.0, -100.0, 630.0] register axis [1.0, 0.0, 0.0] STEP output shaft [1.0, 0.0, 0.0] -> AGREE; label RR/RR position front-right; chain BODY->RR_HIP_CARRIER
+  RR_HFE            CH11 origin [170.0, -100.0, 600.0] register axis [0.0, -1.0, 0.0] STEP output shaft [0.0, 1.0, 0.0] -> OPPOSITE SIGN; label RR/RR position front-right; chain HIP_CARRIER->RR_THIGH
+  RR_KFE            CH12 origin [225.0, -170.0, 300.0] register axis [0.0, -1.0, 0.0] STEP output shaft [0.0, 1.0, 0.0] -> OPPOSITE SIGN; label RR/RR position front-right; chain RR_THIGH->RR_SHANK
+  modules without a register row: []
+  parents never defined as a child (excluding root): ['BODY', 'HIP_CARRIER']
+  channel map cols ['concept', 'cib_channel', 'function', 'status', 'driver_power_route', 'control_interface', 'logic_supply', 'source_revision']
+    ['QR-04', 'CH01', 'FL_HAA', 'BASELINE', 'external fused power distribution; not on CIB PCB', 'CMD_P/CMD_N + DRV_EN + DRV_FAULT (protocol/levels TBD)', '+5V_LOGIC/GND only; current rating TBD']
+    ['QR-04', 'CH02', 'FL_HFE', 'BASELINE', 'external fused power distribution; not on CIB PCB', 'CMD_P/CMD_N + DRV_EN + DRV_FAULT (protocol/levels TBD)', '+5V_LOGIC/GND only; current rating TBD']
+    ['QR-04', 'CH03', 'FL_KFE', 'BASELINE', 'external fused power distribution; not on CIB PCB', 'CMD_P/CMD_N + DRV_EN + DRV_FAULT (protocol/levels TBD)', '+5V_LOGIC/GND only; current rating TBD']
+    ['QR-04', 'CH04', 'FR_HAA', 'BASELINE', 'external fused power distribution; not on CIB PCB', 'CMD_P/CMD_N + DRV_EN + DRV_FAULT (protocol/levels TBD)', '+5V_LOGIC/GND only; current rating TBD']
+    ['QR-04', 'CH05', 'FR_HFE', 'BASELINE', 'external fused power distribution; not on CIB PCB', 'CMD_P/CMD_N + DRV_EN + DRV_FAULT (protocol/levels TBD)', '+5V_LOGIC/GND only; current rating TBD']
+    ['QR-04', 'CH06', 'FR_KFE', 'BASELINE', 'external fused power distribution; not on CIB PCB', 'CMD_P/CMD_N + DRV_EN + DRV_FAULT (protocol/levels TBD)', '+5V_LOGIC/GND only; current rating TBD']
+    ['QR-04', 'CH07', 'RL_HAA', 'BASELINE', 'external fused power distribution; not on CIB PCB', 'CMD_P/CMD_N + DRV_EN + DRV_FAULT (protocol/levels TBD)', '+5V_LOGIC/GND only; current rating TBD']
+    ['QR-04', 'CH08', 'RL_HFE', 'BASELINE', 'external fused power distribution; not on CIB PCB', 'CMD_P/CMD_N + DRV_EN + DRV_FAULT (protocol/levels TBD)', '+5V_LOGIC/GND only; current rating TBD']
+    ['QR-04', 'CH09', 'RL_KFE', 'BASELINE', 'external fused power distribution; not on CIB PCB', 'CMD_P/CMD_N + DRV_EN + DRV_FAULT (protocol/levels TBD)', '+5V_LOGIC/GND only; current rating TBD']
+    ['QR-04', 'CH10', 'RR_HAA', 'BASELINE', 'external fused power distribution; not on CIB PCB', 'CMD_P/CMD_N + DRV_EN + DRV_FAULT (protocol/levels TBD)', '+5V_LOGIC/GND only; current rating TBD']
+    ['QR-04', 'CH11', 'RR_HFE', 'BASELINE', 'external fused power distribution; not on CIB PCB', 'CMD_P/CMD_N + DRV_EN + DRV_FAULT (protocol/levels TBD)', '+5V_LOGIC/GND only; current rating TBD']
+    ['QR-04', 'CH12', 'RR_KFE', 'BASELINE', 'external fused power distribution; not on CIB PCB', 'CMD_P/CMD_N + DRV_EN + DRV_FAULT (protocol/levels TBD)', '+5V_LOGIC/GND only; current rating TBD']
+    ['QR-04', 'CH13', 'UNASSIGNED_SPARE', 'SPARE', 'external fused power distribution; not on CIB PCB', 'CMD_P/CMD_N + DRV_EN + DRV_FAULT (protocol/levels TBD)', '+5V_LOGIC/GND only; current rating TBD']
+    ['QR-04', 'CH14', 'UNASSIGNED_SPARE', 'SPARE', 'external fused power distribution; not on CIB PCB', 'CMD_P/CMD_N + DRV_EN + DRV_FAULT (protocol/levels TBD)', '+5V_LOGIC/GND only; current rating TBD']
+    ['QR-04', 'CH15', 'UNASSIGNED_SPARE', 'SPARE', 'external fused power distribution; not on CIB PCB', 'CMD_P/CMD_N + DRV_EN + DRV_FAULT (protocol/levels TBD)', '+5V_LOGIC/GND only; current rating TBD']
+    ['QR-04', 'CH16', 'UNASSIGNED_SPARE', 'SPARE', 'external fused power distribution; not on CIB PCB', 'CMD_P/CMD_N + DRV_EN + DRV_FAULT (protocol/levels TBD)', '+5V_LOGIC/GND only; current rating TBD']
+   IF QR-04-IF-01 BODY -> HIP_ABDUCTION_MODULE | 450×280×320 mm body target | four hip datums TBD
+   IF QR-04-IF-02 HIP_ABDUCTION -> HIP_FLEXION | stacked hip joint envelopes | joint order/offset and bearing stack TBD
+   IF QR-04-IF-03 THIGH -> KNEE_MODULE | neutral link centre-line | link section/strength TBD
+   IF QR-04-IF-04 SHANK -> FOOT_PAD | 70×60 mm pad footprint | sole interface/contact material TBD
+   IF QR-04-IF-05 FOOT_PAD_SET -> STANCE_PLANE | 620×520 mm outer target | support polygon and foot contact coordinates TBD
+# end: 2026-12-28T16:51:01Z
+# exit: 0

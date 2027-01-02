@@ -1,0 +1,65 @@
+{
+  "cad": [
+    {
+      "concept": "DA-01",
+      "step_valid": true,
+      "X_mm": 300.0,
+      "Y_mm": 910.0,
+      "Z_mm": 400.0,
+      "solids": 44,
+      "volume_mm3": 12903293.9,
+      "parts": 44,
+      "step_bytes": 638076,
+      "stl_bytes": 3787084
+    },
+    {
+      "concept": "QR-02",
+      "step_valid": true,
+      "X_mm": 520.0,
+      "Y_mm": 480.0,
+      "Z_mm": 476.5,
+      "solids": 78,
+      "volume_mm3": 25909782.4,
+      "parts": 78,
+      "step_bytes": 1129278,
+      "stl_bytes": 7568084
+    },
+    {
+      "concept": "DA-04",
+      "step_valid": true,
+      "X_mm": 574.0,
+      "Y_mm": 1320.0,
+      "Z_mm": 1200.0,
+      "solids": 65,
+      "volume_mm3": 122808118.9,
+      "parts": 65,
+      "step_bytes": 938489,
+      "stl_bytes": 5118284
+    },
+    {
+      "concept": "QR-04",
+      "step_valid": true,
+      "X_mm": 620.0,
+      "Y_mm": 520.0,
+      "Z_mm": 819.5,
+      "solids": 75,
+      "volume_mm3": 45324341.3,
+      "parts": 75,
+      "step_bytes": 1078497,
+      "stl_bytes": 7566284
+    }
+  ],
+  "pcb": {
+    "sexpression_parentheses": "balanced",
+    "netlist_xml": "parsed",
+    "project_json": "parsed",
+    "pinout_rows": 96,
+    "erc": "NOT_RUN",
+    "drc": "NOT_RUN",
+    "gerber": "NOT_GENERATED"
+  },
+  "power_budget": {
+    "incomplete_template_exit_code": 2,
+    "expected_fail_closed": true
+  }
+}

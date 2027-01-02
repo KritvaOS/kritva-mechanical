@@ -1,0 +1,8 @@
+# host: Linux x86_64; Ubuntu 24.04.5 LTS
+# cwd: <WORK>
+# cmd: python3 -I scripts/source_vs_step.py <CHECKOUT>/repo DA-01 out/DA-01.json
+# start: 2026-12-28T16:51:00Z
+DA-01 source parts 44 STEP parts 44 names equal True max rel volume diff 3.14e-13 max bbox diff mm 0.0000
+  outside tolerance (0.01% volume, 0.02 mm bbox): 0
+# end: 2026-12-28T16:51:00Z
+# exit: 0

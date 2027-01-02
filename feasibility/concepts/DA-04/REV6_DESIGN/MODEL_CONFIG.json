@@ -1,0 +1,551 @@
+{
+  "concept": "DA-04",
+  "units": "mm",
+  "coordinate_convention": "right-handed; X forward, Y left, Z up (D-192 documentation convention)",
+  "pose": "static neutral concept pose; no kinematic mates or collision proof",
+  "model_maturity": "REV6 preliminary design model; not for manufacture",
+  "meta": {
+    "label": "Humanoid mobile dual-arm",
+    "channels": 10,
+    "optional_channels": 2,
+    "reported_envelope_mm": "1,588 \u00d7 610 \u00d7 1,165 (rendered view; axis/datum not independently established)",
+    "assumptions": "500 \u00d7 600 mm base, 1,200 mm height, 400 mm torso width and 450 mm reach per arm. Four wheels are grouped into left/right drive channels. Assumed shoulder separation is 400 mm, so fully outboard 450 mm reaches produce about 1,300 mm span, not the 1,200 mm target; datum/configuration needs owner confirmation."
+  },
+  "parts": [
+    {
+      "part_id": "DA04-001_MOBILE_CHASSIS",
+      "type": "mobile chassis",
+      "geometry": "concept solid",
+      "material": "TBD_OWNER",
+      "manufacturing": "NOT_DEFINED",
+      "note": "CONCEPT_TARGET base plan 500 \u00d7 600 mm; height/placement assumed for visualization."
+    },
+    {
+      "part_id": "DA04-002_UPPER_DECK",
+      "type": "chassis deck",
+      "geometry": "concept solid",
+      "material": "TBD_OWNER",
+      "manufacturing": "NOT_DEFINED",
+      "note": "Deck interface not dimensionally released."
+    },
+    {
+      "part_id": "DA04-WHEEL-R-R",
+      "type": "wheel envelope",
+      "geometry": "concept solid",
+      "material": "TBD_OWNER",
+      "manufacturing": "NOT_DEFINED",
+      "note": "Diameter, width, tread, bearing and load rating are assumptions / TBD."
+    },
+    {
+      "part_id": "DA04-DRIVE-END--1--1",
+      "type": "drive end envelope",
+      "geometry": "concept solid",
+      "material": "TBD_OWNER",
+      "manufacturing": "NOT_DEFINED",
+      "note": "Four wheels grouped into two side drive channels; exact motor/gearbox data TBD."
+    },
+    {
+      "part_id": "DA04-WHEEL-R-F",
+      "type": "wheel envelope",
+      "geometry": "concept solid",
+      "material": "TBD_OWNER",
+      "manufacturing": "NOT_DEFINED",
+      "note": "Diameter, width, tread, bearing and load rating are assumptions / TBD."
+    },
+    {
+      "part_id": "DA04-DRIVE-END--1-1",
+      "type": "drive end envelope",
+      "geometry": "concept solid",
+      "material": "TBD_OWNER",
+      "manufacturing": "NOT_DEFINED",
+      "note": "Four wheels grouped into two side drive channels; exact motor/gearbox data TBD."
+    },
+    {
+      "part_id": "DA04--1-SIDE_DRIVE_BAY",
+      "type": "drive bay",
+      "geometry": "concept solid",
+      "material": "TBD_OWNER",
+      "manufacturing": "NOT_DEFINED",
+      "note": "Two drive channels total; braking and feedback interfaces TBD."
+    },
+    {
+      "part_id": "DA04-WHEEL-L-R",
+      "type": "wheel envelope",
+      "geometry": "concept solid",
+      "material": "TBD_OWNER",
+      "manufacturing": "NOT_DEFINED",
+      "note": "Diameter, width, tread, bearing and load rating are assumptions / TBD."
+    },
+    {
+      "part_id": "DA04-DRIVE-END-1--1",
+      "type": "drive end envelope",
+      "geometry": "concept solid",
+      "material": "TBD_OWNER",
+      "manufacturing": "NOT_DEFINED",
+      "note": "Four wheels grouped into two side drive channels; exact motor/gearbox data TBD."
+    },
+    {
+      "part_id": "DA04-WHEEL-L-F",
+      "type": "wheel envelope",
+      "geometry": "concept solid",
+      "material": "TBD_OWNER",
+      "manufacturing": "NOT_DEFINED",
+      "note": "Diameter, width, tread, bearing and load rating are assumptions / TBD."
+    },
+    {
+      "part_id": "DA04-DRIVE-END-1-1",
+      "type": "drive end envelope",
+      "geometry": "concept solid",
+      "material": "TBD_OWNER",
+      "manufacturing": "NOT_DEFINED",
+      "note": "Four wheels grouped into two side drive channels; exact motor/gearbox data TBD."
+    },
+    {
+      "part_id": "DA04-1-SIDE_DRIVE_BAY",
+      "type": "drive bay",
+      "geometry": "concept solid",
+      "material": "TBD_OWNER",
+      "manufacturing": "NOT_DEFINED",
+      "note": "Two drive channels total; braking and feedback interfaces TBD."
+    },
+    {
+      "part_id": "DA04-003_TORSO",
+      "type": "torso assembly",
+      "geometry": "concept solid",
+      "material": "TBD_OWNER",
+      "manufacturing": "NOT_DEFINED",
+      "note": "Concept torso width 400 mm; vertical placement is an assumed neutral arrangement."
+    },
+    {
+      "part_id": "DA04-004_TORSO_BASE_PLATE",
+      "type": "torso base plate",
+      "geometry": "concept solid",
+      "material": "TBD_OWNER",
+      "manufacturing": "NOT_DEFINED",
+      "note": "Interface to mobile chassis is provisional."
+    },
+    {
+      "part_id": "DA04-005_NECK_FIXED",
+      "type": "fixed neck",
+      "geometry": "concept solid",
+      "material": "TBD_OWNER",
+      "manufacturing": "NOT_DEFINED",
+      "note": "Head pan DOF excluded from current study baseline."
+    },
+    {
+      "part_id": "DA04-006_FIXED_HEAD",
+      "type": "fixed head housing",
+      "geometry": "concept solid",
+      "material": "TBD_OWNER",
+      "manufacturing": "NOT_DEFINED",
+      "note": "Top at 1180 mm; sensor package optional / unresolved."
+    },
+    {
+      "part_id": "DA04-OPTIONAL_SENSOR_MOUNT",
+      "type": "optional sensor mount",
+      "geometry": "concept solid",
+      "material": "TBD_OWNER",
+      "manufacturing": "NOT_DEFINED",
+      "note": "Sensor mount provision only; no camera selected; top at 1200 mm."
+    },
+    {
+      "part_id": "DA04-L-J1_SHOULDER_YAW_KEEP_OUT_ENVELOPE",
+      "type": "joint keep-out / envelope",
+      "geometry": "concept solid",
+      "material": "TBD_OWNER",
+      "manufacturing": "NOT_DEFINED",
+      "note": "Overall joint envelope only; exact actuator product not selected. Reference volume for packaging review, not a physical component."
+    },
+    {
+      "part_id": "DA04-L-J1_SHOULDER_YAW_MOTOR_GEARCASE",
+      "type": "motor/gearbox case envelope",
+      "geometry": "concept solid",
+      "material": "TBD_OWNER",
+      "manufacturing": "NOT_DEFINED",
+      "note": "Scaled visual shell; product housing, thermal limits and mounting are TBD."
+    },
+    {
+      "part_id": "DA04-L-J1_SHOULDER_YAW_BEARING_CARTRIDGE",
+      "type": "bearing cartridge envelope",
+      "geometry": "concept solid",
+      "material": "TBD_OWNER",
+      "manufacturing": "NOT_DEFINED",
+      "note": "Annular placeholder; bearing type, fit, preload and rating not selected."
+    },
+    {
+      "part_id": "DA04-L-J1_SHOULDER_YAW_OUTPUT_FLANGE",
+      "type": "output flange envelope",
+      "geometry": "concept solid",
+      "material": "TBD_OWNER",
+      "manufacturing": "NOT_DEFINED",
+      "note": "Four-hole visual pattern only; bolt circle, thread, edge distance and fastener are TBD."
+    },
+    {
+      "part_id": "DA04-L-J1_SHOULDER_YAW_OUTPUT_SHAFT",
+      "type": "output shaft envelope",
+      "geometry": "concept solid",
+      "material": "TBD_OWNER",
+      "manufacturing": "NOT_DEFINED",
+      "note": "Scaled shaft placeholder; spline/key, fit, material and allowable torque TBD."
+    },
+    {
+      "part_id": "DA04-L-A1_UPPER_ARM",
+      "type": "link / simplified round envelope",
+      "geometry": "concept solid",
+      "material": "TBD_OWNER",
+      "manufacturing": "NOT_DEFINED",
+      "note": "Cross-section is a placeholder; no material or strength claim."
+    },
+    {
+      "part_id": "DA04-L-J2_SHOULDER_PITCH_KEEP_OUT_ENVELOPE",
+      "type": "joint keep-out / envelope",
+      "geometry": "concept solid",
+      "material": "TBD_OWNER",
+      "manufacturing": "NOT_DEFINED",
+      "note": "Overall joint envelope only; exact actuator product not selected. Reference volume for packaging review, not a physical component."
+    },
+    {
+      "part_id": "DA04-L-J2_SHOULDER_PITCH_MOTOR_GEARCASE",
+      "type": "motor/gearbox case envelope",
+      "geometry": "concept solid",
+      "material": "TBD_OWNER",
+      "manufacturing": "NOT_DEFINED",
+      "note": "Scaled visual shell; product housing, thermal limits and mounting are TBD."
+    },
+    {
+      "part_id": "DA04-L-J2_SHOULDER_PITCH_BEARING_CARTRIDGE",
+      "type": "bearing cartridge envelope",
+      "geometry": "concept solid",
+      "material": "TBD_OWNER",
+      "manufacturing": "NOT_DEFINED",
+      "note": "Annular placeholder; bearing type, fit, preload and rating not selected."
+    },
+    {
+      "part_id": "DA04-L-J2_SHOULDER_PITCH_OUTPUT_FLANGE",
+      "type": "output flange envelope",
+      "geometry": "concept solid",
+      "material": "TBD_OWNER",
+      "manufacturing": "NOT_DEFINED",
+      "note": "Four-hole visual pattern only; bolt circle, thread, edge distance and fastener are TBD."
+    },
+    {
+      "part_id": "DA04-L-J2_SHOULDER_PITCH_OUTPUT_SHAFT",
+      "type": "output shaft envelope",
+      "geometry": "concept solid",
+      "material": "TBD_OWNER",
+      "manufacturing": "NOT_DEFINED",
+      "note": "Scaled shaft placeholder; spline/key, fit, material and allowable torque TBD."
+    },
+    {
+      "part_id": "DA04-L-A2_FOREARM",
+      "type": "link / simplified round envelope",
+      "geometry": "concept solid",
+      "material": "TBD_OWNER",
+      "manufacturing": "NOT_DEFINED",
+      "note": "Cross-section is a placeholder; no material or strength claim."
+    },
+    {
+      "part_id": "DA04-L-J3_ELBOW_PITCH_KEEP_OUT_ENVELOPE",
+      "type": "joint keep-out / envelope",
+      "geometry": "concept solid",
+      "material": "TBD_OWNER",
+      "manufacturing": "NOT_DEFINED",
+      "note": "Overall joint envelope only; exact actuator product not selected. Reference volume for packaging review, not a physical component."
+    },
+    {
+      "part_id": "DA04-L-J3_ELBOW_PITCH_MOTOR_GEARCASE",
+      "type": "motor/gearbox case envelope",
+      "geometry": "concept solid",
+      "material": "TBD_OWNER",
+      "manufacturing": "NOT_DEFINED",
+      "note": "Scaled visual shell; product housing, thermal limits and mounting are TBD."
+    },
+    {
+      "part_id": "DA04-L-J3_ELBOW_PITCH_BEARING_CARTRIDGE",
+      "type": "bearing cartridge envelope",
+      "geometry": "concept solid",
+      "material": "TBD_OWNER",
+      "manufacturing": "NOT_DEFINED",
+      "note": "Annular placeholder; bearing type, fit, preload and rating not selected."
+    },
+    {
+      "part_id": "DA04-L-J3_ELBOW_PITCH_OUTPUT_FLANGE",
+      "type": "output flange envelope",
+      "geometry": "concept solid",
+      "material": "TBD_OWNER",
+      "manufacturing": "NOT_DEFINED",
+      "note": "Four-hole visual pattern only; bolt circle, thread, edge distance and fastener are TBD."
+    },
+    {
+      "part_id": "DA04-L-J3_ELBOW_PITCH_OUTPUT_SHAFT",
+      "type": "output shaft envelope",
+      "geometry": "concept solid",
+      "material": "TBD_OWNER",
+      "manufacturing": "NOT_DEFINED",
+      "note": "Scaled shaft placeholder; spline/key, fit, material and allowable torque TBD."
+    },
+    {
+      "part_id": "DA04-L-A3_WRIST_LINK",
+      "type": "wrist link",
+      "geometry": "concept solid",
+      "material": "TBD_OWNER",
+      "manufacturing": "NOT_DEFINED",
+      "note": "Static neutral pose; wrist axis is shown, not kinematically constrained."
+    },
+    {
+      "part_id": "DA04-L-J4_WRIST_PITCH_KEEP_OUT_ENVELOPE",
+      "type": "joint keep-out / envelope",
+      "geometry": "concept solid",
+      "material": "TBD_OWNER",
+      "manufacturing": "NOT_DEFINED",
+      "note": "Overall joint envelope only; exact actuator product not selected. Reference volume for packaging review, not a physical component."
+    },
+    {
+      "part_id": "DA04-L-J4_WRIST_PITCH_MOTOR_GEARCASE",
+      "type": "motor/gearbox case envelope",
+      "geometry": "concept solid",
+      "material": "TBD_OWNER",
+      "manufacturing": "NOT_DEFINED",
+      "note": "Scaled visual shell; product housing, thermal limits and mounting are TBD."
+    },
+    {
+      "part_id": "DA04-L-J4_WRIST_PITCH_BEARING_CARTRIDGE",
+      "type": "bearing cartridge envelope",
+      "geometry": "concept solid",
+      "material": "TBD_OWNER",
+      "manufacturing": "NOT_DEFINED",
+      "note": "Annular placeholder; bearing type, fit, preload and rating not selected."
+    },
+    {
+      "part_id": "DA04-L-J4_WRIST_PITCH_OUTPUT_FLANGE",
+      "type": "output flange envelope",
+      "geometry": "concept solid",
+      "material": "TBD_OWNER",
+      "manufacturing": "NOT_DEFINED",
+      "note": "Four-hole visual pattern only; bolt circle, thread, edge distance and fastener are TBD."
+    },
+    {
+      "part_id": "DA04-L-J4_WRIST_PITCH_OUTPUT_SHAFT",
+      "type": "output shaft envelope",
+      "geometry": "concept solid",
+      "material": "TBD_OWNER",
+      "manufacturing": "NOT_DEFINED",
+      "note": "Scaled shaft placeholder; spline/key, fit, material and allowable torque TBD."
+    },
+    {
+      "part_id": "DA04-L-TOOL_FLANGE",
+      "type": "tool flange",
+      "geometry": "concept solid",
+      "material": "TBD_OWNER",
+      "manufacturing": "NOT_DEFINED",
+      "note": "End-effector datum at 450 mm from shoulder; flange envelope is illustrative only."
+    },
+    {
+      "part_id": "DA04-R-J1_SHOULDER_YAW_KEEP_OUT_ENVELOPE",
+      "type": "joint keep-out / envelope",
+      "geometry": "concept solid",
+      "material": "TBD_OWNER",
+      "manufacturing": "NOT_DEFINED",
+      "note": "Overall joint envelope only; exact actuator product not selected. Reference volume for packaging review, not a physical component."
+    },
+    {
+      "part_id": "DA04-R-J1_SHOULDER_YAW_MOTOR_GEARCASE",
+      "type": "motor/gearbox case envelope",
+      "geometry": "concept solid",
+      "material": "TBD_OWNER",
+      "manufacturing": "NOT_DEFINED",
+      "note": "Scaled visual shell; product housing, thermal limits and mounting are TBD."
+    },
+    {
+      "part_id": "DA04-R-J1_SHOULDER_YAW_BEARING_CARTRIDGE",
+      "type": "bearing cartridge envelope",
+      "geometry": "concept solid",
+      "material": "TBD_OWNER",
+      "manufacturing": "NOT_DEFINED",
+      "note": "Annular placeholder; bearing type, fit, preload and rating not selected."
+    },
+    {
+      "part_id": "DA04-R-J1_SHOULDER_YAW_OUTPUT_FLANGE",
+      "type": "output flange envelope",
+      "geometry": "concept solid",
+      "material": "TBD_OWNER",
+      "manufacturing": "NOT_DEFINED",
+      "note": "Four-hole visual pattern only; bolt circle, thread, edge distance and fastener are TBD."
+    },
+    {
+      "part_id": "DA04-R-J1_SHOULDER_YAW_OUTPUT_SHAFT",
+      "type": "output shaft envelope",
+      "geometry": "concept solid",
+      "material": "TBD_OWNER",
+      "manufacturing": "NOT_DEFINED",
+      "note": "Scaled shaft placeholder; spline/key, fit, material and allowable torque TBD."
+    },
+    {
+      "part_id": "DA04-R-A1_UPPER_ARM",
+      "type": "link / simplified round envelope",
+      "geometry": "concept solid",
+      "material": "TBD_OWNER",
+      "manufacturing": "NOT_DEFINED",
+      "note": "Cross-section is a placeholder; no material or strength claim."
+    },
+    {
+      "part_id": "DA04-R-J2_SHOULDER_PITCH_KEEP_OUT_ENVELOPE",
+      "type": "joint keep-out / envelope",
+      "geometry": "concept solid",
+      "material": "TBD_OWNER",
+      "manufacturing": "NOT_DEFINED",
+      "note": "Overall joint envelope only; exact actuator product not selected. Reference volume for packaging review, not a physical component."
+    },
+    {
+      "part_id": "DA04-R-J2_SHOULDER_PITCH_MOTOR_GEARCASE",
+      "type": "motor/gearbox case envelope",
+      "geometry": "concept solid",
+      "material": "TBD_OWNER",
+      "manufacturing": "NOT_DEFINED",
+      "note": "Scaled visual shell; product housing, thermal limits and mounting are TBD."
+    },
+    {
+      "part_id": "DA04-R-J2_SHOULDER_PITCH_BEARING_CARTRIDGE",
+      "type": "bearing cartridge envelope",
+      "geometry": "concept solid",
+      "material": "TBD_OWNER",
+      "manufacturing": "NOT_DEFINED",
+      "note": "Annular placeholder; bearing type, fit, preload and rating not selected."
+    },
+    {
+      "part_id": "DA04-R-J2_SHOULDER_PITCH_OUTPUT_FLANGE",
+      "type": "output flange envelope",
+      "geometry": "concept solid",
+      "material": "TBD_OWNER",
+      "manufacturing": "NOT_DEFINED",
+      "note": "Four-hole visual pattern only; bolt circle, thread, edge distance and fastener are TBD."
+    },
+    {
+      "part_id": "DA04-R-J2_SHOULDER_PITCH_OUTPUT_SHAFT",
+      "type": "output shaft envelope",
+      "geometry": "concept solid",
+      "material": "TBD_OWNER",
+      "manufacturing": "NOT_DEFINED",
+      "note": "Scaled shaft placeholder; spline/key, fit, material and allowable torque TBD."
+    },
+    {
+      "part_id": "DA04-R-A2_FOREARM",
+      "type": "link / simplified round envelope",
+      "geometry": "concept solid",
+      "material": "TBD_OWNER",
+      "manufacturing": "NOT_DEFINED",
+      "note": "Cross-section is a placeholder; no material or strength claim."
+    },
+    {
+      "part_id": "DA04-R-J3_ELBOW_PITCH_KEEP_OUT_ENVELOPE",
+      "type": "joint keep-out / envelope",
+      "geometry": "concept solid",
+      "material": "TBD_OWNER",
+      "manufacturing": "NOT_DEFINED",
+      "note": "Overall joint envelope only; exact actuator product not selected. Reference volume for packaging review, not a physical component."
+    },
+    {
+      "part_id": "DA04-R-J3_ELBOW_PITCH_MOTOR_GEARCASE",
+      "type": "motor/gearbox case envelope",
+      "geometry": "concept solid",
+      "material": "TBD_OWNER",
+      "manufacturing": "NOT_DEFINED",
+      "note": "Scaled visual shell; product housing, thermal limits and mounting are TBD."
+    },
+    {
+      "part_id": "DA04-R-J3_ELBOW_PITCH_BEARING_CARTRIDGE",
+      "type": "bearing cartridge envelope",
+      "geometry": "concept solid",
+      "material": "TBD_OWNER",
+      "manufacturing": "NOT_DEFINED",
+      "note": "Annular placeholder; bearing type, fit, preload and rating not selected."
+    },
+    {
+      "part_id": "DA04-R-J3_ELBOW_PITCH_OUTPUT_FLANGE",
+      "type": "output flange envelope",
+      "geometry": "concept solid",
+      "material": "TBD_OWNER",
+      "manufacturing": "NOT_DEFINED",
+      "note": "Four-hole visual pattern only; bolt circle, thread, edge distance and fastener are TBD."
+    },
+    {
+      "part_id": "DA04-R-J3_ELBOW_PITCH_OUTPUT_SHAFT",
+      "type": "output shaft envelope",
+      "geometry": "concept solid",
+      "material": "TBD_OWNER",
+      "manufacturing": "NOT_DEFINED",
+      "note": "Scaled shaft placeholder; spline/key, fit, material and allowable torque TBD."
+    },
+    {
+      "part_id": "DA04-R-A3_WRIST_LINK",
+      "type": "wrist link",
+      "geometry": "concept solid",
+      "material": "TBD_OWNER",
+      "manufacturing": "NOT_DEFINED",
+      "note": "Static neutral pose; wrist axis is shown, not kinematically constrained."
+    },
+    {
+      "part_id": "DA04-R-J4_WRIST_PITCH_KEEP_OUT_ENVELOPE",
+      "type": "joint keep-out / envelope",
+      "geometry": "concept solid",
+      "material": "TBD_OWNER",
+      "manufacturing": "NOT_DEFINED",
+      "note": "Overall joint envelope only; exact actuator product not selected. Reference volume for packaging review, not a physical component."
+    },
+    {
+      "part_id": "DA04-R-J4_WRIST_PITCH_MOTOR_GEARCASE",
+      "type": "motor/gearbox case envelope",
+      "geometry": "concept solid",
+      "material": "TBD_OWNER",
+      "manufacturing": "NOT_DEFINED",
+      "note": "Scaled visual shell; product housing, thermal limits and mounting are TBD."
+    },
+    {
+      "part_id": "DA04-R-J4_WRIST_PITCH_BEARING_CARTRIDGE",
+      "type": "bearing cartridge envelope",
+      "geometry": "concept solid",
+      "material": "TBD_OWNER",
+      "manufacturing": "NOT_DEFINED",
+      "note": "Annular placeholder; bearing type, fit, preload and rating not selected."
+    },
+    {
+      "part_id": "DA04-R-J4_WRIST_PITCH_OUTPUT_FLANGE",
+      "type": "output flange envelope",
+      "geometry": "concept solid",
+      "material": "TBD_OWNER",
+      "manufacturing": "NOT_DEFINED",
+      "note": "Four-hole visual pattern only; bolt circle, thread, edge distance and fastener are TBD."
+    },
+    {
+      "part_id": "DA04-R-J4_WRIST_PITCH_OUTPUT_SHAFT",
+      "type": "output shaft envelope",
+      "geometry": "concept solid",
+      "material": "TBD_OWNER",
+      "manufacturing": "NOT_DEFINED",
+      "note": "Scaled shaft placeholder; spline/key, fit, material and allowable torque TBD."
+    },
+    {
+      "part_id": "DA04-R-TOOL_FLANGE",
+      "type": "tool flange",
+      "geometry": "concept solid",
+      "material": "TBD_OWNER",
+      "manufacturing": "NOT_DEFINED",
+      "note": "End-effector datum at 450 mm from shoulder; flange envelope is illustrative only."
+    }
+  ],
+  "generated_step_envelope_mm": {
+    "X_forward": 574.0,
+    "Y_left": 1320.0,
+    "Z_up": 1200.0
+  },
+  "envelope_source": "Measured by importing the exported STEP assembly in CadQuery; static union bounding box, not a drawing dimension or verified target.",
+  "scope_exclusions": [
+    "No moving mates or kinematic solver",
+    "No selected actuator/gearbox/bearing/shaft product geometry",
+    "No material assignment or validated mass properties",
+    "No manufacturing tolerances, fasteners or detailed mounting patterns",
+    "No collision/swept-volume or cable-sweep proof",
+    "No structural FEA, fatigue, thermal, EMC or physical test evidence"
+  ],
+  "part_count": 65
+}

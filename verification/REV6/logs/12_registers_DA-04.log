@@ -1,0 +1,42 @@
+# host: Linux x86_64; Ubuntu 24.04.5 LTS
+# cwd: <WORK>
+# cmd: python3 -I scripts/registers_vs_step.py <CHECKOUT>/repo DA-04 out/DA-04.json
+# start: 2026-12-28T16:51:00Z
+DA-04 joints in register 10 joint modules in STEP 8
+  L_SHOULDER_YAW    CH01 origin [0.0, 200.0, 800.0] register axis [0.0, 0.0, 1.0] STEP output shaft [0.0, 0.0, 1.0] -> AGREE; label L/L position left; chain TORSO->L_SHOULDER
+  L_SHOULDER_PITCH  CH02 origin [0.0, 400.0, 800.0] register axis [1.0, 0.0, 0.0] STEP output shaft [1.0, 0.0, 0.0] -> AGREE; label L/L position left; chain L_SHOULDER->L_UPPER_ARM
+  L_ELBOW_PITCH     CH03 origin [0.0, 600.0, 800.0] register axis [1.0, 0.0, 0.0] STEP output shaft [1.0, 0.0, 0.0] -> AGREE; label L/L position left; chain L_UPPER_ARM->L_FOREARM
+  L_WRIST_PITCH     CH04 origin [0.0, 620.0, 800.0] register axis [1.0, 0.0, 0.0] STEP output shaft [-0.0, 1.0, 0.0] -> DIFFERENT AXIS; label L/L position left; chain L_FOREARM->L_TOOL
+  R_SHOULDER_YAW    CH05 origin [0.0, -200.0, 800.0] register axis [0.0, 0.0, 1.0] STEP output shaft [0.0, 0.0, 1.0] -> AGREE; label R/R position right; chain TORSO->R_SHOULDER
+  R_SHOULDER_PITCH  CH06 origin [0.0, -400.0, 800.0] register axis [-1.0, 0.0, 0.0] STEP output shaft [1.0, 0.0, 0.0] -> OPPOSITE SIGN; label R/R position right; chain R_SHOULDER->R_UPPER_ARM
+  R_ELBOW_PITCH     CH07 origin [0.0, -600.0, 800.0] register axis [-1.0, 0.0, 0.0] STEP output shaft [1.0, 0.0, 0.0] -> OPPOSITE SIGN; label R/R position right; chain R_UPPER_ARM->R_FOREARM
+  R_WRIST_PITCH     CH08 origin [0.0, -620.0, 800.0] register axis [-1.0, 0.0, 0.0] STEP output shaft [-0.0, 1.0, 0.0] -> DIFFERENT AXIS; label R/R position right; chain R_FOREARM->R_TOOL
+  BASE_LEFT_DRIVE: origin [-215.0, 270.0, 72.0] matches no joint module (nearest DA04-L-J1_SHOULDER_YAW at 762.3 mm)
+  BASE_RIGHT_DRIVE: origin [215.0, -270.0, 72.0] matches no joint module (nearest DA04-R-J1_SHOULDER_YAW at 762.3 mm)
+  modules without a register row: []
+  parents never defined as a child (excluding root): ['CHASSIS', 'TORSO']
+  channel map cols ['concept', 'cib_channel', 'function', 'status', 'driver_power_route', 'control_interface', 'logic_supply', 'source_revision']
+    ['DA-04', 'CH01', 'L_SHOULDER_YAW', 'BASELINE', 'external fused power distribution; not on CIB PCB', 'CMD_P/CMD_N + DRV_EN + DRV_FAULT (protocol/levels TBD)', '+5V_LOGIC/GND only; current rating TBD']
+    ['DA-04', 'CH02', 'L_SHOULDER_PITCH', 'BASELINE', 'external fused power distribution; not on CIB PCB', 'CMD_P/CMD_N + DRV_EN + DRV_FAULT (protocol/levels TBD)', '+5V_LOGIC/GND only; current rating TBD']
+    ['DA-04', 'CH03', 'L_ELBOW_PITCH', 'BASELINE', 'external fused power distribution; not on CIB PCB', 'CMD_P/CMD_N + DRV_EN + DRV_FAULT (protocol/levels TBD)', '+5V_LOGIC/GND only; current rating TBD']
+    ['DA-04', 'CH04', 'L_WRIST_PITCH', 'BASELINE', 'external fused power distribution; not on CIB PCB', 'CMD_P/CMD_N + DRV_EN + DRV_FAULT (protocol/levels TBD)', '+5V_LOGIC/GND only; current rating TBD']
+    ['DA-04', 'CH05', 'R_SHOULDER_YAW', 'BASELINE', 'external fused power distribution; not on CIB PCB', 'CMD_P/CMD_N + DRV_EN + DRV_FAULT (protocol/levels TBD)', '+5V_LOGIC/GND only; current rating TBD']
+    ['DA-04', 'CH06', 'R_SHOULDER_PITCH', 'BASELINE', 'external fused power distribution; not on CIB PCB', 'CMD_P/CMD_N + DRV_EN + DRV_FAULT (protocol/levels TBD)', '+5V_LOGIC/GND only; current rating TBD']
+    ['DA-04', 'CH07', 'R_ELBOW_PITCH', 'BASELINE', 'external fused power distribution; not on CIB PCB', 'CMD_P/CMD_N + DRV_EN + DRV_FAULT (protocol/levels TBD)', '+5V_LOGIC/GND only; current rating TBD']
+    ['DA-04', 'CH08', 'R_WRIST_PITCH', 'BASELINE', 'external fused power distribution; not on CIB PCB', 'CMD_P/CMD_N + DRV_EN + DRV_FAULT (protocol/levels TBD)', '+5V_LOGIC/GND only; current rating TBD']
+    ['DA-04', 'CH09', 'BASE_LEFT_DRIVE', 'BASELINE', 'external fused power distribution; not on CIB PCB', 'CMD_P/CMD_N + DRV_EN + DRV_FAULT (protocol/levels TBD)', '+5V_LOGIC/GND only; current rating TBD']
+    ['DA-04', 'CH10', 'BASE_RIGHT_DRIVE', 'BASELINE', 'external fused power distribution; not on CIB PCB', 'CMD_P/CMD_N + DRV_EN + DRV_FAULT (protocol/levels TBD)', '+5V_LOGIC/GND only; current rating TBD']
+    ['DA-04', 'CH11', 'L_GRIPPER_OPTIONAL', 'OPTIONAL_NOT_BASELINE', 'external fused power distribution; not on CIB PCB', 'CMD_P/CMD_N + DRV_EN + DRV_FAULT (protocol/levels TBD)', '+5V_LOGIC/GND only; current rating TBD']
+    ['DA-04', 'CH12', 'R_GRIPPER_OPTIONAL', 'OPTIONAL_NOT_BASELINE', 'external fused power distribution; not on CIB PCB', 'CMD_P/CMD_N + DRV_EN + DRV_FAULT (protocol/levels TBD)', '+5V_LOGIC/GND only; current rating TBD']
+    ['DA-04', 'CH13', 'UNASSIGNED_SPARE', 'SPARE', 'external fused power distribution; not on CIB PCB', 'CMD_P/CMD_N + DRV_EN + DRV_FAULT (protocol/levels TBD)', '+5V_LOGIC/GND only; current rating TBD']
+    ['DA-04', 'CH14', 'UNASSIGNED_SPARE', 'SPARE', 'external fused power distribution; not on CIB PCB', 'CMD_P/CMD_N + DRV_EN + DRV_FAULT (protocol/levels TBD)', '+5V_LOGIC/GND only; current rating TBD']
+    ['DA-04', 'CH15', 'UNASSIGNED_SPARE', 'SPARE', 'external fused power distribution; not on CIB PCB', 'CMD_P/CMD_N + DRV_EN + DRV_FAULT (protocol/levels TBD)', '+5V_LOGIC/GND only; current rating TBD']
+    ['DA-04', 'CH16', 'UNASSIGNED_SPARE', 'SPARE', 'external fused power distribution; not on CIB PCB', 'CMD_P/CMD_N + DRV_EN + DRV_FAULT (protocol/levels TBD)', '+5V_LOGIC/GND only; current rating TBD']
+   IF DA-04-IF-01 MOBILE_CHASSIS -> WHEEL_MODULES | 500×600 mm base target; four wheels | wheel bearing/axle and driven pair definition TBD
+   IF DA-04-IF-02 MOBILE_CHASSIS -> TORSO_BASE | fixed torso mount | bolt pattern/stiffness/centre of gravity TBD
+   IF DA-04-IF-03 TORSO -> SHOULDER_MODULES | 400 mm torso width target | shoulder spacing and datum TBD
+   IF DA-04-IF-04 ARM_SEGMENT_1 -> ELBOW_MODULE | 200 mm centre-line assumed | section/material/fasteners TBD
+   IF DA-04-IF-05 ARM_SEGMENT_2 -> WRIST_MODULE | 200 mm centre-line assumed | section/material/fasteners TBD
+   IF DA-04-IF-06 TORSO_TO_BASE -> MOVING_HARNESS | moving cable path | allowed motion, fatigue and strain relief TBD
+# end: 2026-12-28T16:51:01Z
+# exit: 0

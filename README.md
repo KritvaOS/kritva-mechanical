@@ -19,7 +19,7 @@
 | Status Reporting | Report published and source registered in kritva-program (D-249, D-256; see section 10); informational only, no credit. Intern work: [intern status](feasibility/interns/STATUS.md) and [concept matrix](feasibility/interns/MATRIX.md), not reviewed or accepted |
 | License | [LICENSE](LICENSE) (Apache License 2.0) |
 
-**Current state in one line:** this repository contains planning documents and, under [methodology/](methodology/README.md), a scripted open-source mechanical workflow (CAD inspection, meshing, static and modal FEA, regression checks) run on third-party models only (task ROB-MECH-056). No Kritva robot CAD, drawing, BOM, calculation, fixture, firmware or physical hardware exists here, and nothing in it authorises procurement, fabrication, assembly or physical testing.
+**Current state in one line:** this repository contains planning documents; a preliminary, unvalidated Rev6 digital design package (four concept assemblies and the KMECH-CIB-16 board, allowed by program decision D-244); and, under [methodology/](methodology/README.md), a scripted open-source mechanical workflow (CAD inspection, meshing, static and modal FEA, regression checks) run on third-party models only (task ROB-MECH-056). No released drawing, product BOM, calculation, fixture, firmware or physical hardware exists here, and nothing in it authorises procurement, fabrication, assembly, energization or physical testing.
 
 ## 1. Purpose and Scope
 
@@ -106,7 +106,7 @@ The files named in the first four rows exist today (the planning and verificatio
 | [verification/](verification/) | Sanity plan and regression plan (plans only; no check is implemented). Later test procedures | MIXED; plans IMPLEMENTED as drafts (PROPOSED), checks NOT YET IMPLEMENTED | Yes |
 | [methodology/](methodology/README.md) | Open-source mechanical workflow on third-party models: pinned toolchain, model manifest, setup, fetch, run and validate scripts, structural and modal cases, regression baselines, interim report (task ROB-MECH-056, PLANNING_ONLY). Not Kritva geometry. Its own `cad/` and `results/` subfolders are unrelated to the robot `cad/` and `results/` rows below | MIXED; IMPLEMENTED, not accepted; generated outputs and downloaded models are git-ignored | Yes |
 | [reviews/](reviews/) | Recorded external and independent reviews with finding dispositions | EVIDENCE; IMPLEMENTED (one advisory review recorded) | Append only |
-| [feasibility/](feasibility/) | Paper-only feasibility study: study plan, intern assignments, design guidelines, evaluation criteria, registers, templates, 12 concept READMEs (artwork-based, v0.3.0) and checkpoint review records. No CAD, BOM, quote or procurement | MIXED; IMPLEMENTED as drafts (PROPOSED), assessments NOT YET STARTED | Yes (interns edit only their concept folders) |
+| [feasibility/](feasibility/) | Paper-only feasibility study: study plan, intern assignments, design guidelines, evaluation criteria, registers, templates, 12 concept READMEs (artwork-based, v0.3.0) and checkpoint review records. Rev6 preliminary CAD for DA-01, DA-04, QR-02 and QR-04 only (D-244); no product BOM, quote or procurement | MIXED; IMPLEMENTED as drafts (PROPOSED), assessments NOT YET STARTED | Yes (interns edit only their concept folders) |
 | `requirements/` | Robot-level mechanical requirements and load cases | AUTHORITATIVE once approved; NOT YET IMPLEMENTED | Yes |
 | `architecture/` | Frame, torso, limb and joint architecture, interface control | AUTHORITATIVE once approved; NOT YET IMPLEMENTED | Yes |
 | `cad/` | Native CAD sources and neutral exports | INPUT; NOT YET IMPLEMENTED, needs a registered, owner-cleared task (section 13) | Via CAD tool |
@@ -161,7 +161,7 @@ No toolchain beyond Git and Python 3 is defined. The only commands are the Makef
 
 The program's standard make targets are listed above and none is implemented. `scripts/gate.sh` exits with code 3 (`NOT_IMPLEMENTED`); GNU make itself reports any failed recipe as exit status 2 and prints `Error 3`, so run `sh scripts/gate.sh <target>` when the exact code 3 is needed. An unimplemented target is never reported as a pass.
 
-Working practice today: edit Markdown on a branch, run the README check above and `make test-tools`, and open a pull request. Commit CAD or binary design files only under a registered, owner-cleared task (section 13) and after a storage and revision convention is approved.
+Working practice today: edit Markdown on a branch, run the README check above and `make test-tools`, and open a pull request. Except for the Rev6 scope of D-244, commit CAD or binary design files only under a registered, owner-cleared task (section 13) and after a storage and revision convention is approved.
 
 ## 7. Dependencies and Interfaces
 

@@ -1,0 +1,51 @@
+# host: Linux x86_64; Ubuntu 24.04.5 LTS
+# cwd: <WORK>
+# cmd: python3 -I <CHECKOUT>/repo/engineering/electrical/KMECH-CIB-16/tools/power_budget.py <CHECKOUT>/repo/engineering/electrical/KMECH-CIB-16/ELECTRICAL_LOAD_SCHEDULE_TEMPLATE.csv
+# start: 2026-12-28T16:54:04Z
+INPUT INCOMPLETE / INVALID; no aggregate current screen is produced:
+ - line 2: missing V_nominal_V, I_cont_A, I_peak_A, simultaneous_factor, wire_length_one_way_m, conductor_area_mm2
+ - line 3: missing V_nominal_V, I_cont_A, I_peak_A, simultaneous_factor, wire_length_one_way_m, conductor_area_mm2
+ - line 4: missing V_nominal_V, I_cont_A, I_peak_A, simultaneous_factor, wire_length_one_way_m, conductor_area_mm2
+ - line 5: missing V_nominal_V, I_cont_A, I_peak_A, simultaneous_factor, wire_length_one_way_m, conductor_area_mm2
+ - line 6: missing V_nominal_V, I_cont_A, I_peak_A, simultaneous_factor, wire_length_one_way_m, conductor_area_mm2
+ - line 7: missing V_nominal_V, I_cont_A, I_peak_A, simultaneous_factor, wire_length_one_way_m, conductor_area_mm2
+ - line 8: missing V_nominal_V, I_cont_A, I_peak_A, simultaneous_factor, wire_length_one_way_m, conductor_area_mm2
+ - line 9: missing V_nominal_V, I_cont_A, I_peak_A, simultaneous_factor, wire_length_one_way_m, conductor_area_mm2
+ - line 10: missing V_nominal_V, I_cont_A, I_peak_A, simultaneous_factor, wire_length_one_way_m, conductor_area_mm2
+ - line 11: missing V_nominal_V, I_cont_A, I_peak_A, simultaneous_factor, wire_length_one_way_m, conductor_area_mm2
+ - line 12: missing V_nominal_V, I_cont_A, I_peak_A, simultaneous_factor, wire_length_one_way_m, conductor_area_mm2
+ - line 13: missing V_nominal_V, I_cont_A, I_peak_A, simultaneous_factor, wire_length_one_way_m, conductor_area_mm2
+ - line 14: missing V_nominal_V, I_cont_A, I_peak_A, simultaneous_factor, wire_length_one_way_m, conductor_area_mm2
+ - line 15: missing V_nominal_V, I_cont_A, I_peak_A, simultaneous_factor, wire_length_one_way_m, conductor_area_mm2
+ - line 16: missing V_nominal_V, I_cont_A, I_peak_A, simultaneous_factor, wire_length_one_way_m, conductor_area_mm2
+ - line 17: missing V_nominal_V, I_cont_A, I_peak_A, simultaneous_factor, wire_length_one_way_m, conductor_area_mm2
+ - line 18: missing V_nominal_V, I_cont_A, I_peak_A, simultaneous_factor, wire_length_one_way_m, conductor_area_mm2
+ - line 19: missing V_nominal_V, I_cont_A, I_peak_A, simultaneous_factor, wire_length_one_way_m, conductor_area_mm2
+ - line 20: missing V_nominal_V, I_cont_A, I_peak_A, simultaneous_factor, wire_length_one_way_m, conductor_area_mm2
+ - line 21: missing V_nominal_V, I_cont_A, I_peak_A, simultaneous_factor, wire_length_one_way_m, conductor_area_mm2
+ - line 22: missing V_nominal_V, I_cont_A, I_peak_A, simultaneous_factor, wire_length_one_way_m, conductor_area_mm2
+ - line 23: missing V_nominal_V, I_cont_A, I_peak_A, simultaneous_factor, wire_length_one_way_m, conductor_area_mm2
+ - line 24: missing V_nominal_V, I_cont_A, I_peak_A, simultaneous_factor, wire_length_one_way_m, conductor_area_mm2
+ - line 25: missing V_nominal_V, I_cont_A, I_peak_A, simultaneous_factor, wire_length_one_way_m, conductor_area_mm2
+ - line 26: missing V_nominal_V, I_cont_A, I_peak_A, simultaneous_factor, wire_length_one_way_m, conductor_area_mm2
+ - line 27: missing V_nominal_V, I_cont_A, I_peak_A, simultaneous_factor, wire_length_one_way_m, conductor_area_mm2
+ - line 28: missing V_nominal_V, I_cont_A, I_peak_A, simultaneous_factor, wire_length_one_way_m, conductor_area_mm2
+ - line 29: missing V_nominal_V, I_cont_A, I_peak_A, simultaneous_factor, wire_length_one_way_m, conductor_area_mm2
+ - line 30: missing V_nominal_V, I_cont_A, I_peak_A, simultaneous_factor, wire_length_one_way_m, conductor_area_mm2
+ - line 31: missing V_nominal_V, I_cont_A, I_peak_A, simultaneous_factor, wire_length_one_way_m, conductor_area_mm2
+ - line 32: missing V_nominal_V, I_cont_A, I_peak_A, simultaneous_factor, wire_length_one_way_m, conductor_area_mm2
+ - line 33: missing V_nominal_V, I_cont_A, I_peak_A, simultaneous_factor, wire_length_one_way_m, conductor_area_mm2
+ - line 34: missing V_nominal_V, I_cont_A, I_peak_A, simultaneous_factor, wire_length_one_way_m, conductor_area_mm2
+ - line 35: missing V_nominal_V, I_cont_A, I_peak_A, simultaneous_factor, wire_length_one_way_m, conductor_area_mm2
+ - line 36: missing V_nominal_V, I_cont_A, I_peak_A, simultaneous_factor, wire_length_one_way_m, conductor_area_mm2
+ - line 37: missing V_nominal_V, I_cont_A, I_peak_A, simultaneous_factor, wire_length_one_way_m, conductor_area_mm2
+ - line 38: missing V_nominal_V, I_cont_A, I_peak_A, simultaneous_factor, wire_length_one_way_m, conductor_area_mm2
+ - line 39: missing V_nominal_V, I_cont_A, I_peak_A, simultaneous_factor, wire_length_one_way_m, conductor_area_mm2
+ - line 40: missing V_nominal_V, I_cont_A, I_peak_A, simultaneous_factor, wire_length_one_way_m, conductor_area_mm2
+ - line 41: missing V_nominal_V, I_cont_A, I_peak_A, simultaneous_factor, wire_length_one_way_m, conductor_area_mm2
+ - line 42: missing V_nominal_V, I_cont_A, I_peak_A, simultaneous_factor, wire_length_one_way_m, conductor_area_mm2
+ - line 43: missing V_nominal_V, I_cont_A, I_peak_A, simultaneous_factor, wire_length_one_way_m, conductor_area_mm2
+ - line 44: missing V_nominal_V, I_cont_A, I_peak_A, simultaneous_factor, wire_length_one_way_m, conductor_area_mm2
+ - line 45: missing V_nominal_V, I_cont_A, I_peak_A, simultaneous_factor, wire_length_one_way_m, conductor_area_mm2
+# end: 2026-12-28T16:54:04Z
+# exit: 2

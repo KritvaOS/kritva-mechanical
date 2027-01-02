@@ -16,7 +16,7 @@
 
 This folder contains the planning, requirements, engineering guidelines, concept assessments and checkpoint reviews for the Kritva robot mechanical feasibility study, which compares six dual-arm and six quadruped/legged concepts.
 
-**Current state:** Paper-only feasibility study. No CAD, final BOM, quotations or procurement. Mechanical HOLD D-003 remains in effect.
+**Current state:** Paper-only feasibility study. No final BOM, quotations or procurement. Preliminary Rev6 CAD exists for DA-01, DA-04, QR-02 and QR-04 only, under D-244. Mechanical HOLD D-003 remains in effect for everything else.
 
 The study evaluates 12 concepts over four weeks. All specifications not supported by evidence remain TBD or UNKNOWN.
 

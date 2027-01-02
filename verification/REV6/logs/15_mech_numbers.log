@@ -1,0 +1,29 @@
+# host: Linux x86_64; Ubuntu 24.04.5 LTS
+# cwd: <WORK>
+# cmd: python3 -I scripts/mech_numbers.py out
+# start: 2026-12-28T16:55:37Z
+QR-02 body X[-175,175] Y[-130,130] Z[227.5,477.5] tray X[-125,125] Y[-85,85] Z[224,232] tray below body by 3.5
+  sensor pod None
+  FL HAA [-140.0, 100.0, 390.0] HFE [-140.0, 100.0, 360.0] KFE [-180.0, 140.0, 205.0] foot [-225.0, 210.0, 10.0] pad X[-260,-190] Y[180,240] Z[1,19]; gearcase overlap in Z 5.52; keep-out overlap 18.0; thigh 165.0 mm of which inside body 123.8; lean out of XZ plane thigh 14.0 shank 20.2 deg
+  FR HAA [140.0, 100.0, 390.0] HFE [140.0, 100.0, 360.0] KFE [180.0, 140.0, 205.0] foot [225.0, 210.0, 10.0] pad X[190,260] Y[180,240] Z[1,19]; gearcase overlap in Z 5.52; keep-out overlap 18.0; thigh 165.0 mm of which inside body 123.8; lean out of XZ plane thigh 14.0 shank 20.2 deg
+  RL HAA [-140.0, -100.0, 390.0] HFE [-140.0, -100.0, 360.0] KFE [-180.0, -140.0, 205.0] foot [-225.0, -210.0, 10.0] pad X[-260,-190] Y[-240,-180] Z[1,19]; gearcase overlap in Z 5.52; keep-out overlap 18.0; thigh 165.0 mm of which inside body 123.8; lean out of XZ plane thigh 14.0 shank 20.2 deg
+  RR HAA [140.0, -100.0, 390.0] HFE [140.0, -100.0, 360.0] KFE [180.0, -140.0, 205.0] foot [225.0, -210.0, 10.0] pad X[190,260] Y[-240,-180] Z[1,19]; gearcase overlap in Z 5.52; keep-out overlap 18.0; thigh 165.0 mm of which inside body 123.8; lean out of XZ plane thigh 14.0 shank 20.2 deg
+QR-04 body X[-225,225] Y[-140,140] Z[440,760] tray X[-165,165] Y[-95,95] Z[437,447] tray below body by 3.0
+  sensor pod ('X[-60,60] Y[-45,45] Z[764.5,819.5]', 'gap to body', 4.5)
+  FL HAA [-170.0, 100.0, 630.0] HFE [-170.0, 100.0, 600.0] KFE [-225.0, 170.0, 300.0] foot [-275.0, 230.0, 10.0] pad X[-310,-240] Y[200,260] Z[0,20]; gearcase overlap in Z 6.26; keep-out overlap 19.0; thigh 312.9 mm of which inside body 166.9; lean out of XZ plane thigh 12.9 shank 11.9 deg
+  FR HAA [170.0, 100.0, 630.0] HFE [170.0, 100.0, 600.0] KFE [225.0, 170.0, 300.0] foot [275.0, 230.0, 10.0] pad X[240,310] Y[200,260] Z[0,20]; gearcase overlap in Z 6.26; keep-out overlap 19.0; thigh 312.9 mm of which inside body 166.9; lean out of XZ plane thigh 12.9 shank 11.9 deg
+  RL HAA [-170.0, -100.0, 630.0] HFE [-170.0, -100.0, 600.0] KFE [-225.0, -170.0, 300.0] foot [-275.0, -230.0, 10.0] pad X[-310,-240] Y[-260,-200] Z[0,20]; gearcase overlap in Z 6.26; keep-out overlap 19.0; thigh 312.9 mm of which inside body 166.9; lean out of XZ plane thigh 12.9 shank 11.9 deg
+  RR HAA [170.0, -100.0, 630.0] HFE [170.0, -100.0, 600.0] KFE [225.0, -170.0, 300.0] foot [275.0, -230.0, 10.0] pad X[240,310] Y[-260,-200] Z[0,20]; gearcase overlap in Z 6.26; keep-out overlap 19.0; thigh 312.9 mm of which inside body 166.9; lean out of XZ plane thigh 12.9 shank 11.9 deg
+DA-01 base X[-150,150] Y[-125,125] Z[0,12] enclosure X[-120,120] Y[-95,95] Z[12,227]
+   L gearcase J1 X[-22.94,22.94] Y[82.06,127.94] Z[277.74,306.26] wrist shaft X[-4.37,4.37] Y[415.12,426.62] Z[287.63,296.37] flange X[-22.5,22.5] Y[405,435] Z[278,306] gripper X[-32.5,32.5] Y[415,455] Z[271,313] forearm X[-14,14] Y[255,405] Z[278,306]
+   R gearcase J1 X[-22.94,22.94] Y[-127.94,-82.06] Z[277.74,306.26] wrist shaft X[-4.37,4.37] Y[-394.88,-383.38] Z[287.63,296.37] flange X[-22.5,22.5] Y[-435,-405] Z[278,306] gripper X[-32.5,32.5] Y[-455,-415] Z[271,313] forearm X[-14,14] Y[-405,-255] Z[278,306]
+DA-04 chassis X[-250,250] Y[-300,300] Z[85,205] deck X[-220,220] Y[-260,260] Z[205,215] torso X[-200,200] Y[-125,125] Z[285,935] plate X[-165,165] Y[-102.5,102.5] Z[269,287]
+  wheels {'DA04-WHEEL-R-R': 'X[-287,-143] Y[-291,-249] Z[0,144]', 'DA04-WHEEL-R-F': 'X[143,287] Y[-291,-249] Z[0,144]', 'DA04-WHEEL-L-R': 'X[-287,-143] Y[249,291] Z[0,144]', 'DA04-WHEEL-L-F': 'X[143,287] Y[249,291] Z[0,144]'}
+   L joint centres [[-0.0, 200.0, 800.0], [-0.0, 400.0, 800.0], [-0.0, 600.0, 800.0], [0.0, 620.0, 800.0]] spacings [200.0, 200.0, 20.0] upper arm X[-17,17] Y[200,400] Z[783,817] forearm X[-16,16] Y[400,600] Z[784,816] tool flange X[-36,36] Y[620,660] Z[783,817] wrist shaft X[-4.18,4.18] Y[629.68,640.68] Z[795.82,804.18]
+   R joint centres [[-0.0, -200.0, 800.0], [-0.0, -400.0, 800.0], [-0.0, -600.0, 800.0], [0.0, -620.0, 800.0]] spacings [200.0, 200.0, 20.0] upper arm X[-17,17] Y[-400,-200] Z[783,817] forearm X[-16,16] Y[-600,-400] Z[784,816] tool flange X[-36,36] Y[-660,-620] Z[783,817] wrist shaft X[-4.18,4.18] Y[-610.32,-599.32] Z[795.82,804.18]
+DA-01 flanges 6 distinct hole axis positions 24 breaking the flange edge 24 hole outer edge / flange radius max 1.0489
+DA-04 flanges 8 distinct hole axis positions 32 breaking the flange edge 32 hole outer edge / flange radius max 1.0489
+QR-02 flanges 12 distinct hole axis positions 48 breaking the flange edge 48 hole outer edge / flange radius max 1.0489
+QR-04 flanges 12 distinct hole axis positions 48 breaking the flange edge 48 hole outer edge / flange radius max 1.0489
+# end: 2026-12-28T16:55:37Z
+# exit: 0

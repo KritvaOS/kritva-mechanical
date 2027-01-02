@@ -1,0 +1,8 @@
+# host: Linux x86_64; Ubuntu 24.04.5 LTS
+# cwd: <WORK>
+# cmd: python3 -I scripts/source_vs_step.py <CHECKOUT>/repo QR-02 out/QR-02.json
+# start: 2026-12-28T16:51:01Z
+QR-02 source parts 78 STEP parts 78 names equal True max rel volume diff 4.91e-13 max bbox diff mm 0.0004
+  outside tolerance (0.01% volume, 0.02 mm bbox): 0
+# end: 2026-12-28T16:51:01Z
+# exit: 0

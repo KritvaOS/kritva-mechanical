@@ -1,0 +1,503 @@
+<?xml version='1.0' encoding='utf-8'?>
+<export version="D">
+  <design>
+    <source>KMECH-CIB-16</source>
+    <date>2026-12-25</date>
+    <tool>Rev6 netlist generator</tool>
+  </design>
+  <components>
+    <comp ref="J1">
+      <value>CTRL_CH01_CH08</value>
+      <footprint>Kritva_Interfaces:HDR_2x24_P2.54</footprint>
+    </comp>
+    <comp ref="J2">
+      <value>CTRL_CH09_CH16</value>
+      <footprint>Kritva_Interfaces:HDR_2x24_P2.54</footprint>
+    </comp>
+    <comp ref="J3">
+      <value>DRIVER_CH01</value>
+      <footprint>Kritva_Interfaces:HDR_2x3_P2.54</footprint>
+    </comp>
+    <comp ref="J4">
+      <value>DRIVER_CH02</value>
+      <footprint>Kritva_Interfaces:HDR_2x3_P2.54</footprint>
+    </comp>
+    <comp ref="J5">
+      <value>DRIVER_CH03</value>
+      <footprint>Kritva_Interfaces:HDR_2x3_P2.54</footprint>
+    </comp>
+    <comp ref="J6">
+      <value>DRIVER_CH04</value>
+      <footprint>Kritva_Interfaces:HDR_2x3_P2.54</footprint>
+    </comp>
+    <comp ref="J7">
+      <value>DRIVER_CH05</value>
+      <footprint>Kritva_Interfaces:HDR_2x3_P2.54</footprint>
+    </comp>
+    <comp ref="J8">
+      <value>DRIVER_CH06</value>
+      <footprint>Kritva_Interfaces:HDR_2x3_P2.54</footprint>
+    </comp>
+    <comp ref="J9">
+      <value>DRIVER_CH07</value>
+      <footprint>Kritva_Interfaces:HDR_2x3_P2.54</footprint>
+    </comp>
+    <comp ref="J10">
+      <value>DRIVER_CH08</value>
+      <footprint>Kritva_Interfaces:HDR_2x3_P2.54</footprint>
+    </comp>
+    <comp ref="J11">
+      <value>DRIVER_CH09</value>
+      <footprint>Kritva_Interfaces:HDR_2x3_P2.54</footprint>
+    </comp>
+    <comp ref="J12">
+      <value>DRIVER_CH10</value>
+      <footprint>Kritva_Interfaces:HDR_2x3_P2.54</footprint>
+    </comp>
+    <comp ref="J13">
+      <value>DRIVER_CH11</value>
+      <footprint>Kritva_Interfaces:HDR_2x3_P2.54</footprint>
+    </comp>
+    <comp ref="J14">
+      <value>DRIVER_CH12</value>
+      <footprint>Kritva_Interfaces:HDR_2x3_P2.54</footprint>
+    </comp>
+    <comp ref="J15">
+      <value>DRIVER_CH13</value>
+      <footprint>Kritva_Interfaces:HDR_2x3_P2.54</footprint>
+    </comp>
+    <comp ref="J16">
+      <value>DRIVER_CH14</value>
+      <footprint>Kritva_Interfaces:HDR_2x3_P2.54</footprint>
+    </comp>
+    <comp ref="J17">
+      <value>DRIVER_CH15</value>
+      <footprint>Kritva_Interfaces:HDR_2x3_P2.54</footprint>
+    </comp>
+    <comp ref="J18">
+      <value>DRIVER_CH16</value>
+      <footprint>Kritva_Interfaces:HDR_2x3_P2.54</footprint>
+    </comp>
+    <comp ref="J19">
+      <value>5V_LOGIC_IN</value>
+      <footprint>Kritva_Interfaces:HDR_1x02_P2.54</footprint>
+    </comp>
+    <comp ref="J20">
+      <value>ESTOP_MON_IN</value>
+      <footprint>Kritva_Interfaces:HDR_1x02_P2.54</footprint>
+    </comp>
+    <comp ref="J21">
+      <value>ESTOP_MON_OUT</value>
+      <footprint>Kritva_Interfaces:HDR_1x02_P2.54</footprint>
+    </comp>
+  </components>
+  <libparts>
+    <libpart lib="Kritva_Interfaces" part="HDR_2x24_P2.54">
+      <pins>
+        <pin num="1" name="1" type="passive" />
+        <pin num="2" name="2" type="passive" />
+        <pin num="3" name="3" type="passive" />
+        <pin num="4" name="4" type="passive" />
+        <pin num="5" name="5" type="passive" />
+        <pin num="6" name="6" type="passive" />
+        <pin num="7" name="7" type="passive" />
+        <pin num="8" name="8" type="passive" />
+        <pin num="9" name="9" type="passive" />
+        <pin num="10" name="10" type="passive" />
+        <pin num="11" name="11" type="passive" />
+        <pin num="12" name="12" type="passive" />
+        <pin num="13" name="13" type="passive" />
+        <pin num="14" name="14" type="passive" />
+        <pin num="15" name="15" type="passive" />
+        <pin num="16" name="16" type="passive" />
+        <pin num="17" name="17" type="passive" />
+        <pin num="18" name="18" type="passive" />
+        <pin num="19" name="19" type="passive" />
+        <pin num="20" name="20" type="passive" />
+        <pin num="21" name="21" type="passive" />
+        <pin num="22" name="22" type="passive" />
+        <pin num="23" name="23" type="passive" />
+        <pin num="24" name="24" type="passive" />
+        <pin num="25" name="25" type="passive" />
+        <pin num="26" name="26" type="passive" />
+        <pin num="27" name="27" type="passive" />
+        <pin num="28" name="28" type="passive" />
+        <pin num="29" name="29" type="passive" />
+        <pin num="30" name="30" type="passive" />
+        <pin num="31" name="31" type="passive" />
+        <pin num="32" name="32" type="passive" />
+        <pin num="33" name="33" type="passive" />
+        <pin num="34" name="34" type="passive" />
+        <pin num="35" name="35" type="passive" />
+        <pin num="36" name="36" type="passive" />
+        <pin num="37" name="37" type="passive" />
+        <pin num="38" name="38" type="passive" />
+        <pin num="39" name="39" type="passive" />
+        <pin num="40" name="40" type="passive" />
+        <pin num="41" name="41" type="passive" />
+        <pin num="42" name="42" type="passive" />
+        <pin num="43" name="43" type="passive" />
+        <pin num="44" name="44" type="passive" />
+        <pin num="45" name="45" type="passive" />
+        <pin num="46" name="46" type="passive" />
+        <pin num="47" name="47" type="passive" />
+        <pin num="48" name="48" type="passive" />
+      </pins>
+    </libpart>
+    <libpart lib="Kritva_Interfaces" part="HDR_2x3_P2.54">
+      <pins>
+        <pin num="1" name="1" type="passive" />
+        <pin num="2" name="2" type="passive" />
+        <pin num="3" name="3" type="passive" />
+        <pin num="4" name="4" type="passive" />
+        <pin num="5" name="5" type="passive" />
+        <pin num="6" name="6" type="passive" />
+      </pins>
+    </libpart>
+    <libpart lib="Kritva_Interfaces" part="HDR_1x02_P2.54">
+      <pins>
+        <pin num="1" name="1" type="passive" />
+        <pin num="2" name="2" type="passive" />
+      </pins>
+    </libpart>
+  </libparts>
+  <libraries>
+    <library logical="Kritva_Interfaces">
+      <uri>Kritva_Interfaces</uri>
+    </library>
+  </libraries>
+  <nets>
+    <net code="1" name="CH01_CMD_P">
+      <node ref="J1" pin="1" />
+      <node ref="J3" pin="1" />
+    </net>
+    <net code="2" name="CH01_CMD_N">
+      <node ref="J1" pin="2" />
+      <node ref="J3" pin="2" />
+    </net>
+    <net code="3" name="CH01_DRV_EN">
+      <node ref="J1" pin="3" />
+      <node ref="J3" pin="3" />
+    </net>
+    <net code="4" name="CH01_DRV_FAULT">
+      <node ref="J1" pin="4" />
+      <node ref="J3" pin="4" />
+    </net>
+    <net code="5" name="CH02_CMD_P">
+      <node ref="J1" pin="7" />
+      <node ref="J4" pin="1" />
+    </net>
+    <net code="6" name="CH02_CMD_N">
+      <node ref="J1" pin="8" />
+      <node ref="J4" pin="2" />
+    </net>
+    <net code="7" name="CH02_DRV_EN">
+      <node ref="J1" pin="9" />
+      <node ref="J4" pin="3" />
+    </net>
+    <net code="8" name="CH02_DRV_FAULT">
+      <node ref="J1" pin="10" />
+      <node ref="J4" pin="4" />
+    </net>
+    <net code="9" name="CH03_CMD_P">
+      <node ref="J1" pin="13" />
+      <node ref="J5" pin="1" />
+    </net>
+    <net code="10" name="CH03_CMD_N">
+      <node ref="J1" pin="14" />
+      <node ref="J5" pin="2" />
+    </net>
+    <net code="11" name="CH03_DRV_EN">
+      <node ref="J1" pin="15" />
+      <node ref="J5" pin="3" />
+    </net>
+    <net code="12" name="CH03_DRV_FAULT">
+      <node ref="J1" pin="16" />
+      <node ref="J5" pin="4" />
+    </net>
+    <net code="13" name="CH04_CMD_P">
+      <node ref="J1" pin="19" />
+      <node ref="J6" pin="1" />
+    </net>
+    <net code="14" name="CH04_CMD_N">
+      <node ref="J1" pin="20" />
+      <node ref="J6" pin="2" />
+    </net>
+    <net code="15" name="CH04_DRV_EN">
+      <node ref="J1" pin="21" />
+      <node ref="J6" pin="3" />
+    </net>
+    <net code="16" name="CH04_DRV_FAULT">
+      <node ref="J1" pin="22" />
+      <node ref="J6" pin="4" />
+    </net>
+    <net code="17" name="CH05_CMD_P">
+      <node ref="J1" pin="25" />
+      <node ref="J7" pin="1" />
+    </net>
+    <net code="18" name="CH05_CMD_N">
+      <node ref="J1" pin="26" />
+      <node ref="J7" pin="2" />
+    </net>
+    <net code="19" name="CH05_DRV_EN">
+      <node ref="J1" pin="27" />
+      <node ref="J7" pin="3" />
+    </net>
+    <net code="20" name="CH05_DRV_FAULT">
+      <node ref="J1" pin="28" />
+      <node ref="J7" pin="4" />
+    </net>
+    <net code="21" name="CH06_CMD_P">
+      <node ref="J1" pin="31" />
+      <node ref="J8" pin="1" />
+    </net>
+    <net code="22" name="CH06_CMD_N">
+      <node ref="J1" pin="32" />
+      <node ref="J8" pin="2" />
+    </net>
+    <net code="23" name="CH06_DRV_EN">
+      <node ref="J1" pin="33" />
+      <node ref="J8" pin="3" />
+    </net>
+    <net code="24" name="CH06_DRV_FAULT">
+      <node ref="J1" pin="34" />
+      <node ref="J8" pin="4" />
+    </net>
+    <net code="25" name="CH07_CMD_P">
+      <node ref="J1" pin="37" />
+      <node ref="J9" pin="1" />
+    </net>
+    <net code="26" name="CH07_CMD_N">
+      <node ref="J1" pin="38" />
+      <node ref="J9" pin="2" />
+    </net>
+    <net code="27" name="CH07_DRV_EN">
+      <node ref="J1" pin="39" />
+      <node ref="J9" pin="3" />
+    </net>
+    <net code="28" name="CH07_DRV_FAULT">
+      <node ref="J1" pin="40" />
+      <node ref="J9" pin="4" />
+    </net>
+    <net code="29" name="CH08_CMD_P">
+      <node ref="J1" pin="43" />
+      <node ref="J10" pin="1" />
+    </net>
+    <net code="30" name="CH08_CMD_N">
+      <node ref="J1" pin="44" />
+      <node ref="J10" pin="2" />
+    </net>
+    <net code="31" name="CH08_DRV_EN">
+      <node ref="J1" pin="45" />
+      <node ref="J10" pin="3" />
+    </net>
+    <net code="32" name="CH08_DRV_FAULT">
+      <node ref="J1" pin="46" />
+      <node ref="J10" pin="4" />
+    </net>
+    <net code="33" name="CH09_CMD_P">
+      <node ref="J2" pin="1" />
+      <node ref="J11" pin="1" />
+    </net>
+    <net code="34" name="CH09_CMD_N">
+      <node ref="J2" pin="2" />
+      <node ref="J11" pin="2" />
+    </net>
+    <net code="35" name="CH09_DRV_EN">
+      <node ref="J2" pin="3" />
+      <node ref="J11" pin="3" />
+    </net>
+    <net code="36" name="CH09_DRV_FAULT">
+      <node ref="J2" pin="4" />
+      <node ref="J11" pin="4" />
+    </net>
+    <net code="37" name="CH10_CMD_P">
+      <node ref="J2" pin="7" />
+      <node ref="J12" pin="1" />
+    </net>
+    <net code="38" name="CH10_CMD_N">
+      <node ref="J2" pin="8" />
+      <node ref="J12" pin="2" />
+    </net>
+    <net code="39" name="CH10_DRV_EN">
+      <node ref="J2" pin="9" />
+      <node ref="J12" pin="3" />
+    </net>
+    <net code="40" name="CH10_DRV_FAULT">
+      <node ref="J2" pin="10" />
+      <node ref="J12" pin="4" />
+    </net>
+    <net code="41" name="CH11_CMD_P">
+      <node ref="J2" pin="13" />
+      <node ref="J13" pin="1" />
+    </net>
+    <net code="42" name="CH11_CMD_N">
+      <node ref="J2" pin="14" />
+      <node ref="J13" pin="2" />
+    </net>
+    <net code="43" name="CH11_DRV_EN">
+      <node ref="J2" pin="15" />
+      <node ref="J13" pin="3" />
+    </net>
+    <net code="44" name="CH11_DRV_FAULT">
+      <node ref="J2" pin="16" />
+      <node ref="J13" pin="4" />
+    </net>
+    <net code="45" name="CH12_CMD_P">
+      <node ref="J2" pin="19" />
+      <node ref="J14" pin="1" />
+    </net>
+    <net code="46" name="CH12_CMD_N">
+      <node ref="J2" pin="20" />
+      <node ref="J14" pin="2" />
+    </net>
+    <net code="47" name="CH12_DRV_EN">
+      <node ref="J2" pin="21" />
+      <node ref="J14" pin="3" />
+    </net>
+    <net code="48" name="CH12_DRV_FAULT">
+      <node ref="J2" pin="22" />
+      <node ref="J14" pin="4" />
+    </net>
+    <net code="49" name="CH13_CMD_P">
+      <node ref="J2" pin="25" />
+      <node ref="J15" pin="1" />
+    </net>
+    <net code="50" name="CH13_CMD_N">
+      <node ref="J2" pin="26" />
+      <node ref="J15" pin="2" />
+    </net>
+    <net code="51" name="CH13_DRV_EN">
+      <node ref="J2" pin="27" />
+      <node ref="J15" pin="3" />
+    </net>
+    <net code="52" name="CH13_DRV_FAULT">
+      <node ref="J2" pin="28" />
+      <node ref="J15" pin="4" />
+    </net>
+    <net code="53" name="CH14_CMD_P">
+      <node ref="J2" pin="31" />
+      <node ref="J16" pin="1" />
+    </net>
+    <net code="54" name="CH14_CMD_N">
+      <node ref="J2" pin="32" />
+      <node ref="J16" pin="2" />
+    </net>
+    <net code="55" name="CH14_DRV_EN">
+      <node ref="J2" pin="33" />
+      <node ref="J16" pin="3" />
+    </net>
+    <net code="56" name="CH14_DRV_FAULT">
+      <node ref="J2" pin="34" />
+      <node ref="J16" pin="4" />
+    </net>
+    <net code="57" name="CH15_CMD_P">
+      <node ref="J2" pin="37" />
+      <node ref="J17" pin="1" />
+    </net>
+    <net code="58" name="CH15_CMD_N">
+      <node ref="J2" pin="38" />
+      <node ref="J17" pin="2" />
+    </net>
+    <net code="59" name="CH15_DRV_EN">
+      <node ref="J2" pin="39" />
+      <node ref="J17" pin="3" />
+    </net>
+    <net code="60" name="CH15_DRV_FAULT">
+      <node ref="J2" pin="40" />
+      <node ref="J17" pin="4" />
+    </net>
+    <net code="61" name="CH16_CMD_P">
+      <node ref="J2" pin="43" />
+      <node ref="J18" pin="1" />
+    </net>
+    <net code="62" name="CH16_CMD_N">
+      <node ref="J2" pin="44" />
+      <node ref="J18" pin="2" />
+    </net>
+    <net code="63" name="CH16_DRV_EN">
+      <node ref="J2" pin="45" />
+      <node ref="J18" pin="3" />
+    </net>
+    <net code="64" name="CH16_DRV_FAULT">
+      <node ref="J2" pin="46" />
+      <node ref="J18" pin="4" />
+    </net>
+    <net code="65" name="+5V_LOGIC">
+      <node ref="J1" pin="5" />
+      <node ref="J1" pin="11" />
+      <node ref="J1" pin="17" />
+      <node ref="J1" pin="23" />
+      <node ref="J1" pin="29" />
+      <node ref="J1" pin="35" />
+      <node ref="J1" pin="41" />
+      <node ref="J1" pin="47" />
+      <node ref="J2" pin="5" />
+      <node ref="J2" pin="11" />
+      <node ref="J2" pin="17" />
+      <node ref="J2" pin="23" />
+      <node ref="J2" pin="29" />
+      <node ref="J2" pin="35" />
+      <node ref="J2" pin="41" />
+      <node ref="J2" pin="47" />
+      <node ref="J3" pin="5" />
+      <node ref="J4" pin="5" />
+      <node ref="J5" pin="5" />
+      <node ref="J6" pin="5" />
+      <node ref="J7" pin="5" />
+      <node ref="J8" pin="5" />
+      <node ref="J9" pin="5" />
+      <node ref="J10" pin="5" />
+      <node ref="J11" pin="5" />
+      <node ref="J12" pin="5" />
+      <node ref="J13" pin="5" />
+      <node ref="J14" pin="5" />
+      <node ref="J15" pin="5" />
+      <node ref="J16" pin="5" />
+      <node ref="J17" pin="5" />
+      <node ref="J18" pin="5" />
+      <node ref="J19" pin="1" />
+    </net>
+    <net code="66" name="GND">
+      <node ref="J1" pin="6" />
+      <node ref="J1" pin="12" />
+      <node ref="J1" pin="18" />
+      <node ref="J1" pin="24" />
+      <node ref="J1" pin="30" />
+      <node ref="J1" pin="36" />
+      <node ref="J1" pin="42" />
+      <node ref="J1" pin="48" />
+      <node ref="J2" pin="6" />
+      <node ref="J2" pin="12" />
+      <node ref="J2" pin="18" />
+      <node ref="J2" pin="24" />
+      <node ref="J2" pin="30" />
+      <node ref="J2" pin="36" />
+      <node ref="J2" pin="42" />
+      <node ref="J2" pin="48" />
+      <node ref="J3" pin="6" />
+      <node ref="J4" pin="6" />
+      <node ref="J5" pin="6" />
+      <node ref="J6" pin="6" />
+      <node ref="J7" pin="6" />
+      <node ref="J8" pin="6" />
+      <node ref="J9" pin="6" />
+      <node ref="J10" pin="6" />
+      <node ref="J11" pin="6" />
+      <node ref="J12" pin="6" />
+      <node ref="J13" pin="6" />
+      <node ref="J14" pin="6" />
+      <node ref="J15" pin="6" />
+      <node ref="J16" pin="6" />
+      <node ref="J17" pin="6" />
+      <node ref="J18" pin="6" />
+      <node ref="J19" pin="2" />
+      <node ref="J20" pin="2" />
+      <node ref="J21" pin="2" />
+    </net>
+    <net code="67" name="ESTOP_MON">
+      <node ref="J20" pin="1" />
+      <node ref="J21" pin="1" />
+    </net>
+  </nets>
+</export>
