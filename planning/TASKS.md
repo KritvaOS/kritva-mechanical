@@ -8,7 +8,7 @@
 | Status | PROPOSED, PLANNING_ONLY (the `ROB-MECH` prefix and workstream `ROB_MECH` are registered in kritva-program by D-249, 2026-12-29; no task is baselined, weighted or credited) |
 | Owner | Dinesh (program owner) |
 | Reviewer / Approver | Dinesh; independent mechanical reviewer not yet identified (program decision PD-007 pending) |
-| Version | 0.1.8 |
+| Version | 0.1.9 |
 | Last Updated | 2027-01-02 |
 | Authority | AUTHORITATIVE for this repository's local task records (role, not approval). INPUT to `status/status.json` once that exists. Not the program baseline. |
 | Related Tasks / Milestones | ROB-MECH-001 to ROB-MECH-056; ROB-M0 to ROB-M5; alignment batch B3 |
@@ -161,7 +161,7 @@ The task was registered after the work ran: pull request [#108](https://github.c
 
 | ID | Task | Depends on | Owner | Execution | Review | Acceptance | Git | Notes |
 |---|---|---|---|---|---|---|---|---|
-| ROB-MECH-056 | Establish and validate a reproducible open-source mechanical workflow on third-party models | 001 | Intern1 | IMPLEMENTED | CHANGES_REQUESTED | NOT_RUN | COMMITTED | PLANNING_ONLY. ROB-M0. Pull request #108 (head `e6baf278f04b27d6822b0ab9e7013112897394c0`), not merged. Third-party models only. Results use placeholder materials and loads and are not design evidence. Owner authorization recorded 2027-01-02 (section 4.7). |
+| ROB-MECH-056 | Establish and validate a reproducible open-source mechanical workflow on third-party models | 001 | Intern1 | IMPLEMENTED | CHANGES_REQUESTED | NOT_RUN | SYNCED | PLANNING_ONLY. ROB-M0. Pull request #108 merged by the owner on 2027-01-02 as `971c6db7d5babdafd2f71d8839a3c6268af0c332` (head `39244a8ddbcca26667b9919e39a16fc9adbebb39`); the last recorded review is the owner's CHANGES_REQUESTED on `c91ac2c6`, and no approving review is recorded. Its commits predate the task and carry `Tasks: None`. Local run on the owner's machine passed 51 checks (AC-056-04 pending owner decision); AC-056-05 open. Third-party models only. Results use placeholder materials and loads and are not design evidence. Owner authorization recorded 2027-01-02 (section 4.7). |
 
 ## 4. Task definitions
 
