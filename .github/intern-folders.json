@@ -1,0 +1,38 @@
+{
+  "owners": [
+    "dineshannayya"
+  ],
+  "interns": {
+    "INTERN-01": {
+      "accounts": [
+        "AmDeep"
+      ],
+      "concepts": [
+        "DA-01",
+        "QR-02",
+        "DA-04",
+        "QR-04"
+      ]
+    },
+    "INTERN-02": {
+      "accounts": [
+        "Divagar-2006"
+      ],
+      "concepts": [
+        "QR-01",
+        "DA-02",
+        "DA-03",
+        "QR-05"
+      ]
+    },
+    "INTERN-03": {
+      "accounts": [],
+      "concepts": [
+        "DA-05",
+        "QR-03",
+        "DA-06",
+        "QR-06"
+      ]
+    }
+  }
+}

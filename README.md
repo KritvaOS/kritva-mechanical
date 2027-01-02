@@ -16,7 +16,7 @@
 | Milestones | [planning/MILESTONE.md](planning/MILESTONE.md) (PROPOSED, working planning baseline) |
 | Tasks | [planning/TASKS.md](planning/TASKS.md) (PROPOSED; `ROB-MECH` prefix registered as planning only by kritva-program D-249) |
 | Acceptance Criteria | [planning/ACCEPTANCE_CRITERIA.md](planning/ACCEPTANCE_CRITERIA.md) (PROPOSED, version 0.1.0) |
-| Status Reporting | Generator drafted, no report committed yet (see section 10); workstream `ROB_MECH` registered in kritva-program (D-249), status source not registered |
+| Status Reporting | Report published and source registered in kritva-program (D-249, D-256; see section 10); informational only, no credit. Intern work: [intern status](feasibility/interns/STATUS.md) and [concept matrix](feasibility/interns/MATRIX.md), not reviewed or accepted |
 | License | [LICENSE](LICENSE) (Apache License 2.0) |
 
 **Current state in one line:** this repository contains planning documents only. No CAD, drawing, BOM, calculation, fixture, firmware or physical hardware exists here, and nothing in it authorises procurement, fabrication, assembly or physical testing.
@@ -107,9 +107,9 @@ The files named in the first four rows exist today (the planning and verificatio
 | [feasibility/](feasibility/) | Paper-only feasibility study: study plan, intern assignments, design guidelines, evaluation criteria, registers, templates, 12 concept READMEs (artwork-based, v0.3.0) and checkpoint review records. No CAD, BOM, quote or procurement | MIXED; IMPLEMENTED as drafts (PROPOSED), assessments NOT YET STARTED | Yes (interns edit only their concept folders) |
 | `requirements/` | Robot-level mechanical requirements and load cases | AUTHORITATIVE once approved; NOT YET IMPLEMENTED | Yes |
 | `architecture/` | Frame, torso, limb and joint architecture, interface control | AUTHORITATIVE once approved; NOT YET IMPLEMENTED | Yes |
-| `cad/` | Native CAD sources and neutral exports | INPUT; NOT YET IMPLEMENTED, on hold (section 13) | Via CAD tool |
+| `cad/` | Native CAD sources and neutral exports | INPUT; NOT YET IMPLEMENTED, needs a registered, owner-cleared task (section 13) | Via CAD tool |
 | `drawings/` | Released drawings | EVIDENCE once released; NOT YET IMPLEMENTED | Append only |
-| `bom/` | Bill of materials | INPUT; NOT YET IMPLEMENTED, on hold (section 13) | Yes |
+| `bom/` | Bill of materials | INPUT; NOT YET IMPLEMENTED, needs a registered, owner-cleared task (section 13) | Yes |
 | `assembly/` | Assembly and inspection procedures | AUTHORITATIVE once approved; NOT YET IMPLEMENTED | Yes |
 | `results/` | Immutable, revision-specific verification evidence | EVIDENCE; NOT YET IMPLEMENTED | Append only |
 | [scripts/status/](scripts/status/) | Status generator and checker (`gen_status.py`), the vendored program schema 2.0 and its [provenance](scripts/status/PROVENANCE.md) | INPUT; IMPLEMENTED as a draft (PROPOSED) | Only by re-copying the schema from kritva-program |
@@ -154,13 +154,13 @@ No toolchain beyond Git and Python 3 is defined. The only commands are the Makef
 
 The program's standard make targets are listed above and none is implemented. `scripts/gate.sh` exits with code 3 (`NOT_IMPLEMENTED`); GNU make itself reports any failed recipe as exit status 2 and prints `Error 3`, so run `sh scripts/gate.sh <target>` when the exact code 3 is needed. An unimplemented target is never reported as a pass.
 
-Working practice today: edit Markdown on a branch, run the README check above and `make test-tools`, and open a pull request. Do not commit CAD or binary design files until the hold in section 13 allows it and a storage and revision convention is approved.
+Working practice today: edit Markdown on a branch, run the README check above and `make test-tools`, and open a pull request. Commit CAD or binary design files only under a registered, owner-cleared task (section 13) and after a storage and revision convention is approved.
 
 ## 7. Dependencies and Interfaces
 
 | Dependency | Direction | Kind | Contract | State |
 |---|---|---|---|---|
-| `kritva-program` | upstream | governance | Status schema 2.0, task IDs, baseline, gates, commit standard | ESTABLISHED for the program; this repository is registered (D-249), but its status source is not, so its progress is UNVERIFIED |
+| `kritva-program` | upstream | governance | Status schema 2.0, task IDs, baseline, gates, commit standard | ESTABLISHED for the program; this repository and its status source are registered (D-249, D-256); reports are informational only |
 | `kritva-actuator` | upstream | design | Actuator mounting interface, dimensions, loads, mass properties, operating limits | PLANNED (no robot-side interface document exists) |
 | `kritva-actuator-s`, `-m`, `-l` | upstream | design | Variant geometry, sizing results and mounting datums | PLANNED; sizing inputs in those repositories are reported by an external audit as still preliminary (not verified here) |
 | `kritva-actuator-embedded` | upstream | design | Controller and board envelope, connectors, wiring routes | PLANNED |
@@ -179,7 +179,7 @@ Accepting a milestone for planning does not mean its tasks are done, its evidenc
 
 ## 9. Tasks and Acceptance Criteria
 
-Tasks live in a single canonical register, [planning/TASKS.md](planning/TASKS.md), with one stable ID each (`ROB-MECH-001` to `ROB-MECH-054` are drafted; 053 and 054 are PLANNING_ONLY). The ID family `ROB-MECH-NNN` is registered in kritva-program (D-249). A task earns credit only through an approved baseline entry, and none exists. Existing actuator task IDs (`ACT-INT`, `ACT-EMB`, `ACT-S`, `ACT-M`, `ACT-L`) are preserved and are not renumbered or reused here.
+Tasks live in a single canonical register, [planning/TASKS.md](planning/TASKS.md), with one stable ID each (`ROB-MECH-001` to `ROB-MECH-055` are drafted; 053 to 055 are PLANNING_ONLY). The ID family `ROB-MECH-NNN` is registered in kritva-program (D-249). A task earns credit only through an approved baseline entry, and none exists. Existing actuator task IDs (`ACT-INT`, `ACT-EMB`, `ACT-S`, `ACT-M`, `ACT-L`) are preserved and are not renumbered or reused here.
 
 Acceptance criteria live in [planning/ACCEPTANCE_CRITERIA.md](planning/ACCEPTANCE_CRITERIA.md), written to the program template. Work is not accepted because a file exists, a commit was made, a pull request merged or a local test passed. A task is done only when it meets the program definition of done: stable ID, testable criteria, merged through the required review, required checks passed on the exact closing commit, reviews recorded against that commit, documentation updated and evidence pointing at immutable references.
 
@@ -192,7 +192,7 @@ Four things are kept apart and never merged into one flag or percentage:
 - **Acceptance:** decided by the program's acceptance authority, not by this repository's report.
 - **Release readiness:** the result of the applicable gates.
 
-Mechanism: `status/status.json` (schema 2.0) is generated by `scripts/status/gen_status.py` from the task register at a Git commit, validated against the vendored program schema, and checked by the unit tests in CI once the file is committed. It would then be registered as a source in kritva-program and consolidated there. Today the generator exists but no report is committed. The repository and its workstream ID `ROB_MECH` are registered (D-249), but no status source is. Until one is registered, this repository's progress is UNVERIFIED in the program view, which is the accurate state.
+Mechanism: `status/status.json` (schema 2.0) is generated by `scripts/status/gen_status.py` from the task register at a Git commit, validated against the vendored program schema, and checked by the unit tests in CI. The repository and its workstream ID `ROB_MECH` are registered (D-249), and kritva-program consolidates this report as a registered source (D-256). Under D-256 the reported status is informational only: it carries no weight, approval, accepted progress, credit or gate effect.
 
 This repository sends facts only. It never claims program approval or credit, never edits the program baseline or task weights, and does not add hardware-version or phase fields to the status file unless the approved schema allows them. Progress percentages and task counts are not written in this README; see the program's generated status view.
 
@@ -251,8 +251,8 @@ Open-gate summary (a summary of what this repository must respect, not the gate 
 
 | Gate | Controls | Authority and status | Evidence needed to close | Prohibited while open |
 |---|---|---|---|---|
-| Mechanical HOLD (D-003) | Mechanical CAD, actuators, BOM, quotes, procurement, fabrication, prototype, design freeze | kritva-program decision, Accepted. Lifted by D-052 for the actuator workstreams, by D-244 for the Rev6 digital scope, and by D-249 (2026-12-29) for digital and analytical engineering under `MECHANICAL` (`hold: false`). Every other restriction stays in force | A separate written approval and qualified review for each remaining activity | Quotes, procurement, spending, manufacturing drawings or release, fabrication, PCB manufacture, prototype, assembly, installation, hardware connection, energization, physical or loaded testing, deployment and design freeze. Digital work still needs a registered task that is not BLOCKED and that the owner has cleared to start |
-| P6 LAB & ROBOT entry | Entry to the lab and robot phase | kritva-program gate register; V2-M6 stays on HOLD and D-249 does not meet its reopening condition | The reopening decision and the P6 criteria, still pending | Treating any planning acceptance as entry to P6 |
+| Mechanical restrictions (D-003 as clarified by D-249 and D-255) | Robot-level CAD/assemblies, calculations, FEA/modal simulation, design-review drawings and draft BOMs are permitted under registered, owner-cleared tasks and required reviews | kritva-program D-249 removed the blanket parent hold for digital/analytical engineering; D-255 (proposed, effective on program PR merge) explicitly includes robot-level CAD and detailed digital design. Physical execution remains gated | Separate written owner authorization and qualified reviews for manufacturing release, procurement, fabrication, prototype assembly, energization and physical testing | Quotes, purchases, spending, manufacturing release, fabrication, PCB manufacture, prototype build, assembly, installation, hardware connection, energization, physical or loaded testing, deployment and design freeze |
+| P6 LAB & ROBOT entry | Entry to the lab and physical robot phase | kritva-program V2-M6 remains on HOLD; D-255 is digital-engineering authorization only | Separate physical reopening decision, mechanical/safety readiness evidence and independent safety path | Treating CAD/FEA progress or design review as lab or physical authorization |
 | Actuator release gates (A, B, C) | Actuator design release, bench validation, safety and release acceptance | Owned by `kritva-actuator`; state not verified here (an external audit reports none passed) | Per the actuator repository's own records | Using actuator results as robot-level evidence |
 
 Lifting a hold or passing one gate does not approve a design, waive another gate or authorise physical operation. Closing a child-repository input does not close a parent gate. Planning-document work in this repository is not CAD, BOM, procurement, fabrication or prototype work, and is treated as permitted under the hold; if the owner reads the hold differently, this section is corrected.

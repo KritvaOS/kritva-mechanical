@@ -1,7 +1,7 @@
 # Kritva Mechanical CAD Workflow
 
-Status: ACCEPTED (documentation policy only; future implementation remains gated)
-Implementation Gate: HOLD (D-003)
+Status: ACCEPTED (documentation policy; digital CAD and analysis authorized by kritva-program D-255, effective on its merge)
+Implementation Gate: DIGITAL ENGINEERING PERMITTED; physical execution remains gated
 Owner Approval: Accepted by the owner (Dinesh, chat, 2026-12-04), recorded as kritva-program D-194 for revision v4 at commit cb5871fe258fd7b0241820438094eb8edeccf9ce; open items recorded in D-193, units and axis convention in D-192
 Revision: v4.1, 2026-12-06 (header only: Status and Owner Approval now record D-194; the body is identical to v4, the revision D-194 accepts). Earlier: v4, 2026-12-04 (adds section 16 change control, states that the evaluation weights stay proposed, and adds the licence of Kritva's own CAD files as an open decision; no change to status, gate or any recorded decision. v3 corrected the unverified DA-02 frame statement in section 7 and updated open decisions after owner acceptance in chat)
 Intended path: `docs/CAD_WORKFLOW.md` in KritvaOS/kritva-mechanical
@@ -13,20 +13,20 @@ Describe the CAD methodology Kritva intends to follow if and when CAD is authori
 
 ## 2. Current Governance Constraints
 
-This document defines a proposed future engineering workflow. It does not authorize CAD implementation, geometry creation, simulation, component selection, design release, or any activity prohibited by D-003. D-003 (Mechanical work on HOLD: CAD, actuators, BOM, quotes, procurement, fabrication, prototype, design freeze; status Accepted) is recorded in [kritva-program v2/DECISIONS.md](https://github.com/KritvaOS/kritva-program/blob/main/v2/DECISIONS.md). D-052 lifted the hold for the actuator workstreams only (ACT_S, ACT_M, ACT_L, ACT_EMB, ACT_INT, run in the actuator repositories); it does not cover robot-level CAD. The restatements in AGENTS.md and STUDY_PLAN.md apply. No CAD application may be used to create Kritva robot geometry, including training or demonstration geometry, until the owner explicitly authorizes that activity.
+D-003 is clarified by kritva-program D-249 and D-255. D-255 explicitly permits robot-level digital mechanical engineering, including Kritva CAD geometry and assemblies, CAD-derived analysis, engineering calculations, FEA/modal simulation, design-review drawings and draft BOMs, when performed under registered, owner-cleared tasks with required criteria and reviews. This permission does not authorize manufacturing drawing release, quotations, spending, procurement, fabrication, PCB manufacture, prototype build, assembly, installation, hardware connection, energization, physical/loaded testing, deployment or design freeze; each remains subject to separate written owner authorization and qualified reviews. V2-M6 LAB & ROBOT remains HOLD. D-052 continues to govern the actuator workstreams separately.
 
 | Activity | Current status |
 |---|---|
 | Documentation and paper analysis | Permitted within study scope |
 | Reading public CAD tool documentation | Permitted |
 | Comparing tool capabilities from public documentation | Permitted |
-| CAD geometry generation | HOLD |
-| CAD training exercises that generate geometry | HOLD |
-| CAD-derived mass, inertia or CoM | HOLD |
-| FEA and CAD-based simulation | HOLD |
+| CAD geometry generation and assembly modelling | PERMITTED under registered, owner-cleared tasks and review controls (D-255) |
+| CAD toolchain evaluation and non-production exercises | PERMITTED when task-scoped; do not use unlicensed third-party geometry or imply design validation |
+| CAD-derived mass, inertia or CoM | PERMITTED as analytical evidence; assumptions and source maturity must be stated |
+| FEA and CAD-based simulation | PERMITTED as simulation evidence; not physical or safety validation |
 | Actuator, bearing, slip-ring selection | Paper analysis only; no selection or commitment |
-| Final BOM, supplier quotations | HOLD |
-| Procurement, fabrication, prototypes | HOLD |
+| Draft engineering BOM and candidate component analysis | PERMITTED for design review; no quotes or purchasing commitments |
+| Procurement, fabrication, prototypes and physical tests | HOLD; separate written authorization required |
 
 Feasibility evidence stays paper-based. Mass estimates (CP3-07) and major component categories (CP3-08) are satisfied by paper estimates and categories, not CAD properties or final selections. Week-4 plans that mention CAD mass properties, component selection or FEA are paper-only analysis while the hold is in force.
 
@@ -42,7 +42,7 @@ Feasibility evidence stays paper-based. Mass estimates (CP3-07) and major compon
 
 | Tool | Possible role | Status |
 |---|---|---|
-| OpenSCAD | Simple scripted CSG parts | Optional future auxiliary tool only; not a supported production tool, never an authoritative source, no Kritva geometry while D-003 is in force |
+| OpenSCAD | Simple scripted CSG parts | Optional auxiliary tool only; not a supported production tool and never an authoritative source. Any Kritva geometry must follow D-255 task, review and provenance controls |
 | CadQuery | Python parametric solids, STEP export | Candidate for evaluation |
 | build123d | Python parametric solids on OpenCascade, STEP export | Candidate for evaluation |
 | FreeCAD (GUI and Python API) | Integration, assemblies, drawings; possible native modelling | Candidate |
@@ -97,7 +97,7 @@ A tool supporting STEP does not imply support for all AP242 capabilities (FreeCA
 
 ## 7. Engineering Units and Coordinate Systems
 
-Status of this section: the convention below is recorded as D-192 in kritva-program v2/DECISIONS.md (owner, chat, 2026-12-04), and kritva-program is the authority for decisions. It is a documentation convention only; it does not lift D-003 or authorize CAD. The coordinate inventory is done and the migration of DA-02, DA-03 and QR-01 to this convention was merged in kritva-mechanical PR #66; the other concepts state no frame and adopt the convention when geometry or joint records are first created.
+Status of this section: the convention below is recorded as D-192 in kritva-program v2/DECISIONS.md (owner, chat, 2026-12-04). D-255 separately authorizes digital CAD and analysis; the coordinate convention remains a documentation convention and does not authorize physical work. The coordinate inventory is done and the migration of DA-02, DA-03 and QR-01 to this convention was merged in kritva-mechanical PR #66; the other concepts state no frame and adopt the convention when geometry or joint records are first created.
 
 Confirmed in the repository: before PR #66 the three concepts with a mass budget (DA-02, DA-03, QR-01) stated the same frame orientation in their MASS_BUDGET.md (X right, Y forward, Z up); they now state X forward, Y left, Z up, with the previous values kept beside each changed value. Origins differ (DA-02: centre of the base-plate underside; DA-03: ground at the centre of the base; QR-01: ground at the centre of the support rectangle). DA-01, DA-04, QR-02 and QR-04 state no frame and have no mass estimate. DA-05, DA-06, QR-03, QR-05 and QR-06 have only a README. Joint axis directions are assumed or TBD in every concept. This section does not rely on any claim about differing views in the DA-02 sheets; that was not verified in a repository file.
 
@@ -124,15 +124,15 @@ Reuse the existing A0/A1 hardware-version and P0/P1 phase conventions unchanged.
 
 ## 10. Engineering Review and Verification
 
-These are future implementation controls. They do not imply implementation has started or that any design is available for review or acceptance. Checks cover geometry validity, interface and dimension conformance, interoperability, unit and frame conformance, and traceability. Human engineering review is mandatory. Future automated validation cannot authorize or approve a design, and structural, clearance, actuator-compatibility and manufacturing judgments remain with engineers.
+These controls apply to digital engineering as it is undertaken under D-255. They do not imply implementation has started or that any design is available for review or acceptance. Checks cover geometry validity, interface and dimension conformance, interoperability, unit and frame conformance, and traceability. Human engineering review is mandatory. Future automated validation cannot authorize or approve a design, and structural, clearance, actuator-compatibility and manufacturing judgments remain with engineers.
 
 ## 11. CAD Implementation Gate
 
-- Default: HOLD.
-- Feasibility completion is not implementation authorization. The study route is CP3 engineering review, CP4 final feasibility review and the G4 owner decision. CP3 PASS and CP4 completion do not release D-003.
-- No activity may begin based solely on a checkpoint result, a merged PR, an intern recommendation, a passing CI run or a tool evaluation.
-- CAD implementation may start only after a separate, explicit owner decision recorded in kritva-program that: identifies the architecture and implementation scope; explicitly authorizes CAD implementation; states which D-003 restrictions are lifted; and preserves every restriction not explicitly released. All other activities remain HOLD.
-- The local record of such a decision is ROB-MECH-052 in planning/TASKS.md; recording it does not itself lift D-003. CAD tasks ROB-MECH-020 and 022 to 026 stay BLOCKED until a program decision reopens robot mechanical work.
+- Digital CAD and analysis are permitted under D-255, once that program decision is merged and the applicable task prerequisites and CAD/file-storage conventions are satisfied.
+- Feasibility checkpoint results, a merged repository PR, an intern recommendation, a passing CI run or a tool evaluation do not constitute design acceptance or physical authorization.
+- Tasks ROB-MECH-020 and ROB-MECH-022 to ROB-MECH-027 are unblocked for digital engineering and remain NOT_STARTED until their prerequisites are met. Their outputs require engineering review and remain non-released.
+- Manufacturing release, quotations, spending, procurement, fabrication, prototype build, assembly, installation, hardware connection, energization, physical/loaded testing, deployment and design freeze remain HOLD pending separate written owner authorization and qualified reviews.
+- V2-M6 LAB & ROBOT remains HOLD. ROB-MECH-052 is not a substitute for the program decision; D-255 is the controlling digital-scope clarification.
 - Decisions needed for the specifically authorized scope must be resolved or explicitly accepted as TBD. Unrelated decisions need not be closed first.
 
 ## 12. Repository and GitHub Workflow
@@ -156,14 +156,14 @@ kritva-program is authoritative for decisions, approvals and gate records. This 
 | Standard units | Recorded as D-192 (section 7); a unit audit of the concept files has not been done |
 | Axis convention (REP-103) | Recorded as D-192 (section 7); applied to DA-02, DA-03 and QR-01 in PR #66 |
 | Dual-arm and quadruped base and support frames, joint axes and zero positions | OWNER-TBD per concept; to be defined when joint records are created |
-| Tool familiarization with generated geometry before the gate lifts | NO. Any exception needs an explicit kritva-program decision that qualifies D-003 and defines who may take part, the generic non-Kritva scope, whether geometry may be created or saved, where files may be kept, and exclusions (Kritva geometry, reuse, assemblies, design work, procurement) |
+| Tool familiarization with generated geometry | PERMITTED under D-255 when tied to a registered task and licence/provenance controls; it does not establish design validation or authorize physical work |
 | External CAD-file licensing | OPEN: permitted licences, attribution, redistribution and commercial-use checks before importing or committing third-party files |
 | Licence of Kritva's own CAD sources and exports | OPEN: the design-file licence, contributor rights and attribution, decided before any CAD file is committed; the repository's existing licence is not assumed to cover design files |
 | External model provenance | OPEN: record source, revision or date, format, licence and usage limits, and whether the model is verified or approximate |
 | Vendor actuator STEP models | OPEN: separate controlled input. D-052's actuator scope does not authorize using vendor models in robot-level mechanical design; check licence, source, revision and permitted use first |
-| Mass-property evidence | Paper estimates only until CAD is authorized: source dimensions, mass assumptions, method, uncertainty and limits. No CAD-derived mass properties |
+| Mass-property evidence | CAD-derived values may be generated under D-255; retain source dimensions, material/density assumptions, method, uncertainty and limits |
 | Configuration and release control | OPEN: native-source ownership, revision control, neutral-export checks and release approval, defined once CAD is authorized |
-| CAD implementation authorization | HOLD |
+| Digital CAD implementation | PERMITTED under D-255 and task controls; physical release remains HOLD |
 
 Interns may give feedback on this document; policy ownership and approval stay with the owner.
 
@@ -172,8 +172,8 @@ Deferred until separately authorized: component manifest and schema, CODEOWNERS,
 ## 15. References
 
 - Repo: AGENTS.md, feasibility/STUDY_PLAN.md (sections 3 and 14), feasibility/INTERN_ASSIGNMENTS.md, feasibility/EVALUATION_CRITERIA.md, feasibility/reviews/CP3_ENGINEERING_REVIEW.md, PR template, scripts/security/check_commit_format.py.
-- kritva-program: [v2/DECISIONS.md](https://github.com/KritvaOS/kritva-program/blob/main/v2/DECISIONS.md), rows D-003 (mechanical HOLD), D-052 (actuator-only lift), D-053 (commit format), D-192 (units and axis convention) and D-193 (CAD workflow open items).
-- Repo: CONTRIBUTING.md, planning/TASKS.md (CAD tasks ROB-MECH-020, 022 to 026 are BLOCKED; ROB-MECH-052 records any owner decision on CAD/BOM follow-up).
+- kritva-program: [v2/DECISIONS.md](https://github.com/KritvaOS/kritva-program/blob/main/v2/DECISIONS.md), rows D-003 (mechanical restrictions), D-052 (actuator scope), D-053 (commit format), D-192 (units and axis convention), D-193 (CAD workflow open items) and D-255 (robot-level digital engineering authorization).
+- Repo: CONTRIBUTING.md, planning/TASKS.md (ROB-MECH-020 and ROB-MECH-022 to ROB-MECH-027 are NOT_STARTED and unblocked for digital engineering under D-255; ROB-MECH-028 onward retain their separate restrictions).
 - Public documentation to source-check before merge: OpenSCAD manual, CadQuery assembly/STEP docs, build123d import/export docs, FreeCAD OpenSCAD workbench and import/export docs, FreeCAD issue #19795, KiCad 3D export docs, SolidWorks STEP docs, prostep AP242 overview.
 
 ## 16. Change Control

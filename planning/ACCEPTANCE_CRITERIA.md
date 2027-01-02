@@ -5,13 +5,13 @@
 | Document ID | KOS-MECH-AC |
 | Repository | `KritvaOS/kritva-mechanical` |
 | Document Type | Specification |
-| Status | PROPOSED (criteria version 0.1.2; version 0.1.0 was accepted as a working planning baseline on 2026-10-28, the 0.1.1 additions for tasks 043 to 052 and the 0.1.2 additions for tasks 053 and 054 are PROPOSED and not yet accepted; not an approved program acceptance record) |
+| Status | PROPOSED (criteria version 0.1.3; version 0.1.0 was accepted as a working planning baseline on 2026-10-28, the 0.1.1 additions for tasks 043 to 052 and the 0.1.2 additions for tasks 053 and 054 and the 0.1.3 addition for task 055 are PROPOSED and not yet accepted; not an approved program acceptance record) |
 | Owner | Dinesh (program owner) |
 | Reviewer / Approver | Dinesh; independent mechanical reviewer not yet identified (program decision PD-007 pending) |
-| Version | 0.1.2 |
+| Version | 0.1.3 |
 | Last Updated | 2026-12-29 |
 | Authority | AUTHORITATIVE for this repository's acceptance criteria (role, not approval). Criteria never grant program credit. |
-| Related Tasks / Milestones | ROB-MECH-001 to ROB-MECH-054; ROB-M0 to ROB-M5 |
+| Related Tasks / Milestones | ROB-MECH-001 to ROB-MECH-055; ROB-M0 to ROB-M5 |
 | Related Documents | [TASKS.md](TASKS.md), [MILESTONE.md](MILESTONE.md), [SANITY_PLAN.md](../verification/SANITY_PLAN.md), [REGRESSION_PLAN.md](../verification/REGRESSION_PLAN.md), [REVIEW_CHECKLIST.md](REVIEW_CHECKLIST.md); kritva-program [acceptance standard](https://github.com/KritvaOS/kritva-program/blob/main/v2/planning/ACCEPTANCE_STANDARD.md) and [criteria template](https://github.com/KritvaOS/kritva-program/blob/main/v2/planning/templates/ACCEPTANCE_CRITERIA.template.md) |
 
 ## Purpose
@@ -125,7 +125,7 @@ Evidence types: S software check, C calculation, Sim simulation, B bench measure
 
 ### 3.4 ROB-M2 Detailed design
 
-All criteria in this group are blocked by the mechanical hold.
+The digital design criteria in this group are eligible under D-255, subject to task prerequisites and engineering review. Criteria that imply manufacturing release, procurement, fabrication or physical validation remain separately gated; no result is implied by this policy change.
 
 | ID | Criterion (testable) | Verified by | Result |
 |---|---|---|---|
@@ -280,13 +280,22 @@ These criteria cover tasks 053 and 054. They use evidence types S, C and R, and 
 | AC-054-07 | Electrical limits, connectors and all 44 load rows cite a datasheet or a dated owner decision and the power-budget tool runs with complete inputs; until then REV6-I-02 stays open and the values are TBD | C, R | NOT_RUN |
 | AC-054-08 | The pull request review is recorded against the commit; no Critical or High finding is marked Verified without a recorded check by a qualified independent electrical reviewer who did not make the correction; the change contains no quote, procurement, manufacturing output, PCB manufacture, assembly, connection or energization | R | NOT_RUN |
 
+### 3.10 Rev6 package record (PLANNING_ONLY, PROPOSED in version 0.1.3)
+
+| ID | Criterion (testable) | Verified by | Result |
+|---|---|---|---|
+| AC-055-01 | The package is on `main` by a merge commit, and `b5428f58c01bf71f08e3549790ac47fbe9d33349` is an ancestor of `main` | S | NOT_RUN |
+| AC-055-02 | The records name the author and the source commits, and state what authorization covered the work and when | R | NOT_RUN |
+| AC-055-03 | The package is labelled preliminary and unvalidated, the board carries NOT FOR FABRICATION, POWER-UP OR CONNECTION in its records, and open Critical findings are listed as open | S, R | NOT_RUN |
+| AC-055-04 | No study score or ranking gives credit for the CAD or the board | R | NOT_RUN |
+
 ## 4. Milestone acceptance criteria
 
-A milestone closes only through an approved completion record. The exit criteria themselves are in [MILESTONE.md](MILESTONE.md); this table sets the evidence required. Tasks 043 to 052 are not part of any milestone's required evidence unless the owner decides so (see MILESTONE.md open decision 8).
+A milestone closes only through an approved completion record. The exit criteria themselves are in [MILESTONE.md](MILESTONE.md); this table sets the evidence required. Tasks 043 to 052 are part of ROB-M0 (owner approval, 2027-01-01). Tasks 053 to 055 are not required evidence for any milestone.
 
 | Milestone | Required evidence | Result |
 |---|---|---|
-| ROB-M0 | Tasks 007 to 012 each at PASS; completion record (task 013) with owner and independent approvals | NOT_RUN |
+| ROB-M0 | Tasks 051 and 052 at PASS (a documented shortfall is allowed); tasks 007 to 012 each at PASS; completion record (task 013) with owner and independent approvals | NOT_RUN |
 | ROB-M1 | Tasks 014 to 019 at PASS; task 020 at PASS or deferred by decision; completion record (task 021) | NOT_RUN |
 | ROB-M2 | Tasks 022 to 026 at PASS; design review recorded; completion record (task 027) | NOT_RUN |
 | ROB-M3 | Tasks 028 to 031 at PASS; request (task 032) delivered; completion record (task 033); fabrication decision recorded separately | NOT_RUN |
